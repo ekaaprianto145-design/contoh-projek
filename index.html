@@ -21,6 +21,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Montserrat', sans-serif;
             color: var(--text-dark);
@@ -112,7 +116,7 @@
         .hero-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(rgba(13, 43, 82, 0.50), rgba(13, 43, 82, 0.60));
+            background: linear-gradient(rgba(13, 43, 82, 0.50), rgba(13, 43, 82, 0.62));
             z-index: 1;
         }
 
@@ -261,7 +265,7 @@
             position: relative;
             overflow: hidden;
             height: 320px;
-            background: #ddd;
+            background: var(--primary-color);
             cursor: pointer;
         }
 
@@ -279,7 +283,7 @@
         .card-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(13, 43, 82, 0.85), transparent);
+            background: linear-gradient(to top, rgba(13, 43, 82, 0.88), transparent);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -430,8 +434,8 @@
     <!-- Hero Banner dengan Background Otomatis Berganti -->
     <section class="hero">
         <div class="hero-slides">
-            <div class="hero-slide active" style="background-image: url('images (2).jpg');"></div>
-            <div class="hero-slide" style="background-image: url('images (1).jpg');"></div>
+            <div class="hero-slide active" style="background-image: url('hero-1.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('hero-2.jpg');"></div>
         </div>
         <div class="hero-overlay"></div>
 
@@ -468,21 +472,21 @@
 
         <div class="grid-gallery">
             <div class="card" data-category="mahasiswa">
-                <img src="images (1).jpg" alt="Mahasiswa UNPAM">
+                <img src="hero-2.jpg" alt="Mahasiswa UNPAM">
                 <div class="card-overlay">
                     <h4>Portal Mahasiswa & E-Learning</h4>
                     <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
                 </div>
             </div>
             <div class="card" data-category="infrastruktur">
-                <img src="images (2).jpg" alt="Gedung Kampus UNPAM">
+                <img src="hero-1.jpg" alt="Gedung Kampus UNPAM">
                 <div class="card-overlay">
                     <h4>Jaringan & Server Kampus</h4>
                     <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
                 </div>
             </div>
             <div class="card" data-category="sistem">
-                <img src="images (1).jpg" alt="Helpdesk LPTI">
+                <img src="hero-2.jpg" alt="Helpdesk LPTI">
                 <div class="card-overlay">
                     <h4>Helpdesk & Dukungan Teknis</h4>
                     <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
@@ -539,7 +543,7 @@
             heroSlides[currentHeroSlide].classList.remove('active');
             currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
             heroSlides[currentHeroSlide].classList.add('active');
-        }, 4000); // Berganti setiap 4 detik secara terus-menerus
+        }, 4000);
 
         // Ubah warna navbar saat di-scroll
         window.addEventListener('scroll', function() {
