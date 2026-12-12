@@ -29,7 +29,6 @@
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
-            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         /* Navbar */
@@ -53,12 +52,13 @@
 
         .logo {
             color: #fff;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
             letter-spacing: 2px;
             text-decoration: none;
             border-left: 3px solid var(--accent-color);
             padding-left: 12px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.35);
         }
 
         nav ul {
@@ -74,6 +74,7 @@
             font-weight: 600;
             letter-spacing: 1.5px;
             text-transform: uppercase;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.35);
             transition: color 0.3s;
         }
 
@@ -81,146 +82,21 @@
             color: var(--accent-color);
         }
 
-        /* Hero Section Fullscreen dengan Slideshow Otomatis & Manual */
+        /* Hero Section Fullscreen Bersih Tanpa Teks & Tombol */
         .hero {
             position: relative;
+            width: 100%;
             height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 0 10%;
-            color: #fff;
             overflow: hidden;
             background-color: var(--primary-color);
         }
 
-        .hero-slides {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-        }
-
-        .hero-slide {
-            position: absolute;
-            inset: 0;
-            background-position: center;
-            background-size: cover;
-            background-repeat: no-repeat;
-            opacity: 0;
-            transform: scale(1.03);
-            transition: opacity 0.9s ease-in-out, transform 4.5s ease-out;
-        }
-
-        .hero-slide.active {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(10, 31, 61, 0.78) 0%, rgba(13, 43, 82, 0.42) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 650px;
-        }
-
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            line-height: 1.2;
-        }
-
-        .hero-content p {
-            font-size: 1.08rem;
-            font-weight: 300;
-            margin-bottom: 30px;
-            letter-spacing: 0.5px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            align-items: center;
-        }
-
-        .btn-outline {
-            display: inline-block;
-            padding: 12px 28px;
-            border: 1px solid #fff;
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.82rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: transparent;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .btn-outline:hover {
-            background: #fff;
-            color: var(--primary-color);
-        }
-
-        /* Kontrol Ganti Background Hero */
-        .hero-controls {
-            position: absolute;
-            bottom: 32px;
-            left: 10%;
-            right: 10%;
-            z-index: 3;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .hero-arrows {
-            display: flex;
-            gap: 10px;
-        }
-
-        .hero-arrows button {
-            width: 42px;
-            height: 42px;
-            border: 1px solid rgba(255,255,255,0.65);
-            background: rgba(13, 43, 82, 0.45);
-            color: #fff;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .hero-arrows button:hover {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            color: #111;
-        }
-
-        .hero-dots {
-            display: flex;
-            gap: 10px;
-        }
-
-        .hero-dot {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            border: 1px solid #fff;
-            background: transparent;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .hero-dot.active {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            transform: scale(1.2);
+        .hero-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
 
         /* Section Pengalaman / Tentang */
@@ -231,7 +107,6 @@
             gap: 60px;
             align-items: center;
             background: #fff;
-            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         .experience-box {
@@ -271,11 +146,9 @@
             background: var(--primary-color);
             color: #fff;
             text-decoration: none;
-            border: none;
             font-size: 0.82rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            cursor: pointer;
             transition: background 0.3s;
         }
 
@@ -289,7 +162,6 @@
             padding: 90px 10%;
             background: var(--light-bg);
             text-align: center;
-            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         .section-title {
@@ -297,38 +169,6 @@
             font-size: 2.3rem;
             color: var(--primary-color);
             margin-bottom: 15px;
-        }
-
-        .bg-switcher-bar {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 25px;
-            padding: 8px 16px;
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid #e2e8f0;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            color: var(--text-dark);
-        }
-
-        .bg-chip {
-            padding: 5px 12px;
-            border-radius: 999px;
-            border: 1px solid #cbd5e1;
-            background: #fff;
-            color: var(--text-dark);
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s;
-        }
-
-        .bg-chip.active,
-        .bg-chip:hover {
-            background: var(--primary-color);
-            border-color: var(--primary-color);
-            color: #fff;
         }
 
         .filter-tabs {
@@ -369,18 +209,18 @@
             overflow: hidden;
             height: 320px;
             background: var(--primary-color);
-            cursor: pointer;
         }
 
         .card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             transition: transform 0.5s ease;
         }
 
         .card:hover img {
-            transform: scale(1.08);
+            transform: scale(1.06);
         }
 
         .card-overlay {
@@ -520,11 +360,27 @@
             color: #111;
         }
 
+        #imgNotice {
+            display: none;
+            position: fixed;
+            bottom: 92px;
+            right: 25px;
+            max-width: 320px;
+            background: #7f1d1d;
+            color: #fff;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            z-index: 1000;
+        }
+
         @media (max-width: 768px) {
             header { padding: 15px 25px; }
             nav ul { display: none; }
             .about-section { grid-template-columns: 1fr; padding: 60px 8%; }
-            .hero-content h1 { font-size: 2.4rem; }
+            .hero { height: 60vh; }
         }
     </style>
 </head>
@@ -543,33 +399,9 @@
         </nav>
     </header>
 
-    <!-- Hero Banner dengan Background Otomatis & Manual Berganti -->
+    <!-- Halaman Utama / Hero Bersih Tanpa Teks & Tombol -->
     <section class="hero" id="top">
-        <div class="hero-slides">
-            <div class="hero-slide active" style="background-image: url('images (2)_2.jpg');"></div>
-            <div class="hero-slide" style="background-image: url('images (1)_2.jpg');"></div>
-        </div>
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-            <h1>Selamat Datang!</h1>
-            <p>Lembaga Pengembangan Teknologi Informasi — Universitas Pamulang. Mewujudkan ekosistem digital kampus yang terintegrasi, inovatif, dan andal.</p>
-            <div class="hero-actions">
-                <a href="#layanan" class="btn-outline">Jelajahi Layanan</a>
-                <button type="button" class="btn-outline" onclick="nextHeroSlide(true)">Ganti Background</button>
-            </div>
-        </div>
-
-        <div class="hero-controls">
-            <div class="hero-arrows">
-                <button type="button" onclick="prevHeroSlide(true)" aria-label="Background sebelumnya">&#8592;</button>
-                <button type="button" onclick="nextHeroSlide(true)" aria-label="Background berikutnya">&#8594;</button>
-            </div>
-            <div class="hero-dots" id="heroDots">
-                <button type="button" class="hero-dot active" onclick="goToHeroSlide(0, true)" aria-label="Slide 1"></button>
-                <button type="button" class="hero-dot" onclick="goToHeroSlide(1, true)" aria-label="Slide 2"></button>
-            </div>
-        </div>
+        <img class="hero-bg-img smart-img" data-role="campus" src="images (2)_3.jpg" alt="LPTI Universitas Pamulang">
     </section>
 
     <!-- Tentang / Statistik -->
@@ -586,18 +418,9 @@
         </div>
     </section>
 
-    <!-- Layanan & Galeri (Gaya Collection) -->
+    <!-- Layanan & Galeri -->
     <section class="collection-section" id="layanan">
         <h2 class="section-title">Layanan & Fasilitas</h2>
-
-        <!-- Tombol Ganti Background Bagian Layanan -->
-        <div class="bg-switcher-bar">
-            <span>Background Bagian:</span>
-            <button type="button" class="bg-chip active" onclick="setSectionBg('light', this)">Terang</button>
-            <button type="button" class="bg-chip" onclick="setSectionBg('navy', this)">Biru Navy</button>
-            <button type="button" class="bg-chip" onclick="setSectionBg('photo1', this)">Foto Kampus</button>
-            <button type="button" class="bg-chip" onclick="setSectionBg('photo2', this)">Foto Mahasiswa</button>
-        </div>
 
         <div class="filter-tabs">
             <button type="button" class="active" onclick="filterCards('all', this)">All</button>
@@ -608,21 +431,21 @@
 
         <div class="grid-gallery">
             <div class="card" data-category="mahasiswa">
-                <img src="images (1)_2.jpg" alt="Mahasiswa UNPAM">
+                <img class="smart-img" data-role="students" src="images (1)_3.jpg" alt="Mahasiswa UNPAM">
                 <div class="card-overlay">
                     <h4>Portal Mahasiswa & E-Learning</h4>
                     <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
                 </div>
             </div>
             <div class="card" data-category="infrastruktur">
-                <img src="images (2)_2.jpg" alt="Gedung Kampus UNPAM">
+                <img class="smart-img" data-role="campus" src="images (2)_3.jpg" alt="Gedung Kampus UNPAM">
                 <div class="card-overlay">
                     <h4>Jaringan & Server Kampus</h4>
                     <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
                 </div>
             </div>
             <div class="card" data-category="sistem">
-                <img src="images (1)_2.jpg" alt="Helpdesk LPTI">
+                <img class="smart-img" data-role="students" src="images (1)_3.jpg" alt="Helpdesk LPTI">
                 <div class="card-overlay">
                     <h4>Helpdesk & Dukungan Teknis</h4>
                     <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
@@ -674,76 +497,54 @@
         </div>
     </footer>
 
+    <!-- Notifikasi Jika Nama File Gambar Belum Cocok -->
+    <div id="imgNotice"></div>
+
     <!-- Tombol Helpdesk Melayang -->
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
 
     <script>
-        // Slideshow Hero (Otomatis + Tombol Prev/Next/Dots)
-        const heroSlides = document.querySelectorAll('.hero-slide');
-        const heroDots = document.querySelectorAll('.hero-dot');
-        let currentHeroSlide = 0;
-        let heroTimer;
+        const candidates = {
+            campus: [
+                'images (2)_3.jpg',
+                'images (2)_2.jpg',
+                'images (2).jpg',
+                'images%20(2)_3.jpg',
+                'images (2)_3.jpeg',
+                'images (2)_3.png',
+                'kampus.jpg'
+            ],
+            students: [
+                'images (1)_3.jpg',
+                'images (1)_2.jpg',
+                'images (1).jpg',
+                'images%20(1)_3.jpg',
+                'images (1)_3.jpeg',
+                'images (1)_3.png',
+                'mahasiswa.jpg'
+            ]
+        };
 
-        function renderHeroSlide(index) {
-            heroSlides[currentHeroSlide].classList.remove('active');
-            heroDots[currentHeroSlide].classList.remove('active');
-            currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
-            heroSlides[currentHeroSlide].classList.add('active');
-            heroDots[currentHeroSlide].classList.add('active');
-        }
+        document.querySelectorAll('.smart-img').forEach(img => {
+            const role = img.getAttribute('data-role');
+            const list = candidates[role] || [img.getAttribute('src')];
+            let idx = 0;
 
-        function resetHeroTimer() {
-            clearInterval(heroTimer);
-            heroTimer = setInterval(() => renderHeroSlide(currentHeroSlide + 1), 4000);
-        }
+            img.addEventListener('error', function onError() {
+                idx++;
+                if (idx < list.length) {
+                    img.src = list[idx];
+                } else {
+                    img.removeEventListener('error', onError);
+                    const notice = document.getElementById('imgNotice');
+                    notice.style.display = 'block';
+                    notice.innerHTML =
+                        '<strong>Gambar lokal belum terbaca.</strong><br>' +
+                        'Pastikan <code>index.html</code> satu folder dengan file gambar, atau ubah nama file di folder menjadi <code>images (2)_3.jpg</code> dan <code>images (1)_3.jpg</code>.';
+                }
+            });
+        });
 
-        function nextHeroSlide(manual = false) {
-            renderHeroSlide(currentHeroSlide + 1);
-            if (manual) resetHeroTimer();
-        }
-
-        function prevHeroSlide(manual = false) {
-            renderHeroSlide(currentHeroSlide - 1);
-            if (manual) resetHeroTimer();
-        }
-
-        function goToHeroSlide(index, manual = false) {
-            renderHeroSlide(index);
-            if (manual) resetHeroTimer();
-        }
-
-        resetHeroTimer();
-
-        // Ganti background bagian Layanan & Fasilitas
-        function setSectionBg(mode, btn) {
-            const section = document.getElementById('layanan');
-            const title = section.querySelector('.section-title');
-            document.querySelectorAll('.bg-chip').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            section.style.backgroundSize = 'cover';
-            section.style.backgroundPosition = 'center';
-
-            if (mode === 'light') {
-                section.style.backgroundImage = 'none';
-                section.style.backgroundColor = '#f8f9fa';
-                title.style.color = 'var(--primary-color)';
-            } else if (mode === 'navy') {
-                section.style.backgroundImage = 'none';
-                section.style.backgroundColor = '#0d2b52';
-                title.style.color = '#ffffff';
-            } else if (mode === 'photo1') {
-                section.style.backgroundColor = '#0d2b52';
-                section.style.backgroundImage = "linear-gradient(rgba(13, 43, 82, 0.80), rgba(13, 43, 82, 0.85)), url('images (2)_2.jpg')";
-                title.style.color = '#ffffff';
-            } else if (mode === 'photo2') {
-                section.style.backgroundColor = '#0d2b52';
-                section.style.backgroundImage = "linear-gradient(rgba(13, 43, 82, 0.80), rgba(13, 43, 82, 0.85)), url('images (1)_2.jpg')";
-                title.style.color = '#ffffff';
-            }
-        }
-
-        // Ubah warna navbar saat di-scroll
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -753,7 +554,6 @@
             }
         });
 
-        // Filter Galeri Layanan
         function filterCards(category, btn) {
             document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -767,7 +567,6 @@
             });
         }
 
-        // Data & Kontrol Slider Testimoni
         const testimonies = [
             {
                 text: '"Sistem informasi dan e-learning UNPAM sangat membantu proses perkuliahan kami menjadi lebih fleksibel dan terstruktur."',
