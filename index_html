@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPTI UNPAM - Lembaga Pengembangan Teknologi Informasi</title>
+    <!-- Google Fonts untuk tipografi elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d2b52; /* Biru Navy UNPAM */
+            --accent-color: #d4af37;  /* Aksen Emas Elegan */
+            --light-bg: #f8f9fa;
+            --text-dark: #222222;
+            --text-muted: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Transparan ke Solid */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.3s ease, padding 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(13, 43, 82, 0.95);
+            padding: 15px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 12px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section Fullscreen */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(13, 43, 82, 0.45), rgba(13, 43, 82, 0.55)), url('images (2).jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            color: #fff;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid #fff;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        /* Section Pengalaman / Tentang (Mirip bagian "20 Years of Experience") */
+        .about-section {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+            background: #fff;
+        }
+
+        .experience-box {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 30px;
+        }
+
+        .experience-box span {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .experience-box h2 {
+            font-size: 4rem;
+            color: var(--primary-color);
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .btn-dark {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .btn-dark:hover {
+            background: var(--accent-color);
+        }
+
+        /* Section Layanan / Galeri (Mirip "Featured Collection") */
+        .collection-section {
+            padding: 90px 10%;
+            background: var(--light-bg);
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs button {
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .filter-tabs button.active,
+        .filter-tabs button:hover {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+            background: #ddd;
+            cursor: pointer;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 43, 82, 0.85), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            text-align: left;
+            color: #fff;
+        }
+
+        .card-overlay h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .card-overlay p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        /* Section Testimoni Slider */
+        .testimony-section {
+            padding: 90px 15%;
+            background: #fff;
+            text-align: center;
+        }
+
+        .testimony-box {
+            max-width: 750px;
+            margin: 30px auto 0;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .quote-author {
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .slider-controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .slider-controls button {
+            padding: 8px 18px;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .slider-controls button:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #ccc;
+            padding: 70px 10% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* Floating Helpdesk Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            background: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 25px; }
+            nav ul { display: none; }
+            .about-section { grid-template-columns: 1fr; padding: 60px 8%; }
+            .hero-content h1 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <header id="navbar">
+        <a href="#" class="logo">LPTI UNPAM</a>
+        <nav>
+            <ul>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Selamat Datang!</h1>
+            <p>Lembaga Pengembangan Teknologi Informasi — Universitas Pamulang. Mewujudkan ekosistem digital kampus yang terintegrasi, inovatif, dan andal.</p>
+            <a href="#layanan" class="btn-outline">Jelajahi Layanan</a>
+        </div>
+    </section>
+
+    <!-- Tentang / Statistik -->
+    <section class="about-section" id="about">
+        <div class="experience-box">
+            <span>Komitmen Digital</span>
+            <h2>100%</h2>
+            <span>Terintegrasi Kampus</span>
+        </div>
+        <div class="about-text">
+            <h3>Inovasi Teknologi untuk Civitas Akademika</h3>
+            <p>Lembaga Pengembangan Teknologi Informasi (LPTI) Universitas Pamulang berkomitmen memberikan layanan infrastruktur jaringan, pengembangan sistem informasi akademik, serta dukungan teknis terbaik bagi seluruh mahasiswa, dosen, dan staf.</p>
+            <a href="#kontak" class="btn-dark">Hubungi Helpdesk</a>
+        </div>
+    </section>
+
+    <!-- Layanan & Dokumentasi -->
+    <section class="collection-section" id="layanan">
+        <h2 class="section-title">Layanan & Fasilitas</h2>
+        <div class="filter-tabs">
+            <button class="active" onclick="filterCards('all', this)">Semua</button>
+            <button onclick="filterCards('sistem', this)">Sistem Informasi</button>
+            <button onclick="filterCards('infrastruktur', this)">Infrastruktur</button>
+            <button onclick="filterCards('mahasiswa', this)">Layanan Mahasiswa</button>
+        </div>
+
+        <div class="grid-gallery">
+            <div class="card" data-category="mahasiswa">
+                <img src="images (1).jpg" alt="Mahasiswa UNPAM">
+                <div class="card-overlay">
+                    <h4>Portal Mahasiswa & E-Learning</h4>
+                    <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
+                </div>
+            </div>
+            <div class="card" data-category="infrastruktur">
+                <img src="images (2).jpg" alt="Gedung Kampus UNPAM">
+                <div class="card-overlay">
+                    <h4>Jaringan & Server Kampus</h4>
+                    <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
+                </div>
+            </div>
+            <div class="card" data-category="sistem">
+                <img src="images (1).jpg" alt="Helpdesk LPTI">
+                <div class="card-overlay">
+                    <h4>Helpdesk & Dukungan Teknis</h4>
+                    <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Slider -->
+    <section class="testimony-section" id="testimoni">
+        <h2 class="section-title">Apa Kata Civitas Akademika</h2>
+        <div class="testimony-box">
+            <p class="quote-text" id="quoteText">"Sistem informasi dan e-learning UNPAM sangat membantu proses perkuliahan kami menjadi lebih fleksibel dan terstruktur."</p>
+            <div class="quote-author" id="quoteAuthor">Mahasiswa Fakultas Ilmu Komputer — UNPAM</div>
+            <div class="slider-controls">
+                <button onclick="prevSlide()">&#8592; Prev</button>
+                <button onclick="nextSlide()">Next &#8594;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>LPTI UNPAM</h4>
+                <p>Lembaga Pengembangan Teknologi Informasi Universitas Pamulang.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Lokasi Kampus</h4>
+                <p>Jl. Surya Kencana No.1, Pamulang Bar., Kec. Pamulang, Kota Tangerang Selatan, Banten 15417</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak & Portal</h4>
+                <p>Website: lpti.unpam.ac.id</p>
+                <p>Instagram: @lpti.unpam</p>
+                <p>Email: helpdesk@unpam.ac.id</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 LPTI Universitas Pamulang. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Tombol Helpdesk Melayang -->
+    <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
+
+    <script>
+        // Ubah warna navbar saat di-scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Filter Galeri Layanan
+        function filterCards(category, btn) {
+            document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Data & Kontrol Slider Testimoni
+        const testimonies = [
+            {
+                text: '"Sistem informasi dan e-learning UNPAM sangat membantu proses perkuliahan kami menjadi lebih fleksibel dan terstruktur."',
+                author: 'Mahasiswa Fakultas Ilmu Komputer — UNPAM'
+            },
+            {
+                text: '"Tim Helpdesk LPTI merespons kendala teknis akun dengan sangat cepat dan solutif."',
+                author: 'Dosen Fakultas Ekonomi & Bisnis — UNPAM'
+            },
+            {
+                text: '"Infrastruktur jaringan Wi-Fi di lingkungan kampus sangat mendukung kegiatan riset dan tugas akhir."',
+                author: 'Mahasiswa Teknik Informatika — UNPAM'
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function updateSlide() {
+            document.getElementById('quoteText').textContent = testimonies[currentSlide].text;
+            document.getElementById('quoteAuthor').textContent = testimonies[currentSlide].author;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % testimonies.length;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + testimonies.length) % testimonies.length;
+            updateSlide();
+        }
+    </script>
+</body>
+</html>
