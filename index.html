@@ -97,6 +97,16 @@
             object-fit: cover;
             object-position: center;
             display: block;
+            animation: subtleZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes subtleZoom {
+            0% {
+                transform: scale(1) translate3d(0, 0, 0);
+            }
+            100% {
+                transform: scale(1.06) translate3d(0, -1%, 0);
+            }
         }
 
         /* Section Pengalaman / Tentang */
@@ -216,11 +226,11 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s ease;
         }
 
         .card:hover img {
-            transform: scale(1.06);
+            transform: scale(1.07);
         }
 
         .card-overlay {
@@ -401,7 +411,7 @@
 
     <!-- Halaman Utama / Hero Bersih Tanpa Teks & Tombol -->
     <section class="hero" id="top">
-        <img class="hero-bg-img smart-img" data-role="campus" src="images (2)_3.jpg" alt="LPTI Universitas Pamulang">
+        <img class="hero-bg-img smart-img" data-role="campus" src="hero.gif" alt="LPTI Universitas Pamulang">
     </section>
 
     <!-- Tentang / Statistik -->
@@ -431,21 +441,21 @@
 
         <div class="grid-gallery">
             <div class="card" data-category="mahasiswa">
-                <img class="smart-img" data-role="students" src="images (1)_3.jpg" alt="Mahasiswa UNPAM">
+                <img class="smart-img" data-role="students" src="mahasiswa.gif" alt="Mahasiswa UNPAM">
                 <div class="card-overlay">
                     <h4>Portal Mahasiswa & E-Learning</h4>
                     <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
                 </div>
             </div>
             <div class="card" data-category="infrastruktur">
-                <img class="smart-img" data-role="campus" src="images (2)_3.jpg" alt="Gedung Kampus UNPAM">
+                <img class="smart-img" data-role="campus" src="kampus.gif" alt="Gedung Kampus UNPAM">
                 <div class="card-overlay">
                     <h4>Jaringan & Server Kampus</h4>
                     <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
                 </div>
             </div>
             <div class="card" data-category="sistem">
-                <img class="smart-img" data-role="students" src="images (1)_3.jpg" alt="Helpdesk LPTI">
+                <img class="smart-img" data-role="students" src="mahasiswa.gif" alt="Helpdesk LPTI">
                 <div class="card-overlay">
                     <h4>Helpdesk & Dukungan Teknis</h4>
                     <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
@@ -497,30 +507,30 @@
         </div>
     </footer>
 
-    <!-- Notifikasi Jika Nama File Gambar Belum Cocok -->
+    <!-- Notifikasi Jika Nama File Gambar / GIF Belum Cocok -->
     <div id="imgNotice"></div>
 
     <!-- Tombol Helpdesk Melayang -->
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
 
     <script>
+        // Prioritas nama file GIF terlebih dahulu, lalu fallback ke JPG/PNG/JPEG
         const candidates = {
             campus: [
+                'hero.gif',
+                'kampus.gif',
+                'images (2)_3.gif',
                 'images (2)_3.jpg',
                 'images (2)_2.jpg',
                 'images (2).jpg',
-                'images%20(2)_3.jpg',
-                'images (2)_3.jpeg',
-                'images (2)_3.png',
                 'kampus.jpg'
             ],
             students: [
+                'mahasiswa.gif',
+                'images (1)_3.gif',
                 'images (1)_3.jpg',
                 'images (1)_2.jpg',
                 'images (1).jpg',
-                'images%20(1)_3.jpg',
-                'images (1)_3.jpeg',
-                'images (1)_3.png',
                 'mahasiswa.jpg'
             ]
         };
@@ -539,8 +549,8 @@
                     const notice = document.getElementById('imgNotice');
                     notice.style.display = 'block';
                     notice.innerHTML =
-                        '<strong>Gambar lokal belum terbaca.</strong><br>' +
-                        'Pastikan <code>index.html</code> satu folder dengan file gambar, atau ubah nama file di folder menjadi <code>images (2)_3.jpg</code> dan <code>images (1)_3.jpg</code>.';
+                        '<strong>File GIF / gambar belum terbaca.</strong><br>' +
+                        'Letakkan file <code>hero.gif</code> (atau <code>kampus.gif</code>) dan <code>mahasiswa.gif</code> di folder yang sama dengan <code>index.html</code>.';
                 }
             });
         });
