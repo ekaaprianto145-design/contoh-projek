@@ -77,17 +77,48 @@
             color: var(--accent-color);
         }
 
-        /* Hero Section Fullscreen */
+        /* Hero Section Fullscreen dengan Slideshow Otomatis */
         .hero {
+            position: relative;
             height: 100vh;
-            background: linear-gradient(rgba(13, 43, 82, 0.45), rgba(13, 43, 82, 0.55)), url('images (2).jpg') center/cover no-repeat;
             display: flex;
             align-items: center;
             padding: 0 10%;
             color: #fff;
+            overflow: hidden;
+            background-color: var(--primary-color);
+        }
+
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(13, 43, 82, 0.50), rgba(13, 43, 82, 0.60));
+            z-index: 1;
         }
 
         .hero-content {
+            position: relative;
+            z-index: 2;
             max-width: 650px;
         }
 
@@ -122,7 +153,7 @@
             color: var(--primary-color);
         }
 
-        /* Section Pengalaman / Tentang (Mirip bagian "20 Years of Experience") */
+        /* Section Pengalaman / Tentang */
         .about-section {
             padding: 100px 10%;
             display: grid;
@@ -179,7 +210,7 @@
             background: var(--accent-color);
         }
 
-        /* Section Layanan / Galeri (Mirip "Featured Collection") */
+        /* Section Layanan / Galeri */
         .collection-section {
             padding: 90px 10%;
             background: var(--light-bg);
@@ -365,6 +396,7 @@
             font-size: 1.4rem;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             transition: transform 0.3s;
+            z-index: 999;
         }
 
         .floating-btn:hover {
@@ -395,8 +427,14 @@
         </nav>
     </header>
 
-    <!-- Hero Banner -->
+    <!-- Hero Banner dengan Background Otomatis Berganti -->
     <section class="hero">
+        <div class="hero-slides">
+            <div class="hero-slide active" style="background-image: url('images (2).jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images (1).jpg');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+
         <div class="hero-content">
             <h1>Selamat Datang!</h1>
             <p>Lembaga Pengembangan Teknologi Informasi — Universitas Pamulang. Mewujudkan ekosistem digital kampus yang terintegrasi, inovatif, dan andal.</p>
@@ -493,6 +531,16 @@
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
 
     <script>
+        // Slideshow otomatis background hero ("Selamat Datang!")
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        let currentHeroSlide = 0;
+
+        setInterval(() => {
+            heroSlides[currentHeroSlide].classList.remove('active');
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            heroSlides[currentHeroSlide].classList.add('active');
+        }, 4000); // Berganti setiap 4 detik secara terus-menerus
+
         // Ubah warna navbar saat di-scroll
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
