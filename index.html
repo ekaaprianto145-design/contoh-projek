@@ -31,7 +31,6 @@
             overflow-x: hidden;
         }
 
-        /* Navbar */
         header {
             position: fixed;
             top: 0;
@@ -82,7 +81,6 @@
             color: var(--accent-color);
         }
 
-        /* Hero Section Fullscreen Bersih Tanpa Teks & Tombol */
         .hero {
             position: relative;
             width: 100%;
@@ -101,15 +99,10 @@
         }
 
         @keyframes subtleZoom {
-            0% {
-                transform: scale(1) translate3d(0, 0, 0);
-            }
-            100% {
-                transform: scale(1.06) translate3d(0, -1%, 0);
-            }
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            100% { transform: scale(1.06) translate3d(0, -1%, 0); }
         }
 
-        /* Section Pengalaman / Tentang */
         .about-section {
             padding: 100px 10%;
             display: grid;
@@ -167,7 +160,6 @@
             color: #111;
         }
 
-        /* Section Layanan / Galeri */
         .collection-section {
             padding: 90px 10%;
             background: var(--light-bg);
@@ -255,7 +247,6 @@
             opacity: 0.9;
         }
 
-        /* Section Testimoni Slider */
         .testimony-section {
             padding: 90px 15%;
             background: #fff;
@@ -302,7 +293,6 @@
             color: #fff;
         }
 
-        /* Footer */
         footer {
             background: #111827;
             color: #ccc;
@@ -344,7 +334,6 @@
             font-size: 0.85rem;
         }
 
-        /* Floating Helpdesk Button */
         .floating-btn {
             position: fixed;
             bottom: 25px;
@@ -375,7 +364,7 @@
             position: fixed;
             bottom: 92px;
             right: 25px;
-            max-width: 320px;
+            max-width: 340px;
             background: #7f1d1d;
             color: #fff;
             padding: 12px 14px;
@@ -396,7 +385,6 @@
 </head>
 <body>
 
-    <!-- Navigasi -->
     <header id="navbar">
         <a href="#" class="logo">LPTI UNPAM</a>
         <nav>
@@ -409,12 +397,10 @@
         </nav>
     </header>
 
-    <!-- Halaman Utama / Hero Bersih Tanpa Teks & Tombol -->
     <section class="hero" id="top">
-        <img class="hero-bg-img smart-img" data-role="campus" src="hero.gif (2).jpg" alt="LPTI Universitas Pamulang">
+        <img class="hero-bg-img smart-img" data-role="campus" src="kampus.jpg" alt="LPTI Universitas Pamulang">
     </section>
 
-    <!-- Tentang / Statistik -->
     <section class="about-section" id="about">
         <div class="experience-box">
             <span>Komitmen Digital</span>
@@ -428,7 +414,6 @@
         </div>
     </section>
 
-    <!-- Layanan & Galeri -->
     <section class="collection-section" id="layanan">
         <h2 class="section-title">Layanan & Fasilitas</h2>
 
@@ -441,21 +426,21 @@
 
         <div class="grid-gallery">
             <div class="card" data-category="mahasiswa">
-                <img class="smart-img" data-role="students" src="hero.gif.jpg" alt="Mahasiswa UNPAM">
+                <img class="smart-img" data-role="students" src="mahasiswa.jpg" alt="Mahasiswa UNPAM">
                 <div class="card-overlay">
                     <h4>Portal Mahasiswa & E-Learning</h4>
                     <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
                 </div>
             </div>
             <div class="card" data-category="infrastruktur">
-                <img class="smart-img" data-role="campus" src="hero.gif (2).jpg" alt="Gedung Kampus UNPAM">
+                <img class="smart-img" data-role="campus" src="kampus.jpg" alt="Gedung Kampus UNPAM">
                 <div class="card-overlay">
                     <h4>Jaringan & Server Kampus</h4>
                     <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
                 </div>
             </div>
             <div class="card" data-category="sistem">
-                <img class="smart-img" data-role="students" src="hero.gif.jpg" alt="Helpdesk LPTI">
+                <img class="smart-img" data-role="students" src="mahasiswa.jpg" alt="Helpdesk LPTI">
                 <div class="card-overlay">
                     <h4>Helpdesk & Dukungan Teknis</h4>
                     <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
@@ -464,7 +449,6 @@
         </div>
     </section>
 
-    <!-- Testimoni Slider -->
     <section class="testimony-section" id="testimoni">
         <h2 class="section-title">Apa Kata Civitas Akademika</h2>
         <div class="testimony-box">
@@ -477,7 +461,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer id="kontak">
         <div class="footer-grid">
             <div class="footer-col">
@@ -507,27 +490,25 @@
         </div>
     </footer>
 
-    <!-- Notifikasi Jika Nama File Gambar Belum Cocok -->
     <div id="imgNotice"></div>
-
-    <!-- Tombol Helpdesk Melayang -->
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
 
     <script>
         const candidates = {
             campus: [
+                'kampus.jpg',
                 'hero.gif (2).jpg',
                 'hero.gif%20(2).jpg',
-                'hero.gif',
-                'kampus.gif',
-                'images (2)_3.jpg',
-                'kampus.jpg'
+                'kampus.png',
+                'kampus.jpeg',
+                'kampus.gif'
             ],
             students: [
+                'mahasiswa.jpg',
                 'hero.gif.jpg',
-                'mahasiswa.gif',
-                'images (1)_3.jpg',
-                'mahasiswa.jpg'
+                'mahasiswa.png',
+                'mahasiswa.jpeg',
+                'mahasiswa.gif'
             ]
         };
 
@@ -545,8 +526,8 @@
                     const notice = document.getElementById('imgNotice');
                     notice.style.display = 'block';
                     notice.innerHTML =
-                        '<strong>Gambar belum terbaca.</strong><br>' +
-                        'Pastikan <code>index.html</code> berada di folder yang sama dengan <code>hero.gif (2).jpg</code> dan <code>hero.gif.jpg</code>.';
+                        '<strong>Gambar tidak ditemukan di folder yang sama.</strong><br>' +
+                        'Buka gambar di Chrome (<code>Ctrl + O</code>), salin nama filenya, lalu taruh di folder yang sama dengan <code>index.html</code>.';
                 }
             });
         });
