@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANUGERAH SURYA PRATAM</title>
+    <title>ANUGERAH SURYA PRATAMA</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -29,6 +29,46 @@
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
+        }
+
+        /* Tirai pembuka putih saat masuk website */
+        .curtain-preloader {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.95s ease;
+        }
+
+        .curtain-preloader.curtain-open {
+            transform: translateY(-100%);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .curtain-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.35rem, 3.6vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: brandReveal 0.65s ease forwards;
+        }
+
+        @keyframes brandReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         header {
@@ -294,6 +334,7 @@
             padding: 90px 15%;
             background: #fff;
             text-align: center;
+            overflow: hidden;
         }
 
         .testimony-box {
@@ -316,23 +357,34 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(0deg);
+            transition: opacity 0.45s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .quote-text,
         .quote-author {
-            transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .is-animating-out .quote-text,
-        .is-animating-out .quote-author {
+        /* Posisi sebelum masuk / saat berganti: tulisan dari sisi luar, gambar berputar */
+        .testimony-box.is-hidden-state .quote-text,
+        .testimony-box.is-animating-out .quote-text {
             opacity: 0;
-            transform: translateY(-10px);
+            transform: translateX(-90px);
         }
 
-        .is-animating-out .testimony-img {
+        .testimony-box.is-hidden-state .quote-author,
+        .testimony-box.is-animating-out .quote-author {
             opacity: 0;
-            transform: scale(0.85) rotate(-15deg);
+            transform: translateX(90px);
+        }
+
+        .testimony-box.is-hidden-state .testimony-img,
+        .testimony-box.is-animating-out .testimony-img {
+            opacity: 0;
+            transform: scale(0.75) rotate(-360deg);
         }
 
         .slider-controls {
@@ -461,6 +513,10 @@
 </head>
 <body>
 
+    <div class="curtain-preloader" id="curtainPreloader" aria-hidden="true">
+        <div class="curtain-brand">ANUGERAH SURYA PRATAMA</div>
+    </div>
+
     <header id="navbar">
         <a href="#" class="logo">ANUGRAH SURYA PRATAMA</a>
         <nav>
@@ -534,7 +590,7 @@
 
     <section class="testimony-section" id="testimoni">
         <h2 class="section-title">Apa Kata Civitas Akademika</h2>
-        <div class="testimony-box">
+        <div class="testimony-box is-hidden-state">
             <div class="testimony-media">
                 <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Mahasiswa Fakultas Ilmu Komputer — UNPAM">
             </div>
@@ -580,6 +636,16 @@
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
 
     <script>
+        // Tirai putih buka otomatis ke atas setelah halaman siap
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('curtainPreloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('curtain-open');
+                }, 900);
+            }
+        });
+
         const candidates = {
             campus: [
                 'images.jpg',
@@ -695,6 +761,15 @@
             }
         }
 
+        function triggerTestimonyEnter(box) {
+            box.classList.remove('is-animating-out');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    box.classList.remove('is-hidden-state');
+                });
+            });
+        }
+
         function updateSlide() {
             if (isTransitioning) return;
             isTransitioning = true;
@@ -704,9 +779,15 @@
 
             setTimeout(() => {
                 renderSlideContent(currentSlide);
+                box.classList.add('is-hidden-state');
                 box.classList.remove('is-animating-out');
-                isTransitioning = false;
-            }, 300);
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        box.classList.remove('is-hidden-state');
+                        isTransitioning = false;
+                    });
+                });
+            }, 350);
         }
 
         function startAutoSlide() {
@@ -752,11 +833,13 @@
             if ('IntersectionObserver' in window) {
                 const observer = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
+                        const box = entry.target.querySelector('.testimony-box');
+                        if (!box) return;
                         if (entry.isIntersecting) {
-                            const box = entry.target.querySelector('.testimony-box');
-                            box.classList.add('is-animating-out');
-                            setTimeout(() => box.classList.remove('is-animating-out'), 60);
-                            observer.unobserve(entry.target);
+                            triggerTestimonyEnter(box);
+                        } else {
+                            // Reset agar setiap kali digulir keluar lalu masuk lagi efeknya terulang
+                            box.classList.add('is-hidden-state');
                         }
                     });
                 }, { threshold: 0.25 });
