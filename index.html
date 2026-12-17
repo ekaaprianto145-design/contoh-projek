@@ -161,13 +161,83 @@
             100% { transform: scale(1.06) translate3d(0, -1%, 0); }
         }
 
+        /* Bagian About + Efek Air Mengalir */
         .about-section {
+            position: relative;
             padding: 90px 8%;
             display: grid;
             grid-template-columns: 0.8fr 1.15fr 1.05fr;
             gap: 45px;
             align-items: center;
             background: #f3f1ed;
+            overflow: hidden;
+        }
+
+        .about-section::after {
+            content: "";
+            position: absolute;
+            left: -10%;
+            right: -10%;
+            bottom: -18px;
+            height: 36px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(13, 43, 82, 0.08) 0%, rgba(13, 43, 82, 0) 72%);
+            border-radius: 50%;
+            opacity: 0;
+            transform: translateX(-24px) scaleX(0.95);
+            transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .about-section.flow-active::after {
+            opacity: 1;
+            animation: waterWaveIdle 5.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes waterWaveIdle {
+            0% {
+                transform: translateX(-24px) translateY(0px) scaleX(0.98);
+            }
+            50% {
+                transform: translateX(12px) translateY(-3px) scaleX(1.02);
+            }
+            100% {
+                transform: translateX(28px) translateY(1px) scaleX(0.99);
+            }
+        }
+
+        .about-flow-item {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) skewY(0deg);
+            transition:
+                opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.15s cubic-bezier(0.19, 1, 0.22, 1);
+            will-change: transform, opacity;
+        }
+
+        .about-section.flow-active .experience-box.about-flow-item {
+            transition-delay: 0.05s;
+        }
+
+        .about-section.flow-active .about-media.about-flow-item {
+            transition-delay: 0.18s;
+        }
+
+        .about-section.flow-active .about-text.about-flow-item {
+            transition-delay: 0.32s;
+        }
+
+        .about-section.flow-hidden .about-flow-item {
+            opacity: 0;
+            transform: translate3d(-36px, 28px, 0) skewY(1.4deg);
+            transition-delay: 0s;
+        }
+
+        .about-section.flow-hidden .about-media.about-flow-item {
+            transform: translate3d(0px, 36px, 0) scale(0.97) skewY(-1deg);
+        }
+
+        .about-section.flow-hidden .about-text.about-flow-item {
+            transform: translate3d(36px, 28px, 0) skewY(1.2deg);
         }
 
         .experience-box {
@@ -330,6 +400,7 @@
             opacity: 0.9;
         }
 
+        /* Bagian Testimoni: tulisan masuk dari sisi luar + gambar berputar */
         .testimony-section {
             padding: 90px 15%;
             background: #fff;
@@ -368,7 +439,6 @@
             transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Posisi sebelum masuk / saat berganti: tulisan dari sisi luar, gambar berputar */
         .testimony-box.is-hidden-state .quote-text,
         .testimony-box.is-animating-out .quote-text {
             opacity: 0;
@@ -538,15 +608,15 @@
         </div>
     </section>
 
-    <section class="about-section" id="about">
-        <div class="experience-box">
+    <section class="about-section flow-hidden" id="about">
+        <div class="experience-box about-flow-item">
             <span>YEARS OF<br>EXPERIENCE</span>
             <h2>20</h2>
         </div>
-        <div class="about-media">
+        <div class="about-media about-flow-item">
             <img class="about-img" src="images (5).jpg" alt="Established 2006 INNERKITCHEN">
         </div>
-        <div class="about-text">
+        <div class="about-text about-flow-item">
             <h3>Established 2006</h3>
             <p>Since being founded in 2006, INNERKITCHEN has always been committed to providing the best service, so that from year to year INNERKITCHEN is increasingly trusted to handle various luxury residential projects.</p>
             <a href="#kontak" class="btn-about">About Us</a>
@@ -636,7 +706,6 @@
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
 
     <script>
-        // Tirai putih buka otomatis ke atas setelah halaman siap
         window.addEventListener('load', function() {
             const preloader = document.getElementById('curtainPreloader');
             if (preloader) {
@@ -709,6 +778,27 @@
                 navbar.classList.remove('scrolled');
             }
         });
+
+        const aboutSection = document.getElementById('about');
+        if (aboutSection && 'IntersectionObserver' in window) {
+            const aboutObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        aboutSection.classList.remove('flow-hidden');
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(() => {
+                                aboutSection.classList.add('flow-active');
+                            });
+                        });
+                    } else {
+                        aboutSection.classList.remove('flow-active');
+                        aboutSection.classList.add('flow-hidden');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            aboutObserver.observe(aboutSection);
+        }
 
         function filterCards(category, btn) {
             document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
@@ -838,7 +928,6 @@
                         if (entry.isIntersecting) {
                             triggerTestimonyEnter(box);
                         } else {
-                            // Reset agar setiap kali digulir keluar lalu masuk lagi efeknya terulang
                             box.classList.add('is-hidden-state');
                         }
                     });
