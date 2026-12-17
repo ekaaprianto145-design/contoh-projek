@@ -404,7 +404,7 @@
 <body>
 
     <header id="navbar">
-        <a href="#" class="logo">LPTI UNPAM</a>
+        <a href="#" class="logo">ANUGERAH SURYA PRATAMA</a>
         <nav>
             <ul>
                 <li><a href="#about">About</a></li>
@@ -419,8 +419,8 @@
         <div class="hero-slides">
             <img class="hero-bg-img hero-slide active" data-role="campus" src="images.jpg" alt="LPTI Universitas Pamulang">
             <img class="hero-bg-img hero-slide" data-role="students" src="images(1).jpg" alt="Mahasiswa LPTI Universitas Pamulang">
-             <img class="hero-bg-img hero-slide active" data-role="campus" src="images(2).jpg" alt="LPTI Universitas Pamulang">
-             <img class="hero-bg-img hero-slide active" data-role="campus" src="images(3).jpg" alt="LPTI Universitas Pamulang">
+            <img class="hero-bg-img hero-slide" data-role="campus" src="images(2).jpg" alt="Fasilitas LPTI Universitas Pamulang">
+            <img class="hero-bg-img hero-slide" data-role="campus" src="images(3).jpg" alt="Kegiatan LPTI Universitas Pamulang">
         </div>
     </section>
 
@@ -449,21 +449,21 @@
 
         <div class="grid-gallery">
             <div class="card" data-category="mahasiswa">
-                <img class="smart-img" data-role="students" src="foto2.jpg" alt="Mahasiswa UNPAM">
+                <img class="smart-img" data-role="students" src="images(1).jpg" alt="Portal Mahasiswa & E-Learning UNPAM">
                 <div class="card-overlay">
                     <h4>Portal Mahasiswa & E-Learning</h4>
                     <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
                 </div>
             </div>
             <div class="card" data-category="infrastruktur">
-                <img class="smart-img" data-role="campus" src="foto1.jpg" alt="Gedung Kampus UNPAM">
+                <img class="smart-img" data-role="campus" src="images(2).jpg" alt="Jaringan & Server Kampus UNPAM">
                 <div class="card-overlay">
                     <h4>Jaringan & Server Kampus</h4>
                     <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
                 </div>
             </div>
             <div class="card" data-category="sistem">
-                <img class="smart-img" data-role="students" src="foto2.jpg" alt="Helpdesk LPTI">
+                <img class="smart-img" data-role="students" src="images(4).jpg" alt="Helpdesk & Dukungan Teknis LPTI">
                 <div class="card-overlay">
                     <h4>Helpdesk & Dukungan Teknis</h4>
                     <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
@@ -519,18 +519,13 @@
     <script>
         const candidates = {
             campus: [
-                'foto1.jpg',
-                'foto1.png',
-                'foto1.jpeg',
-                'foto1.gif',
-                'kampus.jpg'
+                'images.jpg',
+                'images(2).jpg',
+                'images(3).jpg'
             ],
             students: [
-                'foto2.jpg',
-                'foto2.png',
-                'foto2.jpeg',
-                'foto2.gif',
-                'mahasiswa.jpg'
+                'images(1).jpg',
+                'images(4).jpg'
             ]
         };
 
@@ -549,12 +544,11 @@
                     notice.style.display = 'block';
                     notice.innerHTML =
                         '<strong>Gambar tidak ditemukan di folder yang sama.</strong><br>' +
-                        'Pastikan <code>foto1.jpg</code> dan <code>foto2.jpg</code> berada di folder yang sama dengan <code>index.html</code>.';
+                        'Pastikan file <code>images.jpg</code> hingga <code>images(4).jpg</code> berada di folder yang sama dengan <code>index.html</code>.';
                 }
             });
         });
 
-        // Ganti otomatis foto 1 & foto 2 terus-menerus pada hero
         const heroSlides = document.querySelectorAll('.hero-slide');
         let currentHeroSlide = 0;
 
