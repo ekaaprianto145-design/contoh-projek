@@ -81,6 +81,7 @@
             color: var(--accent-color);
         }
 
+        /* Hero Slider */
         .hero {
             position: relative;
             width: 100%;
@@ -101,12 +102,12 @@
             inset: 0;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.85s ease-in-out;
+            transition: opacity 1s ease-in-out;
         }
 
         .hero-slide.active {
             opacity: 1;
-            z-index: 2;
+            z-index: 1;
             pointer-events: auto;
         }
 
@@ -116,119 +117,11 @@
             object-fit: cover;
             object-position: center;
             display: block;
+        }
+
+        /* Normal subtle zoom untuk Slide 1, 3, 4 */
+        .hero-slide:not([data-slide="2"]) .hero-bg-img {
             animation: subtleZoom 18s ease-in-out infinite alternate;
-        }
-
-        /* Efek khusus Slide 2: gambar & tulisan seakan berputar setiap kali Slide 2 dibuka */
-        .hero-slide[data-slide="2"].active .hero-bg-img {
-            animation: slide2ImgSpinIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards, subtleZoom 18s ease-in-out 1.15s infinite alternate;
-        }
-
-        .slide2-caption {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 10%;
-            background: linear-gradient(90deg, rgba(13, 43, 82, 0.78) 0%, rgba(13, 43, 82, 0.35) 55%, rgba(13, 43, 82, 0.15) 100%);
-            color: #fff;
-            opacity: 0;
-            transform: rotate(-8deg) scale(0.92);
-            transform-origin: center center;
-        }
-
-        .hero-slide[data-slide="2"].active .slide2-caption {
-            animation: slide2TextSpinIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .slide2-badge {
-            display: inline-block;
-            width: fit-content;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--accent-color);
-            border-left: 3px solid var(--accent-color);
-            padding-left: 12px;
-            margin-bottom: 12px;
-        }
-
-        .slide2-caption h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.8rem, 4vw, 3.2rem);
-            line-height: 1.2;
-            max-width: 720px;
-            margin-bottom: 14px;
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-        }
-
-        .slide2-caption p {
-            font-size: 1rem;
-            max-width: 640px;
-            color: rgba(255, 255, 255, 0.92);
-        }
-
-        .hero-controls {
-            position: absolute;
-            bottom: 28px;
-            right: 60px;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .hero-dot-btn {
-            padding: 7px 14px;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            background: rgba(13, 43, 82, 0.65);
-            color: #fff;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            cursor: pointer;
-            backdrop-filter: blur(4px);
-            transition: all 0.25s ease;
-        }
-
-        .hero-dot-btn.active,
-        .hero-dot-btn:hover {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            color: #111;
-        }
-
-        @keyframes slide2ImgSpinIn {
-            0% {
-                opacity: 0.35;
-                transform: rotate(-18deg) scale(1.22);
-            }
-            65% {
-                opacity: 1;
-                transform: rotate(3deg) scale(1.04);
-            }
-            100% {
-                opacity: 1;
-                transform: rotate(0deg) scale(1);
-            }
-        }
-
-        @keyframes slide2TextSpinIn {
-            0% {
-                opacity: 0;
-                transform: rotate(-18deg) scale(0.84) translateY(24px);
-            }
-            65% {
-                opacity: 1;
-                transform: rotate(3deg) scale(1.02) translateY(-2px);
-            }
-            100% {
-                opacity: 1;
-                transform: rotate(0deg) scale(1) translateY(0);
-            }
         }
 
         @keyframes subtleZoom {
@@ -236,6 +129,120 @@
             100% { transform: scale(1.06) translate3d(0, -1%, 0); }
         }
 
+        /* KHUSUS SLIDE 2: Efek Masuk & Berputar (Spinning Entrance) */
+        .hero-slide[data-slide="2"] {
+            overflow: hidden;
+        }
+
+        .hero-slide[data-slide="2"].active .hero-bg-img {
+            animation: slide2SpinIn 1.3s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+            transform-origin: center center;
+        }
+
+        .slide2-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            background: linear-gradient(90deg, rgba(13, 43, 82, 0.85) 0%, rgba(13, 43, 82, 0.4) 60%, rgba(13, 43, 82, 0.1) 100%);
+            color: #fff;
+            opacity: 0;
+            transform: scale(0.7) rotate(-35deg);
+            transform-origin: center center;
+        }
+
+        .hero-slide[data-slide="2"].active .slide2-content {
+            animation: slide2TextSpinIn 1.4s cubic-bezier(0.25, 1, 0.35, 1) 0.15s forwards;
+        }
+
+        .slide2-tag {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            border-left: 3px solid var(--accent-color);
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+
+        .slide2-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            line-height: 1.2;
+            max-width: 750px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .slide2-content p {
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            max-width: 650px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Navigasi Slide */
+        .hero-nav-dots {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+        }
+
+        .hero-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-dot.active,
+        .hero-dot:hover {
+            background: var(--accent-color);
+            transform: scale(1.2);
+            border-color: #fff;
+        }
+
+        /* Animasi Berputar Slide 2 */
+        @keyframes slide2SpinIn {
+            0% {
+                opacity: 0;
+                transform: scale(1.4) rotate(45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes slide2TextSpinIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) rotate(-35deg) translate(-50px, 30px);
+            }
+            70% {
+                opacity: 0.9;
+                transform: scale(1.05) rotate(4deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg) translate(0, 0);
+            }
+        }
+
+        /* Sections */
         .about-section {
             padding: 100px 10%;
             display: grid;
@@ -512,8 +519,8 @@
             header { padding: 15px 25px; }
             nav ul { display: none; }
             .about-section { grid-template-columns: 1fr; padding: 60px 8%; }
-            .hero { height: 60vh; }
-            .hero-controls { right: 20px; bottom: 16px; }
+            .hero { height: 65vh; }
+            .hero-nav-dots { right: 20px; bottom: 20px; }
         }
     </style>
 </head>
@@ -533,37 +540,38 @@
 
     <section class="hero" id="top">
         <div class="hero-slides">
-            <!-- Slide 1 -->
+            <!-- Slide 1 (Normal): Kampus Utama -->
             <div class="hero-slide active" data-slide="1">
                 <img class="hero-bg-img" data-role="campus" src="images.jpg" alt="LPTI Universitas Pamulang">
             </div>
 
-            <!-- Slide 2: Tampilan seperti layar/gambar dengan tulisan sama & efek berputar setiap kali dibuka -->
+            <!-- Slide 2 (Yang Diubah): Dapur Mewah Sesuai Layar Gambar & Efek Berputar -->
             <div class="hero-slide" data-slide="2">
-                <img class="hero-bg-img" data-role="students" src="images(1).jpg" alt="Mahasiswa LPTI Universitas Pamulang">
-                <div class="slide2-caption">
-                    <span class="slide2-badge">Komitmen Digital • 100% Terintegrasi Kampus</span>
+                <img class="hero-bg-img" src="5063813973569100769.jpg" alt="Kitchen Interior Modern">
+                <div class="slide2-content">
+                    <span class="slide2-tag">Komitmen Digital • 100% Terintegrasi Kampus</span>
                     <h2>Inovasi Teknologi untuk Civitas Akademika</h2>
                     <p>Lembaga Pengembangan Teknologi Informasi (LPTI) Universitas Pamulang berkomitmen memberikan layanan infrastruktur jaringan, pengembangan sistem informasi akademik, serta dukungan teknis terbaik bagi seluruh mahasiswa, dosen, dan staf.</p>
+                    <a href="#kontak" class="btn-dark" style="align-self: flex-start;">Hubungi Helpdesk</a>
                 </div>
             </div>
 
-            <!-- Slide 3 -->
+            <!-- Slide 3 (Normal): Fasilitas -->
             <div class="hero-slide" data-slide="3">
                 <img class="hero-bg-img" data-role="campus" src="images(2).jpg" alt="Fasilitas LPTI Universitas Pamulang">
             </div>
 
-            <!-- Slide 4 -->
+            <!-- Slide 4 (Normal): Kegiatan -->
             <div class="hero-slide" data-slide="4">
                 <img class="hero-bg-img" data-role="campus" src="images(3).jpg" alt="Kegiatan LPTI Universitas Pamulang">
             </div>
         </div>
 
-        <div class="hero-controls" aria-label="Kontrol Slide Hero">
-            <button type="button" class="hero-dot-btn active" onclick="goToHeroSlide(0)">Slide 1</button>
-            <button type="button" class="hero-dot-btn" onclick="goToHeroSlide(1)">Slide 2</button>
-            <button type="button" class="hero-dot-btn" onclick="goToHeroSlide(2)">Slide 3</button>
-            <button type="button" class="hero-dot-btn" onclick="goToHeroSlide(3)">Slide 4</button>
+        <div class="hero-nav-dots">
+            <span class="hero-dot active" onclick="setSlide(0)"></span>
+            <span class="hero-dot" onclick="setSlide(1)"></span>
+            <span class="hero-dot" onclick="setSlide(2)"></span>
+            <span class="hero-dot" onclick="setSlide(3)"></span>
         </div>
     </section>
 
@@ -674,6 +682,7 @@
 
         document.querySelectorAll('.hero-bg-img, .smart-img').forEach(img => {
             const role = img.getAttribute('data-role');
+            if (!role) return;
             const list = candidates[role] || [img.getAttribute('src')];
             let idx = 0;
 
@@ -692,42 +701,56 @@
             });
         });
 
-        const heroSlides = document.querySelectorAll('.hero-slide');
-        const heroDotBtns = document.querySelectorAll('.hero-dot-btn');
-        let currentHeroSlide = 0;
+        // Slider Hero Logic
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+        let currentHero = 0;
+        let slideInterval;
 
-        function triggerSlide2SpinAnimation(slideEl) {
-            if (!slideEl || slideEl.getAttribute('data-slide') !== '2') return;
-            const animatedTargets = slideEl.querySelectorAll('.hero-bg-img, .slide2-caption');
-            animatedTargets.forEach(el => {
-                el.style.animation = 'none';
-                void el.offsetWidth; // paksa reflow agar animasi berputar terulang setiap kali Slide 2 dibuka
-                el.style.animation = '';
+        function setSlide(idx) {
+            slides[currentHero].classList.remove('active');
+            dots[currentHero].classList.remove('active');
+
+            currentHero = idx;
+
+            slides[currentHero].classList.add('active');
+            dots[currentHero].classList.add('active');
+
+            // Khusus Slide 2: Reset & Trigger Animasi Berputar setiap kali slide aktif
+            const slide2 = slides[currentHero];
+            if (slide2.getAttribute('data-slide') === '2') {
+                const img = slide2.querySelector('.hero-bg-img');
+                const content = slide2.querySelector('.slide2-content');
+
+                img.style.animation = 'none';
+                content.style.animation = 'none';
+
+                void img.offsetWidth; // trigger reflow
+                void content.offsetWidth;
+
+                img.style.animation = 'slide2SpinIn 1.3s cubic-bezier(0.25, 1, 0.35, 1) forwards';
+                content.style.animation = 'slide2TextSpinIn 1.4s cubic-bezier(0.25, 1, 0.35, 1) 0.15s forwards';
+            }
+        }
+
+        function nextHeroSlide() {
+            let nextIdx = (currentHero + 1) % slides.length;
+            setSlide(nextIdx);
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(nextHeroSlide, 5000);
+        }
+
+        startAutoSlide();
+
+        // Pause auto-slide saat pengguna berinteraksi manual, lalu lanjut lagi
+        document.querySelectorAll('.hero-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                startAutoSlide();
             });
-        }
-
-        function goToHeroSlide(index) {
-            if (heroSlides.length === 0) return;
-            heroSlides[currentHeroSlide].classList.remove('active');
-            if (heroDotBtns[currentHeroSlide]) {
-                heroDotBtns[currentHeroSlide].classList.remove('active');
-            }
-
-            currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
-            const activeSlide = heroSlides[currentHeroSlide];
-            activeSlide.classList.add('active');
-            if (heroDotBtns[currentHeroSlide]) {
-                heroDotBtns[currentHeroSlide].classList.add('active');
-            }
-
-            triggerSlide2SpinAnimation(activeSlide);
-        }
-
-        if (heroSlides.length > 1) {
-            setInterval(() => {
-                goToHeroSlide(currentHeroSlide + 1);
-            }, 4000);
-        }
+        });
 
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
