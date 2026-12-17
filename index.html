@@ -301,17 +301,38 @@
             margin: 30px auto 0;
         }
 
-        .quote-text {
-            font-style: italic;
-            font-size: 1.15rem;
-            color: var(--text-dark);
-            margin-bottom: 20px;
+        .testimony-media {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 6px 18px rgba(13, 43, 82, 0.15);
         }
 
+        .testimony-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .quote-text,
         .quote-author {
-            font-weight: 700;
-            color: var(--primary-color);
-            letter-spacing: 1px;
+            transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .is-animating-out .quote-text,
+        .is-animating-out .quote-author {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        .is-animating-out .testimony-img {
+            opacity: 0;
+            transform: scale(0.85) rotate(-15deg);
         }
 
         .slider-controls {
@@ -514,6 +535,9 @@
     <section class="testimony-section" id="testimoni">
         <h2 class="section-title">Apa Kata Civitas Akademika</h2>
         <div class="testimony-box">
+            <div class="testimony-media">
+                <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Mahasiswa Fakultas Ilmu Komputer — UNPAM">
+            </div>
             <p class="quote-text" id="quoteText">"Sistem informasi dan e-learning UNPAM sangat membantu proses perkuliahan kami menjadi lebih fleksibel dan terstruktur."</p>
             <div class="quote-author" id="quoteAuthor">Mahasiswa Fakultas Ilmu Komputer — UNPAM</div>
             <div class="slider-controls">
@@ -636,34 +660,112 @@
         const testimonies = [
             {
                 text: '"Sistem informasi dan e-learning UNPAM sangat membantu proses perkuliahan kami menjadi lebih fleksibel dan terstruktur."',
-                author: 'Mahasiswa Fakultas Ilmu Komputer — UNPAM'
+                author: 'Mahasiswa Fakultas Ilmu Komputer — UNPAM',
+                img: 'images(1).jpg'
             },
             {
                 text: '"Tim Helpdesk LPTI merespons kendala teknis akun dengan sangat cepat dan solutif."',
-                author: 'Dosen Fakultas Ekonomi & Bisnis — UNPAM'
+                author: 'Dosen Fakultas Ekonomi & Bisnis — UNPAM',
+                img: 'images(4).jpg'
             },
             {
                 text: '"Infrastruktur jaringan Wi-Fi di lingkungan kampus sangat mendukung kegiatan riset dan tugas akhir."',
-                author: 'Mahasiswa Teknik Informatika — UNPAM'
+                author: 'Mahasiswa Teknik Informatika — UNPAM',
+                img: 'images(2).jpg'
             }
         ];
 
         let currentSlide = 0;
+        let isTransitioning = false;
+        let autoSlideTimer = null;
+        let isHovered = false;
+        const AUTO_SLIDE_DELAY = 4000;
+
+        function renderSlideContent(index) {
+            const quoteText = document.getElementById('quoteText');
+            const quoteAuthor = document.getElementById('quoteAuthor');
+            const quoteImg = document.getElementById('quoteImg');
+
+            quoteText.textContent = testimonies[index].text;
+            quoteAuthor.textContent = testimonies[index].author;
+
+            if (quoteImg && testimonies[index].img) {
+                quoteImg.src = testimonies[index].img;
+                quoteImg.alt = testimonies[index].author;
+            }
+        }
 
         function updateSlide() {
-            document.getElementById('quoteText').textContent = testimonies[currentSlide].text;
-            document.getElementById('quoteAuthor').textContent = testimonies[currentSlide].author;
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            const box = document.querySelector('.testimony-box');
+            box.classList.add('is-animating-out');
+
+            setTimeout(() => {
+                renderSlideContent(currentSlide);
+                box.classList.remove('is-animating-out');
+                isTransitioning = false;
+            }, 300);
+        }
+
+        function startAutoSlide() {
+            stopAutoSlide();
+            if (isHovered) return;
+            autoSlideTimer = setInterval(() => {
+                currentSlide = (currentSlide + 1) % testimonies.length;
+                updateSlide();
+            }, AUTO_SLIDE_DELAY);
+        }
+
+        function stopAutoSlide() {
+            if (autoSlideTimer) {
+                clearInterval(autoSlideTimer);
+                autoSlideTimer = null;
+            }
         }
 
         function nextSlide() {
             currentSlide = (currentSlide + 1) % testimonies.length;
             updateSlide();
+            startAutoSlide();
         }
 
         function prevSlide() {
             currentSlide = (currentSlide - 1 + testimonies.length) % testimonies.length;
             updateSlide();
+            startAutoSlide();
         }
+
+        const testimonySection = document.getElementById('testimoni');
+        if (testimonySection) {
+            testimonySection.addEventListener('mouseenter', () => {
+                isHovered = true;
+                stopAutoSlide();
+            });
+
+            testimonySection.addEventListener('mouseleave', () => {
+                isHovered = false;
+                startAutoSlide();
+            });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const box = entry.target.querySelector('.testimony-box');
+                            box.classList.add('is-animating-out');
+                            setTimeout(() => box.classList.remove('is-animating-out'), 60);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+
+                observer.observe(testimonySection);
+            }
+        }
+
+        startAutoSlide();
     </script>
 </body>
 </html>
