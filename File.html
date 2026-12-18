@@ -26,8 +26,7 @@
     }
 
     .btn-back,
-    .controls,
-    .center-title {
+    .controls {
       transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -35,11 +34,6 @@
     body.is-entering .controls {
       opacity: 0;
       transform: translateY(10px);
-    }
-
-    body.is-entering .center-title {
-      opacity: 0;
-      transform: translateY(8px);
     }
 
     .btn-back {
@@ -79,12 +73,30 @@
       cursor: grabbing;
     }
 
+    /* Mulai di tengah foto, lalu naik ke atas setelah efek ular berhenti */
     .center-title {
       position: absolute;
-      z-index: 5;
+      top: 50%;
+      left: 50%;
+      z-index: 20;
       text-align: center;
       pointer-events: none;
-      padding: 20px;
+      padding: 16px 24px;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.96);
+      transition:
+        top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s ease;
+    }
+
+    body:not(.is-entering) .center-title {
+      opacity: 1;
+    }
+
+    .center-title.risen {
+      top: 84px;
+      transform: translate(-50%, 0) scale(0.88);
     }
 
     .center-title h1 {
@@ -94,7 +106,7 @@
       color: #0d2b52;
       text-transform: uppercase;
       line-height: 1.3;
-      text-shadow: 0 2px 15px rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 15px rgba(255, 255, 255, 0.92);
     }
 
     .center-title p {
@@ -257,6 +269,10 @@
         height: 145px;
       }
 
+      .center-title.risen {
+        top: 76px;
+      }
+
       .lightbox-thumb {
         width: 68px;
         height: 48px;
@@ -269,7 +285,7 @@
   <a href="index.html" class="btn-back">&#8592; Kembali</a>
 
   <div class="scene" id="scene">
-    <div class="center-title">
+    <div class="center-title" id="centerTitle">
       <h1>ANUGERAH<br>SURYA PRATAMA</h1>
       <p>Geser atau sentuh foto &bull; Klik lagi untuk melebarkan</p>
     </div>
@@ -305,6 +321,7 @@
 
     const carousel = document.getElementById('carousel');
     const scene = document.getElementById('scene');
+    const centerTitle = document.getElementById('centerTitle');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxThumbs = document.getElementById('lightboxThumbs');
@@ -340,7 +357,6 @@
         const targetTransform = getCircleTransform(index, total, radius);
 
         if (!hasPlayedSnakeIntro) {
-          // Posisi awal: pojok kanan bawah (keluar seperti ekor ular)
           item.style.transform = `translate3d(${cornerX}px, ${cornerY}px, -420px) rotateY(-260deg) scale(0.35)`;
           item.style.opacity = '0';
         } else {
@@ -376,7 +392,9 @@
 
       if (!hasPlayedSnakeIntro) {
         const items = [...carousel.querySelectorAll('.carousel-item')];
-        const stepDelay = 110; // jeda antar foto agar menyerupai ekor ular
+        const stepDelay = 110;
+        const itemDuration = 1150;
+        const totalSnakeTime = (items.length - 1) * stepDelay + itemDuration;
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -391,8 +409,13 @@
               setTimeout(() => {
                 item.style.transitionDelay = '';
                 item.classList.add('settled');
-              }, 1250 + delay);
+              }, itemDuration + 100 + delay);
             });
+
+            // Setelah seluruh ekor ular berhenti, naikkan judul dari tengah ke atas
+            setTimeout(() => {
+              centerTitle.classList.add('risen');
+            }, totalSnakeTime + 150);
 
             hasPlayedSnakeIntro = true;
           });
