@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #0d2b52;
+            --primary-color: #222222;
             --accent-color: #b83b36;
             --gold-accent: #d4af37;
             --light-bg: #f8f9fa;
@@ -25,6 +25,11 @@
             scroll-behavior: smooth;
         }
 
+        section[id],
+        footer[id] {
+            scroll-margin-top: 88px;
+        }
+
         body {
             font-family: 'Montserrat', sans-serif;
             color: var(--text-dark);
@@ -33,7 +38,7 @@
             background: #ffffff;
         }
 
-        /* Tirai elegan (halus, tidak alay) */
+        /* Tirai elegan */
         .curtain-preloader {
             position: fixed;
             inset: 0;
@@ -89,22 +94,19 @@
             opacity: 0;
         }
 
+        /* Header statis di atas tanpa warna biru */
         header {
-            position: fixed;
+            position: absolute;
             top: 0;
+            left: 0;
             width: 100%;
             padding: 20px 60px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            transition: background 0.3s ease, padding 0.3s ease;
-        }
-
-        header.scrolled {
-            background: rgba(13, 43, 82, 0.96);
-            padding: 15px 60px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            background: transparent;
+            box-shadow: none;
         }
 
         .logo {
@@ -115,7 +117,7 @@
             text-decoration: none;
             border-left: 3px solid var(--gold-accent);
             padding-left: 12px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
         }
 
         nav ul {
@@ -131,7 +133,7 @@
             font-weight: 600;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
             transition: color 0.3s;
         }
 
@@ -144,7 +146,7 @@
             width: 100%;
             height: 100vh;
             overflow: hidden;
-            background-color: var(--primary-color);
+            background-color: #1f1f1f;
         }
 
         .hero-slides {
@@ -198,7 +200,7 @@
             right: -10%;
             bottom: -18px;
             height: 36px;
-            background: radial-gradient(ellipse at 50% 0%, rgba(13, 43, 82, 0.08) 0%, rgba(13, 43, 82, 0) 72%);
+            background: radial-gradient(ellipse at 50% 0%, rgba(34, 34, 34, 0.08) 0%, rgba(34, 34, 34, 0) 72%);
             border-radius: 50%;
             opacity: 0;
             transform: translateX(-24px) scaleX(0.95);
@@ -269,7 +271,7 @@
             height: 460px;
             overflow: hidden;
             background: #e5e2dc;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
         }
 
         .about-media img {
@@ -305,7 +307,7 @@
             font-weight: 500;
             letter-spacing: 0.5px;
             border: 1px solid #e2dfd9;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
         }
 
@@ -415,7 +417,7 @@
             transform: scale(1.04);
         }
 
-        /* Bagian Testimoni: Foto bulat besar di tengah, tulisan di kiri & kanan */
+        /* Bagian Testimoni */
         .testimony-section {
             padding: 90px 10%;
             background: var(--light-bg);
@@ -446,7 +448,7 @@
             border-radius: 50%;
             overflow: hidden;
             border: 4px solid var(--gold-accent);
-            box-shadow: 0 12px 28px rgba(13, 43, 82, 0.18);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
             flex-shrink: 0;
         }
 
@@ -568,7 +570,7 @@
             right: 25px;
             width: 55px;
             height: 55px;
-            background: var(--primary-color);
+            background: var(--accent-color);
             color: #fff;
             border-radius: 50%;
             display: flex;
@@ -576,8 +578,8 @@
             justify-content: center;
             text-decoration: none;
             font-size: 1.4rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, background-color 0.3s, color 0.3s;
             z-index: 999;
         }
 
@@ -585,22 +587,6 @@
             transform: scale(1.1);
             background: var(--gold-accent);
             color: #111;
-        }
-
-        #imgNotice {
-            display: none;
-            position: fixed;
-            bottom: 92px;
-            right: 25px;
-            max-width: 340px;
-            background: #7f1d1d;
-            color: #fff;
-            padding: 12px 14px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            line-height: 1.45;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-            z-index: 1000;
         }
 
         @media (max-width: 992px) {
@@ -661,7 +647,7 @@
     </div>
 
     <header id="navbar">
-        <a href="#top" class="logo">ANUGRAH SURYA PRATAMA</a>
+        <a href="#top" class="logo">ANUGERAH SURYA PRATAMA</a>
         <nav>
             <ul>
                 <li><a href="#about">About</a></li>
@@ -687,11 +673,11 @@
             <h2>20</h2>
         </div>
         <div class="about-media about-flow-item">
-            <img class="about-img" src="images (5).jpg" alt="Established 2006 INNERKITCHEN">
+            <img class="about-img" src="images (5).jpg" alt="Established 2006 ANUGERAH SURYA PRATAMA">
         </div>
         <div class="about-text about-flow-item">
             <h3>Established 2006</h3>
-            <p>Since being founded in 2006, INNERKITCHEN has always been committed to providing the best service, so that from year to year INNERKITCHEN is increasingly trusted to handle various luxury residential projects.</p>
+            <p>Since being founded in 2006, ANUGERAH SURYA PRATAMA has always been committed to providing the best service, so that from year to year it is increasingly trusted to handle various luxury residential projects.</p>
             <a href="index_2.html" class="btn-about">About Us</a>
         </div>
     </section>
@@ -756,7 +742,6 @@
         </div>
     </footer>
 
-    <div id="imgNotice"></div>
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Kami">&#9993;</a>
 
     <script>
@@ -772,28 +757,22 @@
 
         resetToTopOnReload();
 
-        window.addEventListener('load', function() {
+        function runCurtainAnimation(preloader, openDelay, doneDelay) {
+            if (!preloader) return;
+            preloader.classList.remove('is-open', 'is-done');
+            setTimeout(() => preloader.classList.add('is-open'), openDelay);
+            setTimeout(() => preloader.classList.add('is-done'), doneDelay);
+        }
+
+        window.addEventListener('load', function () {
             resetToTopOnReload();
-            const preloader = document.getElementById('curtainPreloader');
-            if (preloader) {
-                setTimeout(() => {
-                    preloader.classList.add('is-open');
-                }, 450);
-                setTimeout(() => {
-                    preloader.classList.add('is-done');
-                }, 1400);
-            }
+            runCurtainAnimation(document.getElementById('curtainPreloader'), 450, 1400);
         });
 
-        window.addEventListener('pageshow', function(event) {
-            resetToTopOnReload();
+        window.addEventListener('pageshow', function (event) {
             if (event.persisted) {
-                const preloader = document.getElementById('curtainPreloader');
-                if (preloader) {
-                    preloader.classList.remove('is-done');
-                    setTimeout(() => preloader.classList.add('is-open'), 150);
-                    setTimeout(() => preloader.classList.add('is-done'), 1100);
-                }
+                resetToTopOnReload();
+                runCurtainAnimation(document.getElementById('curtainPreloader'), 150, 1100);
             }
         });
 
@@ -879,26 +858,13 @@
             }, 4000);
         }
 
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
         const aboutSection = document.getElementById('about');
         if (aboutSection && 'IntersectionObserver' in window) {
             const aboutObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         aboutSection.classList.remove('flow-hidden');
-                        requestAnimationFrame(() => {
-                            requestAnimationFrame(() => {
-                                aboutSection.classList.add('flow-active');
-                            });
-                        });
+                        requestAnimationFrame(() => aboutSection.classList.add('flow-active'));
                     } else {
                         aboutSection.classList.remove('flow-active');
                         aboutSection.classList.add('flow-hidden');
@@ -947,20 +913,16 @@
             }
         }
 
-        function triggerTestimonyEnter(box) {
-            box.classList.remove('is-animating-out');
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    box.classList.remove('is-hidden-state');
-                });
-            });
-        }
-
         function updateSlide() {
             if (isTransitioning) return;
             isTransitioning = true;
 
             const box = document.querySelector('.testimony-box');
+            if (!box) {
+                isTransitioning = false;
+                return;
+            }
+
             box.classList.add('is-animating-out');
 
             setTimeout(() => {
@@ -968,10 +930,8 @@
                 box.classList.add('is-hidden-state');
                 box.classList.remove('is-animating-out');
                 requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        box.classList.remove('is-hidden-state');
-                        isTransitioning = false;
-                    });
+                    box.classList.remove('is-hidden-state');
+                    isTransitioning = false;
                 });
             }, 350);
         }
@@ -1020,9 +980,9 @@
                 const observer = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         const box = entry.target.querySelector('.testimony-box');
-                        if (!box) return;
+                        if (!box || isTransitioning) return;
                         if (entry.isIntersecting) {
-                            triggerTestimonyEnter(box);
+                            box.classList.remove('is-animating-out', 'is-hidden-state');
                         } else {
                             box.classList.add('is-hidden-state');
                         }
