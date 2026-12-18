@@ -29,46 +29,138 @@
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
+            background: #ffffff;
         }
 
-        /* Tirai pembuka putih saat masuk website */
-        .curtain-preloader {
+        /* Tirai Pembuka & Penutup 3D (bukan persegi polosan) */
+        .curtain-3d-stage {
             position: fixed;
             inset: 0;
-            background: #ffffff;
             z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            text-align: center;
-            transform: translateY(0);
-            transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.95s ease;
+            perspective: 1800px;
+            transform-style: preserve-3d;
+            pointer-events: none;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
-        .curtain-preloader.curtain-open {
-            transform: translateY(-100%);
+        .curtain-3d-stage.is-active {
+            pointer-events: all;
+        }
+
+        .curtain-3d-stage.is-done {
+            opacity: 0;
             visibility: hidden;
+        }
+
+        .curtain-3d-panels {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transform-style: preserve-3d;
+        }
+
+        .curtain-panel {
+            position: relative;
+            height: 100%;
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.08) 0px,
+                    rgba(255, 255, 255, 0.08) 18px,
+                    rgba(13, 43, 82, 0.14) 18px,
+                    rgba(13, 43, 82, 0.14) 36px,
+                    rgba(212, 175, 55, 0.06) 36px,
+                    rgba(212, 175, 55, 0.06) 40px
+                ),
+                linear-gradient(160deg, #ffffff 0%, #f3f1ed 55%, #e6e2da 100%);
+            box-shadow:
+                inset 0 0 80px rgba(13, 43, 82, 0.18),
+                0 20px 60px rgba(0, 0, 0, 0.25);
+            transform-style: preserve-3d;
+            transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
+            overflow: hidden;
+        }
+
+        .curtain-panel.left {
+            transform-origin: left center;
+            border-right: 2px solid rgba(212, 175, 55, 0.55);
+        }
+
+        .curtain-panel.right {
+            transform-origin: right center;
+            border-left: 2px solid rgba(212, 175, 55, 0.55);
+        }
+
+        /* Lipatan kain 3D di tengah */
+        .curtain-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.06) 0%,
+                rgba(255, 255, 255, 0.55) 25%,
+                rgba(0, 0, 0, 0.16) 55%,
+                rgba(255, 255, 255, 0.35) 85%,
+                rgba(0, 0, 0, 0.22) 100%
+            );
             pointer-events: none;
+        }
+
+        .curtain-3d-stage.is-closed .curtain-panel.left {
+            transform: rotateY(0deg) translateZ(0px);
+        }
+
+        .curtain-3d-stage.is-closed .curtain-panel.right {
+            transform: rotateY(0deg) translateZ(0px);
+        }
+
+        .curtain-3d-stage.is-open .curtain-panel.left {
+            transform: rotateY(-108deg) translateZ(60px);
+        }
+
+        .curtain-3d-stage.is-open .curtain-panel.right {
+            transform: rotateY(108deg) translateZ(60px);
+        }
+
+        .curtain-brand-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(90px);
+            z-index: 5;
+            padding: 16px 32px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            box-shadow: 0 18px 45px rgba(13, 43, 82, 0.2);
+            text-align: center;
+            transition: opacity 0.45s ease, transform 0.65s ease;
+        }
+
+        .curtain-3d-stage.is-open .curtain-brand-badge {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.92) translateZ(20px);
         }
 
         .curtain-brand {
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.35rem, 3.6vw, 2.5rem);
+            font-size: clamp(1.1rem, 2.8vw, 2rem);
             font-weight: 700;
             letter-spacing: 4px;
             color: var(--primary-color);
             text-transform: uppercase;
-            opacity: 0;
-            transform: translateY(16px);
-            animation: brandReveal 0.65s ease forwards;
+            white-space: nowrap;
         }
 
-        @keyframes brandReveal {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .curtain-sub {
+            margin-top: 4px;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            color: #9e7d1e;
+            text-transform: uppercase;
         }
 
         header {
@@ -194,15 +286,9 @@
         }
 
         @keyframes waterWaveIdle {
-            0% {
-                transform: translateX(-24px) translateY(0px) scaleX(0.98);
-            }
-            50% {
-                transform: translateX(12px) translateY(-3px) scaleX(1.02);
-            }
-            100% {
-                transform: translateX(28px) translateY(1px) scaleX(0.99);
-            }
+            0% { transform: translateX(-24px) translateY(0px) scaleX(0.98); }
+            50% { transform: translateX(12px) translateY(-3px) scaleX(1.02); }
+            100% { transform: translateX(28px) translateY(1px) scaleX(0.99); }
         }
 
         .about-flow-item {
@@ -214,17 +300,9 @@
             will-change: transform, opacity;
         }
 
-        .about-section.flow-active .experience-box.about-flow-item {
-            transition-delay: 0.05s;
-        }
-
-        .about-section.flow-active .about-media.about-flow-item {
-            transition-delay: 0.18s;
-        }
-
-        .about-section.flow-active .about-text.about-flow-item {
-            transition-delay: 0.32s;
-        }
+        .about-section.flow-active .experience-box.about-flow-item { transition-delay: 0.05s; }
+        .about-section.flow-active .about-media.about-flow-item { transition-delay: 0.18s; }
+        .about-section.flow-active .about-text.about-flow-item { transition-delay: 0.32s; }
 
         .about-section.flow-hidden .about-flow-item {
             opacity: 0;
@@ -240,9 +318,7 @@
             transform: translate3d(36px, 28px, 0) skewY(1.2deg);
         }
 
-        .experience-box {
-            padding-left: 10px;
-        }
+        .experience-box { padding-left: 10px; }
 
         .experience-box span {
             display: block;
@@ -313,9 +389,10 @@
             border-color: #b83b36;
         }
 
+        /* Bagian Layanan & Fasilitas — Gaya Showcase Seperti Screenshot */
         .collection-section {
-            padding: 90px 10%;
-            background: var(--light-bg);
+            padding: 90px 6%;
+            background: #ffffff;
             text-align: center;
         }
 
@@ -323,14 +400,28 @@
             font-family: 'Playfair Display', serif;
             font-size: 2.3rem;
             color: var(--primary-color);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 2px;
+            background: var(--accent-color);
         }
 
         .filter-tabs {
             display: flex;
             justify-content: center;
-            gap: 25px;
-            margin-bottom: 40px;
+            gap: 28px;
+            margin: 24px 0 36px;
             flex-wrap: wrap;
         }
 
@@ -339,31 +430,84 @@
             border: none;
             font-family: 'Montserrat', sans-serif;
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-muted);
             cursor: pointer;
-            padding-bottom: 5px;
+            padding-bottom: 6px;
             border-bottom: 2px solid transparent;
-            transition: all 0.3s;
+            transition: all 0.25s ease;
         }
 
         .filter-tabs button.active,
         .filter-tabs button:hover {
             color: var(--primary-color);
+            font-weight: 600;
             border-bottom: 2px solid var(--accent-color);
         }
 
-        .grid-gallery {
+        .showcase-layout {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: 165px 1fr;
+            gap: 28px;
+            align-items: start;
+            text-align: left;
+        }
+
+        .showcase-sidebar {
+            padding-top: 8px;
+        }
+
+        .btn-all-collection {
+            display: inline-block;
+            padding: 11px 22px;
+            border: 1px solid #d4cfc7;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            background: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .btn-all-collection:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .showcase-hint {
+            margin-top: 16px;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            color: #8c8c8c;
+            text-transform: uppercase;
+        }
+
+        .grid-gallery {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            padding-bottom: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(13, 43, 82, 0.25) transparent;
+            cursor: grab;
+        }
+
+        .grid-gallery:active {
+            cursor: grabbing;
         }
 
         .card {
             position: relative;
+            flex: 0 0 340px;
             overflow: hidden;
-            height: 320px;
+            height: 360px;
             background: var(--primary-color);
+            scroll-snap-align: start;
+            border: 1px solid #eceae4;
+            box-shadow: 0 8px 24px rgba(13, 43, 82, 0.06);
         }
 
         .card img {
@@ -371,39 +515,42 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.6s ease;
+            transition: transform 0.65s ease;
         }
 
         .card:hover img {
-            transform: scale(1.07);
+            transform: scale(1.06);
         }
 
         .card-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(13, 43, 82, 0.9), transparent);
+            background: linear-gradient(to top, rgba(13, 43, 82, 0.92) 0%, rgba(13, 43, 82, 0.25) 55%, transparent 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 25px;
+            padding: 26px;
             text-align: left;
             color: #fff;
         }
 
         .card-overlay h4 {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
+            font-size: 1.18rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1.3;
         }
 
         .card-overlay p {
             font-size: 0.85rem;
-            opacity: 0.9;
+            opacity: 0.92;
+            line-height: 1.5;
         }
 
-        /* Bagian Testimoni: tulisan masuk dari sisi luar + gambar berputar */
+        /* Bagian Testimoni */
         .testimony-section {
             padding: 90px 15%;
-            background: #fff;
+            background: var(--light-bg);
             text-align: center;
             overflow: hidden;
         }
@@ -568,8 +715,11 @@
                 padding: 70px 8%;
             }
 
-            .about-media {
-                height: 360px;
+            .about-media { height: 360px; }
+
+            .showcase-layout {
+                grid-template-columns: 1fr;
+                gap: 16px;
             }
         }
 
@@ -578,17 +728,26 @@
             nav ul { display: none; }
             .about-section { padding: 60px 8%; }
             .hero { height: 60vh; }
+            .card { flex: 0 0 280px; height: 310px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="curtain-preloader" id="curtainPreloader" aria-hidden="true">
-        <div class="curtain-brand">ANUGERAH SURYA PRATAMA</div>
+    <!-- Tirai Pembuka & Penutup 3D -->
+    <div class="curtain-3d-stage is-closed is-active" id="curtain3dStage" aria-hidden="true">
+        <div class="curtain-3d-panels">
+            <div class="curtain-panel left"></div>
+            <div class="curtain-panel right"></div>
+        </div>
+        <div class="curtain-brand-badge">
+            <div class="curtain-brand">ANUGERAH SURYA PRATAMA</div>
+            <div class="curtain-sub">EST. 2006</div>
+        </div>
     </div>
 
     <header id="navbar">
-        <a href="#" class="logo">ANUGRAH SURYA PRATAMA</a>
+        <a href="#top" class="logo">ANUGRAH SURYA PRATAMA</a>
         <nav>
             <ul>
                 <li><a href="#about">About</a></li>
@@ -624,7 +783,7 @@
     </section>
 
     <section class="collection-section" id="layanan">
-        <h2 class="section-title">Layanan & Fasilitas</h2>
+        <h2 class="section-title">Layanan &amp; Fasilitas</h2>
 
         <div class="filter-tabs">
             <button type="button" class="active" onclick="filterCards('all', this)">All</button>
@@ -633,26 +792,33 @@
             <button type="button" onclick="filterCards('mahasiswa', this)">Layanan Mahasiswa</button>
         </div>
 
-        <div class="grid-gallery">
-            <div class="card" data-category="mahasiswa">
-                <img class="smart-img" data-role="students" src="images(1).jpg" alt="Portal Mahasiswa & E-Learning UNPAM">
-                <div class="card-overlay">
-                    <h4>Portal Mahasiswa & E-Learning</h4>
-                    <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
-                </div>
+        <div class="showcase-layout">
+            <div class="showcase-sidebar">
+                <a href="#layanan" class="btn-all-collection" onclick="resetShowcaseFilter(event)">All Collection</a>
+                <div class="showcase-hint">Hold &amp; Drag</div>
             </div>
-            <div class="card" data-category="infrastruktur">
-                <img class="smart-img" data-role="campus" src="images(2).jpg" alt="Jaringan & Server Kampus UNPAM">
-                <div class="card-overlay">
-                    <h4>Jaringan & Server Kampus</h4>
-                    <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
+
+            <div class="grid-gallery" id="showcaseGallery">
+                <div class="card" data-category="mahasiswa">
+                    <img class="smart-img" data-role="students" src="images(1).jpg" alt="Portal Mahasiswa & E-Learning UNPAM">
+                    <div class="card-overlay">
+                        <h4>Portal Mahasiswa &amp; E-Learning</h4>
+                        <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="card" data-category="sistem">
-                <img class="smart-img" data-role="students" src="images(4).jpg" alt="Helpdesk & Dukungan Teknis LPTI">
-                <div class="card-overlay">
-                    <h4>Helpdesk & Dukungan Teknis</h4>
-                    <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
+                <div class="card" data-category="infrastruktur">
+                    <img class="smart-img" data-role="campus" src="images(2).jpg" alt="Jaringan & Server Kampus UNPAM">
+                    <div class="card-overlay">
+                        <h4>Jaringan &amp; Server Kampus</h4>
+                        <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
+                    </div>
+                </div>
+                <div class="card" data-category="sistem">
+                    <img class="smart-img" data-role="students" src="images(4).jpg" alt="Helpdesk & Dukungan Teknis LPTI">
+                    <div class="card-overlay">
+                        <h4>Helpdesk &amp; Dukungan Teknis</h4>
+                        <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -684,7 +850,7 @@
                 <p>Jl. Surya Kencana No.1, Pamulang Bar., Kec. Pamulang, Kota Tangerang Selatan, Banten 15417</p>
             </div>
             <div class="footer-col">
-                <h4>Kontak & Portal</h4>
+                <h4>Kontak &amp; Portal</h4>
                 <p>Website: lpti.unpam.ac.id</p>
                 <p>Instagram: @lpti.unpam</p>
                 <p>Email: helpdesk@unpam.ac.id</p>
@@ -693,7 +859,7 @@
                 <h4>Navigasi</h4>
                 <a href="#about">About</a>
                 <a href="#layanan">Collection</a>
-               <a href="testimony.html">Testimony</a>
+                <a href="testimony.html">Testimony</a>
                 <a href="#kontak">Contact</a>
             </div>
         </div>
@@ -706,25 +872,65 @@
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
 
     <script>
-        window.addEventListener('load', function() {
-            const preloader = document.getElementById('curtainPreloader');
-            if (preloader) {
-                setTimeout(() => {
-                    preloader.classList.add('curtain-open');
-                }, 900);
+        const curtainStage = document.getElementById('curtain3dStage');
+
+        function resetToHomeState() {
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function openCurtain3D(delay = 450) {
+            if (!curtainStage) return;
+            curtainStage.classList.remove('is-done');
+            curtainStage.classList.add('is-closed', 'is-active');
+
+            setTimeout(() => {
+                curtainStage.classList.remove('is-closed');
+                curtainStage.classList.add('is-open');
+            }, delay);
+
+            setTimeout(() => {
+                curtainStage.classList.remove('is-active');
+                curtainStage.classList.add('is-done');
+            }, delay + 1150);
+        }
+
+        function closeCurtain3D() {
+            if (!curtainStage) return;
+            curtainStage.classList.remove('is-done', 'is-open');
+            curtainStage.classList.add('is-active', 'is-closed');
+        }
+
+        resetToHomeState();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            resetToHomeState();
+        });
+
+        window.addEventListener('load', () => {
+            resetToHomeState();
+            openCurtain3D(500);
+        });
+
+        window.addEventListener('pageshow', (event) => {
+            resetToHomeState();
+            if (event.persisted) {
+                openCurtain3D(250);
             }
         });
 
+        window.addEventListener('beforeunload', () => {
+            closeCurtain3D();
+        });
+
         const candidates = {
-            campus: [
-                'images.jpg',
-                'images(2).jpg',
-                'images(3).jpg'
-            ],
-            students: [
-                'images(1).jpg',
-                'images(4).jpg'
-            ]
+            campus: ['images.jpg', 'images(2).jpg', 'images(3).jpg'],
+            students: ['images(1).jpg', 'images(4).jpg']
         };
 
         document.querySelectorAll('.hero-slide, .smart-img').forEach(img => {
@@ -802,7 +1008,7 @@
 
         function filterCards(category, btn) {
             document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
 
             document.querySelectorAll('.card').forEach(card => {
                 if (category === 'all' || card.getAttribute('data-category') === category) {
@@ -810,6 +1016,39 @@
                 } else {
                     card.style.display = 'none';
                 }
+            });
+        }
+
+        function resetShowcaseFilter(event) {
+            event.preventDefault();
+            const allBtn = document.querySelector('.filter-tabs button');
+            filterCards('all', allBtn);
+            const gallery = document.getElementById('showcaseGallery');
+            if (gallery) gallery.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+
+        // Hold & Drag horizontal showcase
+        const showcaseGallery = document.getElementById('showcaseGallery');
+        if (showcaseGallery) {
+            let isDown = false;
+            let startX = 0;
+            let scrollLeft = 0;
+
+            showcaseGallery.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - showcaseGallery.offsetLeft;
+                scrollLeft = showcaseGallery.scrollLeft;
+            });
+
+            showcaseGallery.addEventListener('mouseleave', () => { isDown = false; });
+            showcaseGallery.addEventListener('mouseup', () => { isDown = false; });
+
+            showcaseGallery.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - showcaseGallery.offsetLeft;
+                const walk = (x - startX) * 1.4;
+                showcaseGallery.scrollLeft = scrollLeft - walk;
             });
         }
 
