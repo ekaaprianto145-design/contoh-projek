@@ -73,70 +73,63 @@
       cursor: grabbing;
     }
 
-    /* Tetap di dalam lingkaran, agak tinggi, muncul dari belakang foto */
+    /* Tetap di dalam area lingkaran, agak tinggi, muncul dari belakang, dan tidak ketutup foto */
     .center-title {
-      position: absolute;
-      top: 38%;
+      position: fixed;
+      top: 16%;
       left: 50%;
-      z-index: 6;
+      z-index: 50;
       text-align: center;
       pointer-events: none;
-      padding: 16px 24px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(244, 245, 247, 0.78);
+      backdrop-filter: blur(6px);
       opacity: 0;
-      filter: blur(8px);
-      transform: translate3d(-50%, -55%, -260px) scale(0.86);
+      transform: translate(-50%, 34px) scale(0.84);
+      box-shadow: 0 10px 30px rgba(13, 43, 82, 0.12);
       transition:
-        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.9s ease,
-        filter 1.1s ease;
+        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.85s ease;
     }
 
     .center-title.revealed {
       opacity: 1;
-      filter: blur(0);
-      transform: translate3d(-50%, -55%, 0) scale(1);
+      transform: translate(-50%, 0) scale(1);
     }
 
     .center-title h1 {
-      font-size: clamp(1.35rem, 3vw, 2.45rem);
+      font-size: clamp(1.25rem, 2.8vw, 2.25rem);
       font-weight: 800;
       letter-spacing: 3px;
       text-transform: uppercase;
-      line-height: 1.3;
-      /* Efek menyala / berjalan warna */
+      line-height: 1.25;
       background: linear-gradient(
         110deg,
         #0d2b52 0%,
-        #1e60b8 22%,
-        #d4af37 45%,
-        #fff3b0 52%,
-        #ff6b35 72%,
+        #1d63c4 25%,
+        #d4af37 50%,
+        #ff7b29 75%,
         #0d2b52 100%
       );
-      background-size: 260% auto;
+      background-size: 250% auto;
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
-      animation: colorSweep 4.2s linear infinite;
-      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.45))
-              drop-shadow(0 2px 10px rgba(255, 255, 255, 0.85));
+      -webkit-text-fill-color: transparent;
+      color: #0d2b52;
+      animation: colorSweep 4s linear infinite;
     }
 
     @keyframes colorSweep {
-      0% {
-        background-position: 0% center;
-      }
-      100% {
-        background-position: 260% center;
-      }
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
     }
 
     .center-title p {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      color: #555555;
-      letter-spacing: 1px;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #4b5563;
+      letter-spacing: 0.8px;
     }
 
     .carousel {
@@ -293,7 +286,8 @@
       }
 
       .center-title {
-        top: 35%;
+        top: 14%;
+        max-width: 90vw;
       }
 
       .lightbox-thumb {
@@ -307,12 +301,12 @@
 
   <a href="index.html" class="btn-back">&#8592; Kembali</a>
 
-  <div class="scene" id="scene">
-    <div class="center-title" id="centerTitle">
-      <h1>ANUGERAH<br>SURYA PRATAMA</h1>
-      <p>Geser atau sentuh foto &bull; Klik lagi untuk melebarkan</p>
-    </div>
+  <div class="center-title" id="centerTitle">
+    <h1>ANUGERAH<br>SURYA PRATAMA</h1>
+    <p>Geser atau sentuh foto &bull; Klik lagi untuk melebarkan</p>
+  </div>
 
+  <div class="scene" id="scene">
     <div class="carousel" id="carousel"></div>
   </div>
 
@@ -417,7 +411,6 @@
         const items = [...carousel.querySelectorAll('.carousel-item')];
         const stepDelay = 110;
         const itemDuration = 1150;
-        const totalSnakeTime = (items.length - 1) * stepDelay + itemDuration;
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -435,14 +428,15 @@
               }, itemDuration + 100 + delay);
             });
 
-            // Muncul berjalan dari belakang foto, tetap di dalam lingkaran
             setTimeout(() => {
               centerTitle.classList.add('revealed');
-            }, Math.round(totalSnakeTime * 0.45));
+            }, 550);
 
             hasPlayedSnakeIntro = true;
           });
         });
+      } else {
+        centerTitle.classList.add('revealed');
       }
     }
 
