@@ -58,7 +58,6 @@
       color: #111111;
     }
 
-    /* Simbol / tombol WhatsApp 2D senada */
     .btn-wa {
       position: fixed;
       right: 24px;
@@ -205,43 +204,74 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(10, 15, 28, 0.92);
-      z-index: 999;
+      background: rgba(10, 15, 28, 0.94);
+      z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
     .lightbox.active {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
     }
 
     .lightbox-content {
       position: relative;
       max-width: 92vw;
-      max-height: 88vh;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
 
-    .lightbox-content img#lightboxImg {
+    .lightbox-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
       max-width: 100%;
+    }
+
+    .lightbox-content img#lightboxImg {
+      display: block;
+      max-width: min(82vw, 960px);
       max-height: 66vh;
       border-radius: 10px;
+      background: #111827;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-      transform: scale(0.94);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .lightbox.active .lightbox-content img#lightboxImg {
       transform: scale(1);
+    }
+
+    .lightbox-nav {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: #d4af37;
+      color: #111111;
+      border-color: #d4af37;
     }
 
     .lightbox-note {
@@ -255,6 +285,7 @@
       display: flex;
       gap: 10px;
       justify-content: center;
+      flex-wrap: wrap;
     }
 
     .lightbox-thumb {
@@ -341,6 +372,11 @@
         height: 46px;
       }
 
+      .lightbox-nav {
+        width: 38px;
+        height: 38px;
+      }
+
       .lightbox-thumb {
         width: 68px;
         height: 48px;
@@ -354,7 +390,7 @@
 
   <div class="center-title" id="centerTitle">
     <h1>ANUGERAH<br>SURYA PRATAMA</h1>
-    <p>Geser atau sentuh foto &bull; Klik lagi untuk melebarkan</p>
+    <p>Geser atau sentuh foto &bull; Klik foto untuk melebarkan</p>
   </div>
 
   <div class="scene" id="scene">
@@ -372,7 +408,7 @@
 
   <!-- Ganti 6281234567890 dengan nomor WA aktif (format internasional tanpa +) -->
   <a
-    href="https://wa.me/6281234567890?text=Halo%20ANUGERAH%20SURYA%20PRATAMA%2C%20saya%20ingin%20bertanya%20soal%20galeri%20foto."
+    href="https://wa.me/6281234567890"
     target="_blank"
     rel="noopener noreferrer"
     class="btn-wa"
@@ -386,7 +422,11 @@
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-content" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" alt="Foto Diperbesar">
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav" aria-label="Foto Sebelumnya" onclick="stepLightbox(-1)">&#8592;</button>
+        <img id="lightboxImg" src="" alt="Foto Diperbesar">
+        <button type="button" class="lightbox-nav" aria-label="Foto Berikutnya" onclick="stepLightbox(1)">&#8594;</button>
+      </div>
       <div class="lightbox-note" id="lightboxNote"></div>
       <div class="lightbox-thumbs" id="lightboxThumbs"></div>
       <button type="button" class="lightbox-close" onclick="closeLightbox()">Tutup Foto</button>
@@ -420,6 +460,7 @@
     let currentIndex = 0;
     let activeIndex = 0;
     let hasPlayedSnakeIntro = false;
+    let isBuiltOnce = false;
 
     function encodePhotoSrc(src) {
       return encodeURI(src).replace(/\(/g, '%28').replace(/\)/g, '%29');
@@ -428,13 +469,13 @@
     function findWorkingFallback(excludeIdx) {
       for (let i = 0; i < photos.length; i++) {
         if (i !== excludeIdx && !brokenFlags[i]) {
-          return photos[i];
+          return resolvedPhotos[i] || photos[i];
         }
       }
       return photos[0];
     }
 
-    function attachSafeImage(imgEl, index, onBroken) {
+    function attachSafeImage(imgEl, index) {
       const original = photos[index];
       let triedEncoded = false;
 
@@ -448,10 +489,9 @@
         const fallback = findWorkingFallback(index);
         resolvedPhotos[index] = fallback;
         imgEl.src = fallback;
-        if (typeof onBroken === 'function') onBroken(original);
       });
 
-      imgEl.src = original;
+      imgEl.src = resolvedPhotos[index] || original;
     }
 
     function getRadius() {
@@ -496,8 +536,9 @@
 
         item.addEventListener('click', (e) => {
           e.stopPropagation();
-          const normalizedCurrent = ((currentIndex % total) + total) % total;
+          if (dragDistance > 12) return;
 
+          const normalizedCurrent = ((currentIndex % total) + total) % total;
           if (index === normalizedCurrent) {
             openLightbox(index);
           } else {
@@ -545,6 +586,8 @@
       } else {
         centerTitle.classList.add('revealed');
       }
+
+      isBuiltOnce = true;
     }
 
     function updateRotation() {
@@ -567,27 +610,29 @@
       activeIndex = ((index % total) + total) % total;
       lightboxNote.textContent = '';
 
-      const freshImg = new Image();
-      let triedEncoded = false;
       const original = photos[activeIndex];
+      const currentCandidate = resolvedPhotos[activeIndex] || original;
+      lightboxImg.src = currentCandidate;
 
-      freshImg.onload = () => {
-        lightboxImg.src = freshImg.src;
+      const probe = new Image();
+      let triedEncoded = false;
+      probe.onload = () => {
+        resolvedPhotos[activeIndex] = probe.src;
+        lightboxImg.src = probe.src;
       };
-      freshImg.onerror = () => {
+      probe.onerror = () => {
         if (!triedEncoded) {
           triedEncoded = true;
-          freshImg.src = encodePhotoSrc(original);
+          probe.src = encodePhotoSrc(original);
           return;
         }
         brokenFlags[activeIndex] = true;
         const fallback = findWorkingFallback(activeIndex);
         resolvedPhotos[activeIndex] = fallback;
         lightboxImg.src = fallback;
-        lightboxNote.textContent = `File "${original}" tidak ditemukan di server, menampilkan cadangan.`;
+        lightboxNote.textContent = `File "${original}" tidak ditemukan di server, menampilkan foto cadangan.`;
       };
-      freshImg.src = resolvedPhotos[activeIndex] || original;
-      lightboxImg.src = resolvedPhotos[activeIndex] || original;
+      probe.src = currentCandidate;
     }
 
     function renderThumbs(centerIdx) {
@@ -616,6 +661,15 @@
       lightbox.classList.add('active');
     }
 
+    function stepLightbox(delta) {
+      if (!photos.length) return;
+      const nextIdx = (activeIndex + delta + photos.length) % photos.length;
+      currentIndex = nextIdx;
+      updateRotation();
+      setLightboxPhoto(nextIdx);
+      renderThumbs(nextIdx);
+    }
+
     function closeLightbox(e) {
       if (!e || e.target === lightbox || e.target.classList.contains('lightbox-close')) {
         lightbox.classList.remove('active');
@@ -623,11 +677,18 @@
     }
 
     let startX = 0;
+    let dragDistance = 0;
     let isDragging = false;
 
     scene.addEventListener('pointerdown', (e) => {
       startX = e.clientX;
+      dragDistance = 0;
       isDragging = true;
+    });
+
+    scene.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      dragDistance = Math.max(dragDistance, Math.abs(e.clientX - startX));
     });
 
     scene.addEventListener('pointerup', (e) => {
@@ -639,9 +700,20 @@
         rotateBy(1);
       }
       isDragging = false;
+      setTimeout(() => { dragDistance = 0; }, 0);
     });
 
-    window.addEventListener('resize', buildCarousel);
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    window.addEventListener('resize', () => {
+      if (isBuiltOnce) buildCarousel();
+    });
+
     buildCarousel();
   </script>
 </body>
