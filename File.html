@@ -166,7 +166,6 @@
       letter-spacing: 0.8px;
     }
 
-    /* Ukuran foto diperkecil */
     .carousel {
       position: relative;
       width: 175px;
@@ -212,7 +211,6 @@
       box-shadow: 0 16px 34px rgba(13, 43, 82, 0.35);
     }
 
-    /* Mode berbaris dengan ukuran kecil & tombol rol per baris */
     .rows-board {
       display: none;
       width: min(1040px, 100%);
@@ -227,46 +225,31 @@
 
     .photo-row {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(13, 43, 82, 0.14);
       border-radius: 12px;
-      padding: 8px;
+      padding: 10px;
       box-shadow: 0 6px 18px rgba(13, 43, 82, 0.08);
     }
 
-    .row-roll-btn {
-      width: 34px;
-      height: 92px;
-      flex-shrink: 0;
-      border-radius: 8px;
-      border: 1px solid #0d2b52;
-      background: #ffffff;
-      color: #0d2b52;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .row-roll-btn:hover {
-      background: #0d2b52;
-      color: #ffffff;
-    }
-
     .photo-row-track {
-      flex: 1;
       display: flex;
+      flex-direction: column;
       gap: 10px;
-      overflow-x: auto;
+      max-height: 220px;
+      overflow-y: auto;
+      overflow-x: hidden;
       scroll-behavior: smooth;
       scrollbar-width: thin;
-      padding-bottom: 3px;
+      padding-right: 4px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .row-card {
-      width: 138px;
-      height: 96px;
+      width: 100%;
+      height: 104px;
       flex-shrink: 0;
       border-radius: 8px;
       overflow: hidden;
@@ -279,7 +262,7 @@
 
     .row-card:hover {
       border-color: #d4af37;
-      transform: scale(1.04);
+      transform: scale(1.015);
     }
 
     .row-card img {
@@ -289,7 +272,6 @@
       display: block;
     }
 
-    /* Lightbox otomatis terbuka saat disentuh mouse */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -459,6 +441,10 @@
     }
 
     @media (max-width: 768px) {
+      body.grid-mode {
+        padding: 138px 14px 96px;
+      }
+
       .carousel {
         width: 145px;
         height: 100px;
@@ -469,14 +455,17 @@
         max-width: 92vw;
       }
 
-      .row-card {
-        width: 118px;
-        height: 84px;
+      .photo-row {
+        padding: 8px;
       }
 
-      .row-roll-btn {
-        height: 80px;
-        width: 32px;
+      .photo-row-track {
+        max-height: 184px;
+        gap: 8px;
+      }
+
+      .row-card {
+        height: 86px;
       }
 
       .btn-wa {
@@ -504,7 +493,7 @@
 
   <div class="center-title" id="centerTitle">
     <h1>ANUGERAH<br>SURYA PRATAMA</h1>
-    <p>Sentuh / arahkan mouse ke foto untuk otomatis melebarkan</p>
+    <p id="hintText">Geser foto &bull; Tahan mouse ~0,7 detik di foto untuk melebarkan</p>
   </div>
 
   <div class="scene" id="scene">
@@ -522,7 +511,7 @@
       class="btn-grid-dots"
       id="btnGridDots"
       aria-label="Mode Berbaris"
-      title="Mode Berbaris (Rol per Baris)"
+      title="Mode Berbaris (Gulir Atas-Bawah per Baris)"
       onclick="toggleGridMode()"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -578,6 +567,8 @@
       'images (14).jpg'
     ];
 
+    const AUTO_EXPAND_DELAY = 650;
+
     const resolvedPhotos = photos.slice();
     const brokenFlags = new Array(photos.length).fill(false);
 
@@ -585,6 +576,7 @@
     const rowsBoard = document.getElementById('rowsBoard');
     const scene = document.getElementById('scene');
     const centerTitle = document.getElementById('centerTitle');
+    const hintText = document.getElementById('hintText');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxNote = document.getElementById('lightboxNote');
@@ -597,6 +589,20 @@
     let lastResizeWidth = window.innerWidth;
     let hoverOpenTimer = null;
     let lightboxLockUntil = 0;
+    let startX = 0;
+    let dragDistance = 0;
+    let isDragging = false;
+
+    function isMobileHoverDisabled() {
+      return window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches;
+    }
+
+    function syncHintText() {
+      if (!hintText) return;
+      hintText.textContent = isMobileHoverDisabled()
+        ? 'Geser / scroll foto • Tap foto untuk melebarkan'
+        : 'Geser foto • Tahan mouse ~0,7 detik di foto untuk melebarkan';
+    }
 
     function encodePhotoSrc(src) {
       return encodeURI(src).replace(/\(/g, '%28').replace(/\)/g, '%29');
@@ -665,17 +671,19 @@
     }
 
     function scheduleAutoExpand(index) {
+      if (isMobileHoverDisabled() || isDragging) return;
       if (Date.now() < lightboxLockUntil) return;
       clearTimeout(hoverOpenTimer);
       hoverOpenTimer = setTimeout(() => {
-        if (Date.now() < lightboxLockUntil) return;
+        if (isMobileHoverDisabled() || isDragging || Date.now() < lightboxLockUntil) return;
         rotateToIndex(index);
         openLightbox(index);
-      }, 140);
+      }, AUTO_EXPAND_DELAY);
     }
 
     function cancelAutoExpand() {
       clearTimeout(hoverOpenTimer);
+      hoverOpenTimer = null;
     }
 
     function buildCarousel() {
@@ -706,14 +714,17 @@
         attachSafeImage(img, index);
         item.appendChild(img);
 
-        // Otomatis melebar saat disentuh / diarahkan mouse (tanpa perlu tekan)
-        item.addEventListener('pointerenter', () => {
-          if (!isDragging) scheduleAutoExpand(index);
+        item.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse' && !isDragging) {
+            scheduleAutoExpand(index);
+          }
         });
         item.addEventListener('pointerleave', cancelAutoExpand);
 
         item.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (dragDistance > 16) return;
+          cancelAutoExpand();
           rotateToIndex(index);
           openLightbox(index);
         });
@@ -765,28 +776,8 @@
         const rowEl = document.createElement('div');
         rowEl.className = 'photo-row';
 
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'row-roll-btn';
-        prevBtn.setAttribute('aria-label', 'Rol baris ke kiri');
-        prevBtn.innerHTML = '&#8592;';
-
         const track = document.createElement('div');
         track.className = 'photo-row-track';
-
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'row-roll-btn';
-        nextBtn.setAttribute('aria-label', 'Rol baris ke kanan');
-        nextBtn.innerHTML = '&#8594;';
-
-        const rollAmount = 190;
-        prevBtn.addEventListener('click', () => {
-          track.scrollBy({ left: -rollAmount, behavior: 'smooth' });
-        });
-        nextBtn.addEventListener('click', () => {
-          track.scrollBy({ left: rollAmount, behavior: 'smooth' });
-        });
 
         slice.forEach((_, offset) => {
           const idx = r + offset;
@@ -798,15 +789,20 @@
           attachSafeImage(img, idx);
 
           card.appendChild(img);
-          card.addEventListener('pointerenter', () => scheduleAutoExpand(idx));
+          card.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'mouse') {
+              scheduleAutoExpand(idx);
+            }
+          });
           card.addEventListener('pointerleave', cancelAutoExpand);
-          card.addEventListener('click', () => openLightbox(idx));
+          card.addEventListener('click', () => {
+            cancelAutoExpand();
+            openLightbox(idx);
+          });
           track.appendChild(card);
         });
 
-        rowEl.appendChild(prevBtn);
         rowEl.appendChild(track);
-        rowEl.appendChild(nextBtn);
         rowsBoard.appendChild(rowEl);
       }
     }
@@ -860,11 +856,6 @@
         thumb.alt = `Foto ${idx + 1}`;
         thumb.className = 'lightbox-thumb' + (idx === activeIndex ? ' active' : '');
         attachSafeImage(thumb, idx);
-        thumb.addEventListener('pointerenter', () => {
-          setLightboxPhoto(idx);
-          rotateToIndex(idx);
-          renderThumbs(idx);
-        });
         thumb.addEventListener('click', () => {
           setLightboxPhoto(idx);
           rotateToIndex(idx);
@@ -892,14 +883,10 @@
     function closeLightbox(e) {
       if (!e || e.target === lightbox || e.target.classList.contains('lightbox-close')) {
         cancelAutoExpand();
-        lightboxLockUntil = Date.now() + 450;
+        lightboxLockUntil = Date.now() + 900;
         lightbox.classList.remove('active');
       }
     }
-
-    let startX = 0;
-    let dragDistance = 0;
-    let isDragging = false;
 
     scene.addEventListener('pointerdown', (e) => {
       cancelAutoExpand();
@@ -911,6 +898,9 @@
     scene.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       dragDistance = Math.max(dragDistance, Math.abs(e.clientX - startX));
+      if (dragDistance > 8) {
+        cancelAutoExpand();
+      }
     });
 
     scene.addEventListener('pointerup', (e) => {
@@ -931,12 +921,14 @@
     });
 
     window.addEventListener('resize', () => {
+      syncHintText();
       if (Math.abs(window.innerWidth - lastResizeWidth) > 20) {
         lastResizeWidth = window.innerWidth;
         buildCarousel();
       }
     });
 
+    syncHintText();
     buildCarousel();
     buildRowsBoard();
   </script>
