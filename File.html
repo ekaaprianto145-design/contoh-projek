@@ -25,28 +25,22 @@
       user-select: none;
     }
 
-    /* Animasi masuk halaman */
-    body.page-enter .btn-back,
-    body.page-enter .controls {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
-    body.page-enter .center-title {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-
-    body.page-enter .carousel {
-      opacity: 0;
-      transform: scale(0.75) rotateY(-45deg);
-    }
-
+    /* Transisi masuk yang nyambung dengan panggung 3D */
     .btn-back,
     .controls,
-    .center-title,
-    .carousel {
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    .center-title {
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.is-entering .btn-back,
+    body.is-entering .controls {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    body.is-entering .center-title {
+      opacity: 0;
+      transform: translateY(8px);
     }
 
     /* Tombol Kembali di pojok kiri atas */
@@ -120,7 +114,12 @@
       width: 280px;
       height: 190px;
       transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
       z-index: 10;
+    }
+
+    body.is-entering .carousel {
+      opacity: 0.25;
     }
 
     .carousel-item {
@@ -148,7 +147,7 @@
       box-shadow: 0 20px 45px rgba(13, 43, 82, 0.35);
     }
 
-    /* Modal Lightbox: 1 foto besar + 3 thumbnail kecil */
+    /* Modal Lightbox untuk melebarkan/memperbesar foto */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -171,27 +170,19 @@
     .lightbox-content {
       position: relative;
       max-width: 92vw;
-      max-height: 90vh;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-    }
-
-    .lightbox-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
     }
 
     .lightbox-content img#lightboxImg {
       max-width: 100%;
-      max-height: 62vh;
+      max-height: 66vh;
       border-radius: 10px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-      transform: scale(0.92);
+      transform: scale(0.94);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -199,23 +190,22 @@
       transform: scale(1);
     }
 
+    /* 3 foto kecil menyatu di bawah foto utama */
     .lightbox-thumbs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(72px, 115px));
+      display: flex;
       gap: 10px;
       justify-content: center;
-      width: 100%;
     }
 
     .lightbox-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
+      width: 84px;
+      height: 58px;
       object-fit: cover;
       border-radius: 8px;
       border: 2px solid rgba(255, 255, 255, 0.35);
       cursor: pointer;
-      opacity: 0.72;
-      transition: transform 0.2s, opacity 0.2s, border-color 0.2s;
+      opacity: 0.7;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
     }
 
     .lightbox-thumb:hover,
@@ -225,31 +215,16 @@
       transform: translateY(-2px);
     }
 
-    .lightbox-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .lightbox-btn,
     .lightbox-close {
-      padding: 10px 20px;
+      margin-top: 4px;
+      padding: 10px 26px;
+      background: #d4af37;
+      color: #111111;
       border: none;
       border-radius: 30px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.88rem;
-    }
-
-    .lightbox-btn {
-      background: #ffffff;
-      color: #0d2b52;
-    }
-
-    .lightbox-close {
-      background: #d4af37;
-      color: #111111;
+      font-size: 0.9rem;
     }
 
     /* Kontrol tombol bawah */
@@ -282,17 +257,22 @@
         width: 210px;
         height: 145px;
       }
+
+      .lightbox-thumb {
+        width: 68px;
+        height: 48px;
+      }
     }
   </style>
 </head>
-<body class="page-enter">
+<body class="is-entering">
 
   <a href="index.html" class="btn-back">&#8592; Kembali</a>
 
   <div class="scene" id="scene">
     <div class="center-title">
       <h1>ANUGERAH<br>SURYA PERTAMA</h1>
-      <p>Geser atau sentuh foto &bull; Klik foto untuk membuka</p>
+      <p>Geser atau sentuh foto &bull; Klik lagi untuk melebarkan</p>
     </div>
 
     <div class="carousel" id="carousel"></div>
@@ -303,22 +283,17 @@
     <button type="button" onclick="rotateBy(1)">Geser Kanan &#8594;</button>
   </div>
 
+  <!-- Tampilan foto saat dilebarkan -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-content" onclick="event.stopPropagation()">
-      <div class="lightbox-stage">
-        <img id="lightboxImg" src="" alt="Foto Diperbesar">
-        <div class="lightbox-thumbs" id="lightboxThumbs"></div>
-      </div>
-      <div class="lightbox-actions">
-        <button type="button" class="lightbox-btn" onclick="stepLightbox(-1)">&#8592; Sebelumnya</button>
-        <button type="button" class="lightbox-btn" onclick="stepLightbox(1)">Berikutnya &#8594;</button>
-        <button type="button" class="lightbox-close" onclick="closeLightbox()">Tutup Foto</button>
-      </div>
+      <img id="lightboxImg" src="" alt="Foto Diperbesar">
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+      <button type="button" class="lightbox-close" onclick="closeLightbox()">Tutup Foto</button>
     </div>
   </div>
 
   <script>
-    // Tambah/kurangi nama file di sini; carousel & lightbox otomatis menyesuaikan
+    // Tambah atau kurangi foto di sini; lingkaran & lightbox otomatis menyesuaikan
     const photos = [
       'images (6).jpg',
       'images (7).jpg',
@@ -338,12 +313,13 @@
     const lightboxThumbs = document.getElementById('lightboxThumbs');
 
     let currentIndex = 0;
-    let activePhotoIndex = 0;
+    let activeIndex = 0;
+    let introOffset = -28; // putaran awal lembut saat masuk halaman
 
     function getRadius() {
       const total = Math.max(photos.length, 1);
       const base = window.innerWidth <= 768 ? 310 : 480;
-      return Math.max(base, total * 46);
+      return Math.max(base, total * 45);
     }
 
     function buildCarousel() {
@@ -363,9 +339,6 @@
         const img = document.createElement('img');
         img.src = src;
         img.alt = `Galeri Foto ${index + 1}`;
-        img.addEventListener('error', () => {
-          item.style.opacity = '0.45';
-        });
         item.appendChild(img);
 
         item.addEventListener('click', (e) => {
@@ -373,7 +346,7 @@
           const normalizedCurrent = ((currentIndex % total) + total) % total;
 
           if (index === normalizedCurrent) {
-            openLightboxByIndex(index);
+            openLightbox(index);
           } else {
             let diff = index - normalizedCurrent;
             if (diff > total / 2) diff -= total;
@@ -393,7 +366,7 @@
       const total = photos.length;
       if (!total) return;
       const angleStep = 360 / total;
-      const deg = -currentIndex * angleStep;
+      const deg = -currentIndex * angleStep + introOffset;
       carousel.style.transform = `rotateY(${deg}deg)`;
     }
 
@@ -404,36 +377,32 @@
       updateRotation();
     }
 
-    function renderLightboxThumbs(startIndex) {
+    function renderThumbs(centerIdx) {
       const total = photos.length;
       lightboxThumbs.innerHTML = '';
       const count = Math.min(3, total);
 
       for (let i = 0; i < count; i++) {
-        const idx = (startIndex + i) % total;
+        const idx = (centerIdx + i) % total;
         const thumb = document.createElement('img');
         thumb.src = photos[idx];
-        thumb.alt = `Thumbnail ${idx + 1}`;
-        thumb.className = 'lightbox-thumb' + (idx === activePhotoIndex ? ' active' : '');
+        thumb.alt = `Foto ${idx + 1}`;
+        thumb.className = 'lightbox-thumb' + (idx === activeIndex ? ' active' : '');
         thumb.addEventListener('click', () => {
-          activePhotoIndex = idx;
+          activeIndex = idx;
           lightboxImg.src = photos[idx];
-          renderLightboxThumbs(startIndex);
+          renderThumbs(centerIdx);
         });
         lightboxThumbs.appendChild(thumb);
       }
     }
 
-    function openLightboxByIndex(index) {
+    function openLightbox(index) {
       if (!photos.length) return;
-      activePhotoIndex = ((index % photos.length) + photos.length) % photos.length;
-      lightboxImg.src = photos[activePhotoIndex];
-      renderLightboxThumbs(activePhotoIndex);
+      activeIndex = ((index % photos.length) + photos.length) % photos.length;
+      lightboxImg.src = photos[activeIndex];
+      renderThumbs(activeIndex);
       lightbox.classList.add('active');
-    }
-
-    function stepLightbox(step) {
-      openLightboxByIndex(activePhotoIndex + step);
     }
 
     function closeLightbox(e) {
@@ -462,20 +431,14 @@
       isDragging = false;
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') stepLightbox(1);
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-    });
-
     window.addEventListener('resize', buildCarousel);
-    window.addEventListener('DOMContentLoaded', () => {
-      buildCarousel();
+    buildCarousel();
+
+    requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          document.body.classList.remove('page-enter');
-        });
+        introOffset = 0;
+        updateRotation();
+        document.body.classList.remove('is-entering');
       });
     });
   </script>
