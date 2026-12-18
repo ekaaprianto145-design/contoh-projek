@@ -315,7 +315,7 @@
             border-color: var(--accent-color);
         }
 
-        /* Featured Collection — Persis seperti screenshot */
+        /* Featured Collection */
         .collection-section {
             padding: 80px 48px 90px;
             background: #ffffff;
@@ -415,9 +415,9 @@
             transform: scale(1.04);
         }
 
-        /* Bagian Testimoni */
+        /* Bagian Testimoni: Foto bulat besar di tengah, tulisan di kiri & kanan */
         .testimony-section {
-            padding: 90px 15%;
+            padding: 90px 10%;
             background: var(--light-bg);
             text-align: center;
             overflow: hidden;
@@ -431,18 +431,23 @@
         }
 
         .testimony-box {
-            max-width: 750px;
-            margin: 30px auto 0;
+            max-width: 1020px;
+            margin: 34px auto 0;
+            display: grid;
+            grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+            align-items: center;
+            gap: 28px;
         }
 
         .testimony-media {
-            width: 110px;
-            height: 110px;
-            margin: 0 auto 20px;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
             border-radius: 50%;
             overflow: hidden;
-            border: 3px solid var(--gold-accent);
-            box-shadow: 0 6px 18px rgba(13, 43, 82, 0.15);
+            border: 4px solid var(--gold-accent);
+            box-shadow: 0 12px 28px rgba(13, 43, 82, 0.18);
+            flex-shrink: 0;
         }
 
         .testimony-img {
@@ -459,6 +464,20 @@
             opacity: 1;
             transform: translateX(0);
             transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .quote-text {
+            text-align: right;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #222222;
+        }
+
+        .quote-author {
+            text-align: left;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--primary-color);
         }
 
         .testimony-box.is-hidden-state .quote-text,
@@ -480,7 +499,8 @@
         }
 
         .slider-controls {
-            margin-top: 25px;
+            grid-column: 1 / -1;
+            margin-top: 8px;
             display: flex;
             justify-content: center;
             gap: 15px;
@@ -605,6 +625,24 @@
             }
         }
 
+        @media (max-width: 900px) {
+            .testimony-box {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .testimony-media {
+                width: 170px;
+                height: 170px;
+                order: -1;
+            }
+
+            .quote-text,
+            .quote-author {
+                text-align: center;
+            }
+        }
+
         @media (max-width: 768px) {
             header { padding: 15px 25px; }
             nav ul { display: none; }
@@ -679,10 +717,10 @@
     <section class="testimony-section" id="testimoni">
         <h2 class="section-title">What Clients Say</h2>
         <div class="testimony-box is-hidden-state">
+            <p class="quote-text" id="quoteText">"Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi."</p>
             <div class="testimony-media">
                 <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Testimoni Klien">
             </div>
-            <p class="quote-text" id="quoteText">"Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi."</p>
             <div class="quote-author" id="quoteAuthor">Klien Residensial — Jakarta</div>
             <div class="slider-controls">
                 <button type="button" onclick="prevSlide()">&#8592; Prev</button>
@@ -722,7 +760,6 @@
     <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Kami">&#9993;</a>
 
     <script>
-        // Selalu reset ke halaman utama (atas) saat reload
         function resetToTopOnReload() {
             if ('scrollRestoration' in history) {
                 history.scrollRestoration = 'manual';
@@ -760,7 +797,6 @@
             }
         });
 
-        // Ubah URL tujuan sesuai halaman/bagian foto yang kamu buat nanti
         const collectionData = {
             kitchen: {
                 allUrl: 'File.html',
@@ -803,6 +839,7 @@
                 ]
             }
         };
+
         function renderCollection(category) {
             const data = collectionData[category] || collectionData.kitchen;
             const grid = document.getElementById('collectionGrid');
