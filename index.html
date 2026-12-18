@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANUGERAH SURYA PRATAMA</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: #0d2b52;
-            --accent-color: #d4af37;
+            --accent-color: #b83b36;
+            --gold-accent: #d4af37;
             --light-bg: #f8f9fa;
             --text-dark: #222222;
             --text-muted: #666666;
@@ -32,135 +33,60 @@
             background: #ffffff;
         }
 
-        /* Tirai Pembuka & Penutup 3D (bukan persegi polosan) */
-        .curtain-3d-stage {
+        /* Tirai elegan (halus, tidak alay) */
+        .curtain-preloader {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            perspective: 1800px;
-            transform-style: preserve-3d;
+            display: flex;
             pointer-events: none;
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
-        .curtain-3d-stage.is-active {
-            pointer-events: all;
-        }
-
-        .curtain-3d-stage.is-done {
+        .curtain-preloader.is-done {
             opacity: 0;
             visibility: hidden;
         }
 
-        .curtain-3d-panels {
-            position: relative;
-            width: 100%;
+        .curtain-half {
+            flex: 1;
             height: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            transform-style: preserve-3d;
+            background: #f7f6f3;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .curtain-panel {
-            position: relative;
-            height: 100%;
-            background:
-                repeating-linear-gradient(
-                    90deg,
-                    rgba(255, 255, 255, 0.08) 0px,
-                    rgba(255, 255, 255, 0.08) 18px,
-                    rgba(13, 43, 82, 0.14) 18px,
-                    rgba(13, 43, 82, 0.14) 36px,
-                    rgba(212, 175, 55, 0.06) 36px,
-                    rgba(212, 175, 55, 0.06) 40px
-                ),
-                linear-gradient(160deg, #ffffff 0%, #f3f1ed 55%, #e6e2da 100%);
-            box-shadow:
-                inset 0 0 80px rgba(13, 43, 82, 0.18),
-                0 20px 60px rgba(0, 0, 0, 0.25);
-            transform-style: preserve-3d;
-            transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
-            overflow: hidden;
+        .curtain-half.left {
+            border-right: 1px solid rgba(184, 59, 54, 0.14);
         }
 
-        .curtain-panel.left {
-            transform-origin: left center;
-            border-right: 2px solid rgba(212, 175, 55, 0.55);
+        .curtain-half.right {
+            border-left: 1px solid rgba(184, 59, 54, 0.14);
         }
 
-        .curtain-panel.right {
-            transform-origin: right center;
-            border-left: 2px solid rgba(212, 175, 55, 0.55);
+        .curtain-preloader.is-open .curtain-half.left {
+            transform: translateX(-100%);
         }
 
-        /* Lipatan kain 3D di tengah */
-        .curtain-panel::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                90deg,
-                rgba(0, 0, 0, 0.06) 0%,
-                rgba(255, 255, 255, 0.55) 25%,
-                rgba(0, 0, 0, 0.16) 55%,
-                rgba(255, 255, 255, 0.35) 85%,
-                rgba(0, 0, 0, 0.22) 100%
-            );
-            pointer-events: none;
-        }
-
-        .curtain-3d-stage.is-closed .curtain-panel.left {
-            transform: rotateY(0deg) translateZ(0px);
-        }
-
-        .curtain-3d-stage.is-closed .curtain-panel.right {
-            transform: rotateY(0deg) translateZ(0px);
-        }
-
-        .curtain-3d-stage.is-open .curtain-panel.left {
-            transform: rotateY(-108deg) translateZ(60px);
-        }
-
-        .curtain-3d-stage.is-open .curtain-panel.right {
-            transform: rotateY(108deg) translateZ(60px);
-        }
-
-        .curtain-brand-badge {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) translateZ(90px);
-            z-index: 5;
-            padding: 16px 32px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(212, 175, 55, 0.65);
-            box-shadow: 0 18px 45px rgba(13, 43, 82, 0.2);
-            text-align: center;
-            transition: opacity 0.45s ease, transform 0.65s ease;
-        }
-
-        .curtain-3d-stage.is-open .curtain-brand-badge {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.92) translateZ(20px);
+        .curtain-preloader.is-open .curtain-half.right {
+            transform: translateX(100%);
         }
 
         .curtain-brand {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.1rem, 2.8vw, 2rem);
-            font-weight: 700;
-            letter-spacing: 4px;
-            color: var(--primary-color);
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(1rem, 2.2vw, 1.55rem);
+            font-weight: 500;
+            letter-spacing: 5px;
+            color: #2b2b2b;
             text-transform: uppercase;
             white-space: nowrap;
+            transition: opacity 0.4s ease;
         }
 
-        .curtain-sub {
-            margin-top: 4px;
-            font-size: 0.72rem;
-            letter-spacing: 3px;
-            color: #9e7d1e;
-            text-transform: uppercase;
+        .curtain-preloader.is-open .curtain-brand {
+            opacity: 0;
         }
 
         header {
@@ -187,7 +113,7 @@
             font-weight: 700;
             letter-spacing: 2px;
             text-decoration: none;
-            border-left: 3px solid var(--accent-color);
+            border-left: 3px solid var(--gold-accent);
             padding-left: 12px;
             text-shadow: 0 2px 8px rgba(0,0,0,0.35);
         }
@@ -210,7 +136,7 @@
         }
 
         nav ul li a:hover {
-            color: var(--accent-color);
+            color: var(--gold-accent);
         }
 
         .hero {
@@ -333,7 +259,7 @@
         .experience-box h2 {
             font-size: 5rem;
             font-weight: 400;
-            color: #b83b36;
+            color: var(--accent-color);
             line-height: 1.05;
             margin-top: 12px;
         }
@@ -384,44 +310,39 @@
         }
 
         .btn-about:hover {
-            background: #b83b36;
-            color: #ffffff;
-            border-color: #b83b36;
-        }
-
-        /* Bagian Layanan & Fasilitas — Gaya Showcase Seperti Screenshot */
-        .collection-section {
-            padding: 90px 6%;
-            background: #ffffff;
-            text-align: center;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.3rem;
-            color: var(--primary-color);
-            margin-bottom: 14px;
-            position: relative;
-            display: inline-block;
-            padding-bottom: 10px;
-        }
-
-        .section-title::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            transform: translateX(-50%);
-            width: 64px;
-            height: 2px;
             background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        /* Featured Collection — Persis seperti screenshot */
+        .collection-section {
+            padding: 80px 48px 90px;
+            background: #ffffff;
+        }
+
+        .collection-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+            font-weight: 300;
+            color: #222222;
+            letter-spacing: -0.5px;
+            margin-bottom: 34px;
+        }
+
+        .collection-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
         }
 
         .filter-tabs {
             display: flex;
-            justify-content: center;
-            gap: 28px;
-            margin: 24px 0 36px;
+            align-items: center;
+            gap: 44px;
             flex-wrap: wrap;
         }
 
@@ -429,85 +350,57 @@
             background: none;
             border: none;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: #3a3a3a;
             cursor: pointer;
-            padding-bottom: 6px;
-            border-bottom: 2px solid transparent;
-            transition: all 0.25s ease;
+            padding: 4px 0;
+            transition: color 0.2s ease;
         }
 
         .filter-tabs button.active,
         .filter-tabs button:hover {
-            color: var(--primary-color);
-            font-weight: 600;
-            border-bottom: 2px solid var(--accent-color);
-        }
-
-        .showcase-layout {
-            display: grid;
-            grid-template-columns: 165px 1fr;
-            gap: 28px;
-            align-items: start;
-            text-align: left;
-        }
-
-        .showcase-sidebar {
-            padding-top: 8px;
+            color: var(--accent-color);
         }
 
         .btn-all-collection {
-            display: inline-block;
-            padding: 11px 22px;
-            border: 1px solid #d4cfc7;
-            color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 195px;
+            padding: 15px 28px;
+            border: 1px solid #b55a56;
+            color: var(--accent-color);
             text-decoration: none;
-            font-size: 0.84rem;
-            font-weight: 600;
-            letter-spacing: 0.4px;
+            font-size: 0.95rem;
+            font-weight: 400;
             background: #ffffff;
             transition: all 0.25s ease;
         }
 
         .btn-all-collection:hover {
-            background: var(--primary-color);
+            background: var(--accent-color);
             color: #ffffff;
-            border-color: var(--primary-color);
-        }
-
-        .showcase-hint {
-            margin-top: 16px;
-            font-size: 0.72rem;
-            letter-spacing: 1.5px;
-            color: #8c8c8c;
-            text-transform: uppercase;
         }
 
         .grid-gallery {
-            display: flex;
-            gap: 22px;
-            overflow-x: auto;
-            scroll-snap-type: x proximity;
-            padding-bottom: 12px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(13, 43, 82, 0.25) transparent;
-            cursor: grab;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
         }
 
-        .grid-gallery:active {
-            cursor: grabbing;
+        .card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
         }
 
         .card {
             position: relative;
-            flex: 0 0 340px;
             overflow: hidden;
-            height: 360px;
-            background: var(--primary-color);
-            scroll-snap-align: start;
-            border: 1px solid #eceae4;
-            box-shadow: 0 8px 24px rgba(13, 43, 82, 0.06);
+            height: 390px;
+            background: #f2f0ec;
         }
 
         .card img {
@@ -515,36 +408,11 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.65s ease;
+            transition: transform 0.6s ease;
         }
 
-        .card:hover img {
-            transform: scale(1.06);
-        }
-
-        .card-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(13, 43, 82, 0.92) 0%, rgba(13, 43, 82, 0.25) 55%, transparent 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 26px;
-            text-align: left;
-            color: #fff;
-        }
-
-        .card-overlay h4 {
-            font-size: 1.18rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-            line-height: 1.3;
-        }
-
-        .card-overlay p {
-            font-size: 0.85rem;
-            opacity: 0.92;
-            line-height: 1.5;
+        .card-link:hover .card img {
+            transform: scale(1.04);
         }
 
         /* Bagian Testimoni */
@@ -553,6 +421,13 @@
             background: var(--light-bg);
             text-align: center;
             overflow: hidden;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--primary-color);
+            margin-bottom: 14px;
         }
 
         .testimony-box {
@@ -566,7 +441,7 @@
             margin: 0 auto 20px;
             border-radius: 50%;
             overflow: hidden;
-            border: 3px solid var(--accent-color);
+            border: 3px solid var(--gold-accent);
             box-shadow: 0 6px 18px rgba(13, 43, 82, 0.15);
         }
 
@@ -657,7 +532,7 @@
         }
 
         .footer-col a:hover {
-            color: var(--accent-color);
+            color: var(--gold-accent);
         }
 
         .footer-bottom {
@@ -688,7 +563,7 @@
 
         .floating-btn:hover {
             transform: scale(1.1);
-            background: var(--accent-color);
+            background: var(--gold-accent);
             color: #111;
         }
 
@@ -717,9 +592,16 @@
 
             .about-media { height: 360px; }
 
-            .showcase-layout {
+            .grid-gallery {
                 grid-template-columns: 1fr;
-                gap: 16px;
+            }
+
+            .collection-section {
+                padding: 70px 24px;
+            }
+
+            .filter-tabs {
+                gap: 20px;
             }
         }
 
@@ -728,22 +610,16 @@
             nav ul { display: none; }
             .about-section { padding: 60px 8%; }
             .hero { height: 60vh; }
-            .card { flex: 0 0 280px; height: 310px; }
+            .card { height: 280px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Tirai Pembuka & Penutup 3D -->
-    <div class="curtain-3d-stage is-closed is-active" id="curtain3dStage" aria-hidden="true">
-        <div class="curtain-3d-panels">
-            <div class="curtain-panel left"></div>
-            <div class="curtain-panel right"></div>
-        </div>
-        <div class="curtain-brand-badge">
-            <div class="curtain-brand">ANUGERAH SURYA PRATAMA</div>
-            <div class="curtain-sub">EST. 2006</div>
-        </div>
+    <div class="curtain-preloader" id="curtainPreloader" aria-hidden="true">
+        <div class="curtain-half left"></div>
+        <div class="curtain-half right"></div>
+        <div class="curtain-brand">ANUGERAH SURYA PRATAMA</div>
     </div>
 
     <header id="navbar">
@@ -783,55 +659,31 @@
     </section>
 
     <section class="collection-section" id="layanan">
-        <h2 class="section-title">Layanan &amp; Fasilitas</h2>
+        <h2 class="collection-heading">Featured Collection</h2>
 
-        <div class="filter-tabs">
-            <button type="button" class="active" onclick="filterCards('all', this)">All</button>
-            <button type="button" onclick="filterCards('sistem', this)">Sistem Informasi</button>
-            <button type="button" onclick="filterCards('infrastruktur', this)">Infrastruktur</button>
-            <button type="button" onclick="filterCards('mahasiswa', this)">Layanan Mahasiswa</button>
-        </div>
-
-        <div class="showcase-layout">
-            <div class="showcase-sidebar">
-                <a href="#layanan" class="btn-all-collection" onclick="resetShowcaseFilter(event)">All Collection</a>
-                <div class="showcase-hint">Hold &amp; Drag</div>
+        <div class="collection-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Kategori Koleksi">
+                <button type="button" class="active" data-category="kitchen" onclick="selectCategory('kitchen', this)">Kitchen</button>
+                <button type="button" data-category="dining" onclick="selectCategory('dining', this)">Dining Room</button>
+                <button type="button" data-category="wardrobe" onclick="selectCategory('wardrobe', this)">Wardrobe</button>
+                <button type="button" data-category="bedroom" onclick="selectCategory('bedroom', this)">Bed Room</button>
+                <button type="button" data-category="living" onclick="selectCategory('living', this)">Living Room</button>
             </div>
 
-            <div class="grid-gallery" id="showcaseGallery">
-                <div class="card" data-category="mahasiswa">
-                    <img class="smart-img" data-role="students" src="images(1).jpg" alt="Portal Mahasiswa & E-Learning UNPAM">
-                    <div class="card-overlay">
-                        <h4>Portal Mahasiswa &amp; E-Learning</h4>
-                        <p>Akses perkuliahan daring dan administrasi akademik terpadu.</p>
-                    </div>
-                </div>
-                <div class="card" data-category="infrastruktur">
-                    <img class="smart-img" data-role="campus" src="images(2).jpg" alt="Jaringan & Server Kampus UNPAM">
-                    <div class="card-overlay">
-                        <h4>Jaringan &amp; Server Kampus</h4>
-                        <p>Konektivitas berkecepatan tinggi di seluruh area gedung UNPAM.</p>
-                    </div>
-                </div>
-                <div class="card" data-category="sistem">
-                    <img class="smart-img" data-role="students" src="images(4).jpg" alt="Helpdesk & Dukungan Teknis LPTI">
-                    <div class="card-overlay">
-                        <h4>Helpdesk &amp; Dukungan Teknis</h4>
-                        <p>Bantuan cepat untuk akun akademik, SSO, dan kendala sistem.</p>
-                    </div>
-                </div>
-            </div>
+            <a href="collection.html" class="btn-all-collection" id="allCollectionLink">All Collection</a>
         </div>
+
+        <div class="grid-gallery" id="collectionGrid"></div>
     </section>
 
     <section class="testimony-section" id="testimoni">
-        <h2 class="section-title">Apa Kata Civitas Akademika</h2>
+        <h2 class="section-title">What Clients Say</h2>
         <div class="testimony-box is-hidden-state">
             <div class="testimony-media">
-                <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Mahasiswa Fakultas Ilmu Komputer — UNPAM">
+                <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Testimoni Klien">
             </div>
-            <p class="quote-text" id="quoteText">"Sistem informasi dan e-learning UNPAM sangat membantu proses perkuliahan kami menjadi lebih fleksibel dan terstruktur."</p>
-            <div class="quote-author" id="quoteAuthor">Mahasiswa Fakultas Ilmu Komputer — UNPAM</div>
+            <p class="quote-text" id="quoteText">"Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi."</p>
+            <div class="quote-author" id="quoteAuthor">Klien Residensial — Jakarta</div>
             <div class="slider-controls">
                 <button type="button" onclick="prevSlide()">&#8592; Prev</button>
                 <button type="button" onclick="nextSlide()">Next &#8594;</button>
@@ -842,17 +694,15 @@
     <footer id="kontak">
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>LPTI UNPAM</h4>
-                <p>Lembaga Pengembangan Teknologi Informasi Universitas Pamulang.</p>
+                <h4>ANUGERAH SURYA PRATAMA</h4>
+                <p>Custom interior, kitchen set, dan wardrobe residensial.</p>
             </div>
             <div class="footer-col">
-                <h4>Lokasi Kampus</h4>
-                <p>Jl. Surya Kencana No.1, Pamulang Bar., Kec. Pamulang, Kota Tangerang Selatan, Banten 15417</p>
+                <h4>Lokasi</h4>
+                <p>Jakarta Selatan &amp; Sekitarnya</p>
             </div>
             <div class="footer-col">
-                <h4>Kontak &amp; Portal</h4>
-                <p>Website: lpti.unpam.ac.id</p>
-                <p>Instagram: @lpti.unpam</p>
+                <h4>Kontak</h4>
                 <p>Email: helpdesk@unpam.ac.id</p>
             </div>
             <div class="footer-col">
@@ -864,17 +714,16 @@
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; 2026 LPTI Universitas Pamulang. All Rights Reserved.
+            &copy; 2026 ANUGERAH SURYA PRATAMA. All Rights Reserved.
         </div>
     </footer>
 
     <div id="imgNotice"></div>
-    <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Helpdesk">&#9993;</a>
+    <a href="mailto:helpdesk@unpam.ac.id" class="floating-btn" title="Hubungi Kami">&#9993;</a>
 
     <script>
-        const curtainStage = document.getElementById('curtain3dStage');
-
-        function resetToHomeState() {
+        // Selalu reset ke halaman utama (atas) saat reload
+        function resetToTopOnReload() {
             if ('scrollRestoration' in history) {
                 history.scrollRestoration = 'manual';
             }
@@ -884,86 +733,104 @@
             window.scrollTo(0, 0);
         }
 
-        function openCurtain3D(delay = 450) {
-            if (!curtainStage) return;
-            curtainStage.classList.remove('is-done');
-            curtainStage.classList.add('is-closed', 'is-active');
+        resetToTopOnReload();
 
-            setTimeout(() => {
-                curtainStage.classList.remove('is-closed');
-                curtainStage.classList.add('is-open');
-            }, delay);
-
-            setTimeout(() => {
-                curtainStage.classList.remove('is-active');
-                curtainStage.classList.add('is-done');
-            }, delay + 1150);
-        }
-
-        function closeCurtain3D() {
-            if (!curtainStage) return;
-            curtainStage.classList.remove('is-done', 'is-open');
-            curtainStage.classList.add('is-active', 'is-closed');
-        }
-
-        resetToHomeState();
-
-        window.addEventListener('DOMContentLoaded', () => {
-            resetToHomeState();
-        });
-
-        window.addEventListener('load', () => {
-            resetToHomeState();
-            openCurtain3D(500);
-        });
-
-        window.addEventListener('pageshow', (event) => {
-            resetToHomeState();
-            if (event.persisted) {
-                openCurtain3D(250);
+        window.addEventListener('load', function() {
+            resetToTopOnReload();
+            const preloader = document.getElementById('curtainPreloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('is-open');
+                }, 450);
+                setTimeout(() => {
+                    preloader.classList.add('is-done');
+                }, 1400);
             }
         });
 
-        window.addEventListener('beforeunload', () => {
-            closeCurtain3D();
+        window.addEventListener('pageshow', function(event) {
+            resetToTopOnReload();
+            if (event.persisted) {
+                const preloader = document.getElementById('curtainPreloader');
+                if (preloader) {
+                    preloader.classList.remove('is-done');
+                    setTimeout(() => preloader.classList.add('is-open'), 150);
+                    setTimeout(() => preloader.classList.add('is-done'), 1100);
+                }
+            }
         });
 
-        const candidates = {
-            campus: ['images.jpg', 'images(2).jpg', 'images(3).jpg'],
-            students: ['images(1).jpg', 'images(4).jpg']
+        // Ubah URL tujuan sesuai halaman/bagian foto yang kamu buat nanti
+        const collectionData = {
+            kitchen: {
+                allUrl: 'collection.html?category=kitchen',
+                items: [
+                    { src: 'images.jpg', alt: 'Kitchen Set 1', url: 'gallery-kitchen.html#foto-1' },
+                    { src: 'images(1).jpg', alt: 'Kitchen Set 2', url: 'gallery-kitchen.html#foto-2' },
+                    { src: 'images(2).jpg', alt: 'Kitchen Set 3', url: 'gallery-kitchen.html#foto-3' }
+                ]
+            },
+            dining: {
+                allUrl: 'collection.html?category=dining',
+                items: [
+                    { src: 'images(2).jpg', alt: 'Dining Room 1', url: 'gallery-dining.html#foto-1' },
+                    { src: 'images(3).jpg', alt: 'Dining Room 2', url: 'gallery-dining.html#foto-2' },
+                    { src: 'images(4).jpg', alt: 'Dining Room 3', url: 'gallery-dining.html#foto-3' }
+                ]
+            },
+            wardrobe: {
+                allUrl: 'collection.html?category=wardrobe',
+                items: [
+                    { src: 'images (5).jpg', alt: 'Wardrobe 1', url: 'gallery-wardrobe.html#foto-1' },
+                    { src: 'images(1).jpg', alt: 'Wardrobe 2', url: 'gallery-wardrobe.html#foto-2' },
+                    { src: 'images.jpg', alt: 'Wardrobe 3', url: 'gallery-wardrobe.html#foto-3' }
+                ]
+            },
+            bedroom: {
+                allUrl: 'collection.html?category=bedroom',
+                items: [
+                    { src: 'images(3).jpg', alt: 'Bed Room 1', url: 'gallery-bedroom.html#foto-1' },
+                    { src: 'images(4).jpg', alt: 'Bed Room 2', url: 'gallery-bedroom.html#foto-2' },
+                    { src: 'images (5).jpg', alt: 'Bed Room 3', url: 'gallery-bedroom.html#foto-3' }
+                ]
+            },
+            living: {
+                allUrl: 'collection.html?category=living',
+                items: [
+                    { src: 'images(2).jpg', alt: 'Living Room 1', url: 'gallery-living.html#foto-1' },
+                    { src: 'images.jpg', alt: 'Living Room 2', url: 'gallery-living.html#foto-2' },
+                    { src: 'images(3).jpg', alt: 'Living Room 3', url: 'gallery-living.html#foto-3' }
+                ]
+            }
         };
 
-        document.querySelectorAll('.hero-slide, .smart-img').forEach(img => {
-            const role = img.getAttribute('data-role');
-            const list = candidates[role] || [img.getAttribute('src')];
-            let idx = 0;
+        function renderCollection(category) {
+            const data = collectionData[category] || collectionData.kitchen;
+            const grid = document.getElementById('collectionGrid');
+            const allLink = document.getElementById('allCollectionLink');
 
-            img.addEventListener('error', function onError() {
-                idx++;
-                if (idx < list.length) {
-                    img.src = list[idx];
-                } else {
-                    img.removeEventListener('error', onError);
-                    const notice = document.getElementById('imgNotice');
-                    notice.style.display = 'block';
-                    notice.innerHTML =
-                        '<strong>Gambar tidak ditemukan di folder yang sama.</strong><br>' +
-                        'Pastikan file <code>images.jpg</code> hingga <code>images(4).jpg</code> berada di folder yang sama dengan <code>index.html</code>.';
-                }
-            });
-        });
+            if (allLink) {
+                allLink.href = data.allUrl;
+            }
 
-        const aboutImg = document.querySelector('.about-img');
-        if (aboutImg) {
-            aboutImg.addEventListener('error', function onAboutError() {
-                aboutImg.removeEventListener('error', onAboutError);
-                const notice = document.getElementById('imgNotice');
-                notice.style.display = 'block';
-                notice.innerHTML =
-                    '<strong>Gambar About tidak ditemukan.</strong><br>' +
-                    'Pastikan file <code>images (5).jpg</code> berada di folder yang sama dengan <code>index.html</code>.';
-            });
+            if (!grid) return;
+
+            grid.innerHTML = data.items.map(item => `
+                <a class="card-link" href="${item.url}">
+                    <div class="card">
+                        <img src="${item.src}" alt="${item.alt}">
+                    </div>
+                </a>
+            `).join('');
         }
+
+        function selectCategory(category, btn) {
+            document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderCollection(category);
+        }
+
+        renderCollection('kitchen');
 
         const heroSlides = document.querySelectorAll('.hero-slide');
         let currentHeroSlide = 0;
@@ -1006,66 +873,20 @@
             aboutObserver.observe(aboutSection);
         }
 
-        function filterCards(category, btn) {
-            document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-
-            document.querySelectorAll('.card').forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        function resetShowcaseFilter(event) {
-            event.preventDefault();
-            const allBtn = document.querySelector('.filter-tabs button');
-            filterCards('all', allBtn);
-            const gallery = document.getElementById('showcaseGallery');
-            if (gallery) gallery.scrollTo({ left: 0, behavior: 'smooth' });
-        }
-
-        // Hold & Drag horizontal showcase
-        const showcaseGallery = document.getElementById('showcaseGallery');
-        if (showcaseGallery) {
-            let isDown = false;
-            let startX = 0;
-            let scrollLeft = 0;
-
-            showcaseGallery.addEventListener('mousedown', (e) => {
-                isDown = true;
-                startX = e.pageX - showcaseGallery.offsetLeft;
-                scrollLeft = showcaseGallery.scrollLeft;
-            });
-
-            showcaseGallery.addEventListener('mouseleave', () => { isDown = false; });
-            showcaseGallery.addEventListener('mouseup', () => { isDown = false; });
-
-            showcaseGallery.addEventListener('mousemove', (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - showcaseGallery.offsetLeft;
-                const walk = (x - startX) * 1.4;
-                showcaseGallery.scrollLeft = scrollLeft - walk;
-            });
-        }
-
         const testimonies = [
             {
-                text: '"Sistem informasi dan e-learning UNPAM sangat membantu proses perkuliahan kami menjadi lebih fleksibel dan terstruktur."',
-                author: 'Mahasiswa Fakultas Ilmu Komputer — UNPAM',
+                text: '"Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi."',
+                author: 'Klien Residensial — Jakarta',
                 img: 'images(1).jpg'
             },
             {
-                text: '"Tim Helpdesk LPTI merespons kendala teknis akun dengan sangat cepat dan solutif."',
-                author: 'Dosen Fakultas Ekonomi & Bisnis — UNPAM',
+                text: '"Hasil pengerjaan detail, material sesuai kesepakatan, dan tepat waktu."',
+                author: 'Klien Residensial — Tangerang Selatan',
                 img: 'images(4).jpg'
             },
             {
-                text: '"Infrastruktur jaringan Wi-Fi di lingkungan kampus sangat mendukung kegiatan riset dan tugas akhir."',
-                author: 'Mahasiswa Teknik Informatika — UNPAM',
+                text: '"Tim responsif dari tahap pengukuran sampai pemasangan akhir."',
+                author: 'Klien Residensial — Kelapa Gading',
                 img: 'images(2).jpg'
             }
         ];
