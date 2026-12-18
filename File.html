@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Foto - ANUGERAH SURYA PERTAMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: #f4f5f7;
+      color: #111827;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Tombol Kembali di pojok kiri atas */
+    .btn-back {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 100;
+      padding: 10px 22px;
+      background: #0d2b52;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(13, 43, 82, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-back:hover {
+      background: #d4af37;
+      color: #111111;
+      transform: scale(1.05);
+    }
+
+    /* Area panggung 3D */
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .scene:active {
+      cursor: grabbing;
+    }
+
+    /* Tulisan di tengah lingkaran */
+    .center-title {
+      position: absolute;
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      padding: 20px;
+    }
+
+    .center-title h1 {
+      font-size: clamp(1.4rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #0d2b52;
+      text-transform: uppercase;
+      line-height: 1.3;
+      text-shadow: 0 2px 15px rgba(255, 255, 255, 0.9);
+    }
+
+    .center-title p {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #555555;
+      letter-spacing: 1px;
+    }
+
+    /* Lingkaran 3D penampung foto */
+    .carousel {
+      position: relative;
+      width: 280px;
+      height: 190px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+
+    .carousel-item {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+      border: 3px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .carousel-item:hover {
+      border-color: #d4af37;
+      box-shadow: 0 20px 45px rgba(13, 43, 82, 0.35);
+    }
+
+    /* Modal Lightbox untuk melebarkan/memperbesar foto */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 28, 0.92);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      transform: scale(0.9);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox.active .lightbox-content img {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      margin-top: 18px;
+      padding: 10px 26px;
+      background: #d4af37;
+      color: #111111;
+      border: none;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Kontrol tombol bawah */
+    .controls {
+      position: fixed;
+      bottom: 28px;
+      z-index: 100;
+      display: flex;
+      gap: 14px;
+    }
+
+    .controls button {
+      padding: 10px 22px;
+      border: 1px solid #0d2b52;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0d2b52;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .controls button:hover {
+      background: #0d2b52;
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .carousel {
+        width: 210px;
+        height: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="btn-back">&#8592; Kembali</a>
+
+  <div class="scene" id="scene">
+    <div class="center-title">
+      <h1>ANUGERAH<br>SURYA PERTAMA</h1>
+      <p>Geser atau sentuh foto &bull; Klik lagi untuk melebarkan</p>
+    </div>
+
+    <div class="carousel" id="carousel"></div>
+  </div>
+
+  <div class="controls">
+    <button type="button" onclick="rotateBy(-1)">&#8592; Geser Kiri</button>
+    <button type="button" onclick="rotateBy(1)">Geser Kanan &#8594;</button>
+  </div>
+
+  <!-- Tampilan foto saat dilebarkan -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Foto Diperbesar">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()">Tutup Foto</button>
+    </div>
+  </div>
+
+  <script>
+    // Daftar foto dari repositori kamu (bisa ditambah atau dikurangi bebas)
+    const photos = [
+      'images (6).jpg',
+      'images (7).jpg',
+      'images (8).jpg',
+      'images (9).jpg',
+      'images (10).jpg',
+      'images (11).jpg',
+      'images (12).jpg',
+      'images (13).jpg',
+      'images (14).jpg'
+    ];
+
+    const carousel = document.getElementById('carousel');
+    const scene = document.getElementById('scene');
+    const total = photos.length;
+    const angleStep = 360 / total;
+    let currentIndex = 0;
+
+    function getRadius() {
+      return window.innerWidth <= 768 ? 310 : 480;
+    }
+
+    function buildCarousel() {
+      const radius = getRadius();
+      carousel.innerHTML = '';
+
+      photos.forEach((src, index) => {
+        const item = document.createElement('div');
+        item.className = 'carousel-item';
+        const angle = index * angleStep;
+        item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Galeri Foto ${index + 1}`;
+        item.appendChild(img);
+
+        // Saat foto disentuh / diklik
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const normalizedCurrent = ((currentIndex % total) + total) % total;
+
+          if (index === normalizedCurrent) {
+            // Kalau foto sudah di depan, langsung lebarkan/perbesar
+            openLightbox(src);
+          } else {
+            // Putar lingkaran ke arah foto yang disentuh
+            let diff = index - normalizedCurrent;
+            if (diff > total / 2) diff -= total;
+            if (diff < -total / 2) diff += total;
+            currentIndex += diff;
+            updateRotation();
+          }
+        });
+
+        carousel.appendChild(item);
+      });
+
+      updateRotation();
+    }
+
+    function updateRotation() {
+      const deg = -currentIndex * angleStep;
+      carousel.style.transform = `rotateY(${deg}deg)`;
+    }
+
+    function rotateBy(step) {
+      currentIndex += step;
+      updateRotation();
+    }
+
+    // Lightbox (perbesar / lebarkan foto)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target === lightbox || e.target.classList.contains('lightbox-close')) {
+        lightbox.classList.remove('active');
+      }
+    }
+
+    // Fitur geser dengan sentuhan jari (HP) atau mouse (laptop)
+    let startX = 0;
+    let isDragging = false;
+
+    scene.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      isDragging = true;
+    });
+
+    scene.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      const diffX = e.clientX - startX;
+      if (diffX > 50) {
+        rotateBy(-1);
+      } else if (diffX < -50) {
+        rotateBy(1);
+      }
+      isDragging = false;
+    });
+
+    window.addEventListener('resize', buildCarousel);
+    buildCarousel();
+  </script>
+</body>
+</html>
