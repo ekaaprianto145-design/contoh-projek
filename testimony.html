@@ -3,20 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Testimony - INNERKITCHEN</title>
+  <title>Testimony - ANUGERAH SURYA PRATAMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
     }
 
     body {
-      background-color: #ffffff;
-      color: #222222;
-      padding: 50px 20px;
-      overflow-x: hidden; /* Mencegah scrollbar muncul saat efek puting beliung berputar */
+      background:
+        radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(13, 43, 82, 0.12), transparent 42%),
+        linear-gradient(180deg, #eef2f7 0%, #f7f8fa 55%, #edf1f6 100%);
+      color: #111827;
+      padding: 32px 20px 64px;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Header pojok kiri atas: Tombol Home di atas, nama brand di bawahnya */
+    .top-brand-bar {
+      max-width: 1200px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .brand-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(13, 43, 82, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 10px 26px rgba(13, 43, 82, 0.18);
+    }
+
+    .btn-home-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #d4af37;
+      color: #0d2b52;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-home-top:hover {
+      background: #f0cf62;
+      transform: translateY(-1px);
+    }
+
+    .brand-name-top {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-name-top span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      color: #e6c65c;
+      margin-top: 2px;
     }
 
     .container {
@@ -45,54 +108,94 @@
 
     h1.page-title {
       text-align: center;
-      font-size: 3rem;
-      font-weight: 600;
-      margin-bottom: 50px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      background: linear-gradient(110deg, #0d2b52 0%, #1e569e 45%, #b88b1e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       animation: putingBeliung 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-subtitle {
+      text-align: center;
+      font-size: 0.92rem;
+      color: #4b5563;
+      margin-bottom: 48px;
+    }
+
+    .page-subtitle::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 3px;
+      margin: 14px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0d2b52, #d4af37);
     }
 
     .testimony-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
+      gap: 28px;
     }
 
     .testimony-card {
       display: flex;
       flex-direction: column;
-      /* Awal tersembunyi sebelum animasi mulai */
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+      border: 1px solid rgba(13, 43, 82, 0.14);
+      border-top: 4px solid #0d2b52;
+      border-radius: 16px;
+      padding: 16px 16px 22px;
+      box-shadow: 0 14px 32px rgba(13, 43, 82, 0.09);
       opacity: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Gambar berputar ala puting beliung */
+    .testimony-card:hover {
+      transform: translateY(-6px);
+      border-top-color: #d4af37;
+      box-shadow: 0 20px 40px rgba(13, 43, 82, 0.15);
+    }
+
     .testimony-card img {
       width: 100%;
-      height: 280px;
+      height: 250px;
       object-fit: cover;
-      margin-bottom: 20px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
       animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       opacity: 0;
     }
 
-    /* Tulisannya ikut berputar ala puting beliung dengan jeda sedikit */
     .testimony-text {
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: #333333;
-      margin-bottom: 20px;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: #1f2937;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(13, 43, 82, 0.04);
+      border-left: 3px solid #d4af37;
       animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       opacity: 0;
     }
 
     .testimony-author {
-      font-size: 0.9rem;
-      color: #777777;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0d2b52;
       margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(13, 43, 82, 0.16);
       animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       opacity: 0;
     }
 
-    /* Supaya kartu muncul berurutan */
     .card-1 { opacity: 1; }
     .card-1 img { animation-delay: 0.1s; }
     .card-1 .testimony-text { animation-delay: 0.35s; }
@@ -108,43 +211,56 @@
     .card-3 .testimony-text { animation-delay: 0.75s; }
     .card-3 .testimony-author { animation-delay: 0.9s; }
 
-    /* Tombol Kembali */
     .back-wrapper {
       text-align: center;
-      margin-top: 50px;
+      margin-top: 48px;
     }
 
     .btn-back {
       display: inline-block;
-      padding: 10px 24px;
-      background-color: #222222;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #0d2b52 0%, #174682 100%);
       color: #ffffff;
       text-decoration: none;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      transition: background-color 0.2s;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 8px 20px rgba(13, 43, 82, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .btn-back:hover {
-      background-color: #444444;
+      background: #d4af37;
+      color: #0d2b52;
+      transform: translateY(-2px);
     }
 
-    /* Responsif untuk layar HP */
     @media (max-width: 900px) {
       .testimony-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 24px;
       }
     }
   </style>
 </head>
 <body>
 
+  <header class="top-brand-bar">
+    <div class="brand-stack">
+      <a href="index.html" class="btn-home-top">&#8592; Home</a>
+      <div class="brand-name-top">
+        ANUGERAH SURYA PRATAMA
+        <span>Official Client Review</span>
+      </div>
+    </div>
+  </header>
+
   <div class="container">
     <h1 class="page-title">Testimony</h1>
+    <p class="page-subtitle">Kepercayaan pelanggan untuk kualitas desain, material, dan pengerjaan</p>
 
     <div class="testimony-grid">
-      <!-- Kartu 1 -->
       <div class="testimony-card card-1">
         <img src="images (10).jpg" alt="Kitchen Ibu Lie Sian">
         <p class="testimony-text">
@@ -153,7 +269,6 @@
         <p class="testimony-author">Ibu Lie Sian - Pondok Hijau Golf, Gading Serpong</p>
       </div>
 
-      <!-- Kartu 2 -->
       <div class="testimony-card card-2">
         <img src="images (11).jpg" alt="Kitchen Bapak Suwono & Ibu Helen">
         <p class="testimony-text">
@@ -162,7 +277,6 @@
         <p class="testimony-author">Bapak Suwono &amp; Ibu Helen - Pulomas</p>
       </div>
 
-      <!-- Kartu 3 -->
       <div class="testimony-card card-3">
         <img src="images (12).jpg" alt="Kitchen Bapak Budiono">
         <p class="testimony-text">
