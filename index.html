@@ -670,7 +670,7 @@
                 <button type="button" data-category="living" onclick="selectCategory('living', this)">Living Room</button>
             </div>
 
-            <a href="collection.html" class="btn-all-collection" id="allCollectionLink">All Collection</a>
+            <a href="File.html" class="btn-all-collection" id="allCollectionLink">All Collection</a>
         </div>
 
         <div class="grid-gallery" id="collectionGrid"></div>
@@ -763,47 +763,46 @@
         // Ubah URL tujuan sesuai halaman/bagian foto yang kamu buat nanti
         const collectionData = {
             kitchen: {
-                allUrl: 'collection.html?category=kitchen',
+                allUrl: 'File.html',
                 items: [
-                    { src: 'images.jpg', alt: 'Kitchen Set 1', url: 'gallery-kitchen.html#foto-1' },
-                    { src: 'images(1).jpg', alt: 'Kitchen Set 2', url: 'gallery-kitchen.html#foto-2' },
-                    { src: 'images(2).jpg', alt: 'Kitchen Set 3', url: 'gallery-kitchen.html#foto-3' }
+                    { src: 'images (6).jpg', alt: 'Kitchen Set 1', url: 'File.html?foto=0' },
+                    { src: 'images (7).jpg', alt: 'Kitchen Set 2', url: 'File.html?foto=1' },
+                    { src: 'images (8).jpg', alt: 'Kitchen Set 3', url: 'File.html?foto=2' }
                 ]
             },
             dining: {
-                allUrl: 'collection.html?category=dining',
+                allUrl: 'File.html',
                 items: [
-                    { src: 'images(2).jpg', alt: 'Dining Room 1', url: 'gallery-dining.html#foto-1' },
-                    { src: 'images(3).jpg', alt: 'Dining Room 2', url: 'gallery-dining.html#foto-2' },
-                    { src: 'images(4).jpg', alt: 'Dining Room 3', url: 'gallery-dining.html#foto-3' }
+                    { src: 'images (9).jpg', alt: 'Dining Room 1', url: 'File.html?foto=3' },
+                    { src: 'images (10).jpg', alt: 'Dining Room 2', url: 'File.html?foto=4' },
+                    { src: 'images (11).jpg', alt: 'Dining Room 3', url: 'File.html?foto=5' }
                 ]
             },
             wardrobe: {
-                allUrl: 'collection.html?category=wardrobe',
+                allUrl: 'File.html',
                 items: [
-                    { src: 'images (5).jpg', alt: 'Wardrobe 1', url: 'gallery-wardrobe.html#foto-1' },
-                    { src: 'images(1).jpg', alt: 'Wardrobe 2', url: 'gallery-wardrobe.html#foto-2' },
-                    { src: 'images.jpg', alt: 'Wardrobe 3', url: 'gallery-wardrobe.html#foto-3' }
+                    { src: 'images (12).jpg', alt: 'Wardrobe 1', url: 'File.html?foto=6' },
+                    { src: 'images (13).jpg', alt: 'Wardrobe 2', url: 'File.html?foto=7' },
+                    { src: 'images (14).jpg', alt: 'Wardrobe 3', url: 'File.html?foto=8' }
                 ]
             },
             bedroom: {
-                allUrl: 'collection.html?category=bedroom',
+                allUrl: 'File.html',
                 items: [
-                    { src: 'images(3).jpg', alt: 'Bed Room 1', url: 'gallery-bedroom.html#foto-1' },
-                    { src: 'images(4).jpg', alt: 'Bed Room 2', url: 'gallery-bedroom.html#foto-2' },
-                    { src: 'images (5).jpg', alt: 'Bed Room 3', url: 'gallery-bedroom.html#foto-3' }
+                    { src: 'images (6).jpg', alt: 'Bed Room 1', url: 'File.html?foto=0' },
+                    { src: 'images (9).jpg', alt: 'Bed Room 2', url: 'File.html?foto=3' },
+                    { src: 'images (12).jpg', alt: 'Bed Room 3', url: 'File.html?foto=6' }
                 ]
             },
             living: {
-                allUrl: 'collection.html?category=living',
+                allUrl: 'File.html',
                 items: [
-                    { src: 'images(2).jpg', alt: 'Living Room 1', url: 'gallery-living.html#foto-1' },
-                    { src: 'images.jpg', alt: 'Living Room 2', url: 'gallery-living.html#foto-2' },
-                    { src: 'images(3).jpg', alt: 'Living Room 3', url: 'gallery-living.html#foto-3' }
+                    { src: 'images (7).jpg', alt: 'Living Room 1', url: 'File.html?foto=1' },
+                    { src: 'images (10).jpg', alt: 'Living Room 2', url: 'File.html?foto=4' },
+                    { src: 'images (13).jpg', alt: 'Living Room 3', url: 'File.html?foto=7' }
                 ]
             }
         };
-
         function renderCollection(category) {
             const data = collectionData[category] || collectionData.kitchen;
             const grid = document.getElementById('collectionGrid');
