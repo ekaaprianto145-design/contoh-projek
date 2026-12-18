@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimony - INNERKITCHEN</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #222222;
+      padding: 50px 20px;
+      overflow-x: hidden; /* Mencegah scrollbar muncul saat efek puting beliung berputar */
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Animasi Puting Beliung */
+    @keyframes putingBeliung {
+      0% {
+        opacity: 0;
+        transform: scale(0.05) rotate(-1080deg) translateY(150px);
+        filter: blur(8px);
+      }
+      60% {
+        opacity: 0.9;
+        transform: scale(1.05) rotate(20deg) translateY(-10px);
+        filter: blur(1px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    h1.page-title {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 600;
+      margin-bottom: 50px;
+      animation: putingBeliung 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .testimony-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .testimony-card {
+      display: flex;
+      flex-direction: column;
+      /* Awal tersembunyi sebelum animasi mulai */
+      opacity: 0;
+    }
+
+    /* Gambar berputar ala puting beliung */
+    .testimony-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    /* Tulisannya ikut berputar ala puting beliung dengan jeda sedikit */
+    .testimony-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #333333;
+      margin-bottom: 20px;
+      animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .testimony-author {
+      font-size: 0.9rem;
+      color: #777777;
+      margin-top: auto;
+      animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    /* Supaya kartu muncul berurutan */
+    .card-1 { opacity: 1; }
+    .card-1 img { animation-delay: 0.1s; }
+    .card-1 .testimony-text { animation-delay: 0.35s; }
+    .card-1 .testimony-author { animation-delay: 0.5s; }
+
+    .card-2 { opacity: 1; }
+    .card-2 img { animation-delay: 0.3s; }
+    .card-2 .testimony-text { animation-delay: 0.55s; }
+    .card-2 .testimony-author { animation-delay: 0.7s; }
+
+    .card-3 { opacity: 1; }
+    .card-3 img { animation-delay: 0.5s; }
+    .card-3 .testimony-text { animation-delay: 0.75s; }
+    .card-3 .testimony-author { animation-delay: 0.9s; }
+
+    /* Tombol Kembali */
+    .back-wrapper {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 10px 24px;
+      background-color: #222222;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-back:hover {
+      background-color: #444444;
+    }
+
+    /* Responsif untuk layar HP */
+    @media (max-width: 900px) {
+      .testimony-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="page-title">Testimony</h1>
+
+    <div class="testimony-grid">
+      <!-- Kartu 1 -->
+      <div class="testimony-card card-1">
+        <img src="images (10).jpg" alt="Kitchen Ibu Lie Sian">
+        <p class="testimony-text">
+          Saya merasa puas dengan desain &amp; model oleh INNERKITCHEN. Desainnya pas dan untuk harganya sesuai dengan kualitas yang saya dapat. Over all, ok buat INNERKITCHEN.....
+        </p>
+        <p class="testimony-author">Ibu Lie Sian - Pondok Hijau Golf, Gading Serpong</p>
+      </div>
+
+      <!-- Kartu 2 -->
+      <div class="testimony-card card-2">
+        <img src="images (11).jpg" alt="Kitchen Bapak Suwono & Ibu Helen">
+        <p class="testimony-text">
+          Menurut kami, harga INNERKITCHEN relatif masih lebih murah dibandingkan dengan kitchen yang lain, dengan kualitas material yang sama. Untuk penanganan after sales service nya juga ditanggapi dengan cepat. Kami akan merekomendasikan INNERKITCHEN kepada kerabat dan teman-teman kami.
+        </p>
+        <p class="testimony-author">Bapak Suwono &amp; Ibu Helen - Pulomas</p>
+      </div>
+
+      <!-- Kartu 3 -->
+      <div class="testimony-card card-3">
+        <img src="images (12).jpg" alt="Kitchen Bapak Budiono">
+        <p class="testimony-text">
+          Desain INNERKITCHEN inovatif dan bisa menyesuaikan dengan kondisi ruangan saya yang sebetulnya sulit, karena menyatu dengan tangga utama. Tapi INNERKITCHEN berhasil menyiasatinya. Saya puas dengan desainnya dan pekerjaannya yang rapih. Two thumbs up for INNERKITCHEN !
+        </p>
+        <p class="testimony-author">Bapak Budiono - Gading Indah, Kelapa Gading</p>
+      </div>
+    </div>
+
+    <div class="back-wrapper">
+      <a href="index.html" class="btn-back">Kembali ke Beranda</a>
+    </div>
+  </div>
+
+</body>
+</html>
