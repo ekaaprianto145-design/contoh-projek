@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeri Foto - ANUGERAH SURYA PERTAMA</title>
+  <title>Galeri Foto - ANUGERAH SURYA PRATAMA</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
@@ -25,7 +25,6 @@
       user-select: none;
     }
 
-    /* Transisi masuk yang nyambung dengan panggung 3D */
     .btn-back,
     .controls,
     .center-title {
@@ -43,7 +42,6 @@
       transform: translateY(8px);
     }
 
-    /* Tombol Kembali di pojok kiri atas */
     .btn-back {
       position: fixed;
       top: 24px;
@@ -65,7 +63,6 @@
       transform: scale(1.05);
     }
 
-    /* Area panggung 3D */
     .scene {
       position: relative;
       width: 100vw;
@@ -82,7 +79,6 @@
       cursor: grabbing;
     }
 
-    /* Tulisan di tengah lingkaran */
     .center-title {
       position: absolute;
       z-index: 5;
@@ -108,7 +104,6 @@
       letter-spacing: 1px;
     }
 
-    /* Lingkaran 3D penampung foto */
     .carousel {
       position: relative;
       width: 280px;
@@ -116,10 +111,6 @@
       transform-style: preserve-3d;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
       z-index: 10;
-    }
-
-    body.is-entering .carousel {
-      opacity: 0.25;
     }
 
     .carousel-item {
@@ -131,6 +122,17 @@
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
       border: 3px solid #ffffff;
       cursor: pointer;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition:
+        transform 1.15s cubic-bezier(0.18, 0.9, 0.25, 1),
+        opacity 0.55s ease,
+        box-shadow 0.4s ease,
+        border-color 0.3s;
+    }
+
+    .carousel-item.settled {
+      opacity: 1;
       transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s;
     }
 
@@ -147,7 +149,6 @@
       box-shadow: 0 20px 45px rgba(13, 43, 82, 0.35);
     }
 
-    /* Modal Lightbox untuk melebarkan/memperbesar foto */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -190,7 +191,6 @@
       transform: scale(1);
     }
 
-    /* 3 foto kecil menyatu di bawah foto utama */
     .lightbox-thumbs {
       display: flex;
       gap: 10px;
@@ -227,7 +227,6 @@
       font-size: 0.9rem;
     }
 
-    /* Kontrol tombol bawah */
     .controls {
       position: fixed;
       bottom: 28px;
@@ -271,7 +270,7 @@
 
   <div class="scene" id="scene">
     <div class="center-title">
-      <h1>ANUGERAH<br>SURYA PERTAMA</h1>
+      <h1>ANUGERAH<br>SURYA PRATAMA</h1>
       <p>Geser atau sentuh foto &bull; Klik lagi untuk melebarkan</p>
     </div>
 
@@ -283,7 +282,6 @@
     <button type="button" onclick="rotateBy(1)">Geser Kanan &#8594;</button>
   </div>
 
-  <!-- Tampilan foto saat dilebarkan -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-content" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" alt="Foto Diperbesar">
@@ -293,7 +291,6 @@
   </div>
 
   <script>
-    // Tambah atau kurangi foto di sini; lingkaran & lightbox otomatis menyesuaikan
     const photos = [
       'images (6).jpg',
       'images (7).jpg',
@@ -314,7 +311,7 @@
 
     let currentIndex = 0;
     let activeIndex = 0;
-    let introOffset = -28; // putaran awal lembut saat masuk halaman
+    let hasPlayedSnakeIntro = false;
 
     function getRadius() {
       const total = Math.max(photos.length, 1);
@@ -322,19 +319,35 @@
       return Math.max(base, total * 45);
     }
 
+    function getCircleTransform(index, total, radius) {
+      const angle = index * (360 / total);
+      return `rotateY(${angle}deg) translateZ(${radius}px)`;
+    }
+
     function buildCarousel() {
       const total = photos.length;
       carousel.innerHTML = '';
       if (!total) return;
 
-      const angleStep = 360 / total;
       const radius = getRadius();
+      const cornerX = window.innerWidth * 0.58;
+      const cornerY = window.innerHeight * 0.55;
 
       photos.forEach((src, index) => {
         const item = document.createElement('div');
         item.className = 'carousel-item';
-        const angle = index * angleStep;
-        item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+
+        const targetTransform = getCircleTransform(index, total, radius);
+
+        if (!hasPlayedSnakeIntro) {
+          // Posisi awal: pojok kanan bawah (keluar seperti ekor ular)
+          item.style.transform = `translate3d(${cornerX}px, ${cornerY}px, -420px) rotateY(-260deg) scale(0.35)`;
+          item.style.opacity = '0';
+        } else {
+          item.classList.add('settled');
+          item.style.transform = targetTransform;
+          item.style.opacity = '1';
+        }
 
         const img = document.createElement('img');
         img.src = src;
@@ -360,13 +373,38 @@
       });
 
       updateRotation();
+
+      if (!hasPlayedSnakeIntro) {
+        const items = [...carousel.querySelectorAll('.carousel-item')];
+        const stepDelay = 110; // jeda antar foto agar menyerupai ekor ular
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            document.body.classList.remove('is-entering');
+
+            items.forEach((item, idx) => {
+              const delay = idx * stepDelay;
+              item.style.transitionDelay = `${delay}ms`;
+              item.style.opacity = '1';
+              item.style.transform = getCircleTransform(idx, total, radius);
+
+              setTimeout(() => {
+                item.style.transitionDelay = '';
+                item.classList.add('settled');
+              }, 1250 + delay);
+            });
+
+            hasPlayedSnakeIntro = true;
+          });
+        });
+      }
     }
 
     function updateRotation() {
       const total = photos.length;
       if (!total) return;
       const angleStep = 360 / total;
-      const deg = -currentIndex * angleStep + introOffset;
+      const deg = -currentIndex * angleStep;
       carousel.style.transform = `rotateY(${deg}deg)`;
     }
 
@@ -411,7 +449,6 @@
       }
     }
 
-    // Fitur geser dengan sentuhan jari (HP) atau mouse (laptop)
     let startX = 0;
     let isDragging = false;
 
@@ -433,14 +470,6 @@
 
     window.addEventListener('resize', buildCarousel);
     buildCarousel();
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        introOffset = 0;
-        updateRotation();
-        document.body.classList.remove('is-entering');
-      });
-    });
   </script>
 </body>
 </html>
