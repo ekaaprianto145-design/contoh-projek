@@ -269,8 +269,8 @@
       -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
       transition:
-        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.6s ease,
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
         box-shadow 0.25s ease,
         border-color 0.25s ease;
     }
@@ -278,7 +278,7 @@
     .carousel-item.settled {
       opacity: 1;
       transition:
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.25s ease,
         border-color 0.25s ease;
     }
@@ -770,8 +770,10 @@
 
     function getRadius() {
       const total = Math.max(photos.length, 1);
-      const base = window.innerWidth <= 768 ? 255 : 375;
-      return Math.max(base, total * 38);
+      const cardWidth = window.innerWidth <= 768 ? 145 : 175;
+      const gap = 16;
+      const circumference = total * (cardWidth + gap);
+      return Math.round(circumference / (2 * Math.PI));
     }
 
     function getCircleTransform(index, total, radius) {
@@ -826,8 +828,8 @@
       clearTimeout(introSettleTimer);
 
       const radius = getRadius();
-      const cornerX = Math.round(window.innerWidth * 0.58);
-      const cornerY = Math.round(window.innerHeight * 0.55);
+      const cornerX = Math.round(window.innerWidth * 0.55);
+      const cornerY = Math.round(window.innerHeight * 0.52);
 
       photos.forEach((src, index) => {
         const item = document.createElement('div');
@@ -835,7 +837,7 @@
         const targetTransform = getCircleTransform(index, total, radius);
 
         if (!hasPlayedSnakeIntro) {
-          item.style.transform = `translate3d(${cornerX}px, ${cornerY}px, -420px) rotateY(-260deg) scale(0.35)`;
+          item.style.transform = `translate3d(${cornerX}px, ${cornerY}px, -380px) rotateY(-220deg) scale(0.45)`;
           item.style.opacity = '0';
         } else {
           item.classList.add('settled');
@@ -871,8 +873,8 @@
 
       if (!hasPlayedSnakeIntro) {
         const items = [...carousel.querySelectorAll('.carousel-item')];
-        const stepDelay = 95;
-        const itemDuration = 1150;
+        const stepDelay = 85;
+        const itemDuration = 1100;
 
         requestAnimationFrame(() => {
           document.body.classList.remove('is-entering');
@@ -884,18 +886,17 @@
             item.style.transform = getCircleTransform(idx, total, radius);
           });
 
-          const totalIntroTime = itemDuration + Math.max(0, items.length - 1) * stepDelay + 60;
           introSettleTimer = setTimeout(() => {
             items.forEach((item) => {
-              item.style.transitionDelay = '0ms';
               item.classList.add('settled');
+              item.style.transitionDelay = '0ms';
             });
             hasPlayedSnakeIntro = true;
-          }, totalIntroTime);
+          }, itemDuration + Math.max(0, items.length - 1) * stepDelay + 120);
 
           setTimeout(() => {
             centerTitle.classList.add('revealed');
-          }, 450);
+          }, 420);
         });
       } else {
         centerTitle.classList.add('revealed');
