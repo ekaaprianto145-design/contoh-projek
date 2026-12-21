@@ -40,106 +40,40 @@
     body.grid-mode {
       overflow-y: auto;
       justify-content: flex-start;
-      padding: 158px 18px 108px;
+      padding: 132px 20px 108px;
     }
 
-    /* Top Main Menu */
-    .main-menu {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 18px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      background: rgba(249, 247, 242, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
-      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .main-menu-left {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .main-nav button,
-    .main-nav a {
-      background: none;
-      border: none;
-      padding: 4px 0;
-      color: var(--primary-color);
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      cursor: pointer;
-      position: relative;
-      transition: color 0.25s ease;
-    }
-
-    .main-nav button::after,
-    .main-nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 1.5px;
-      background: var(--gold-accent);
-      transition: width 0.25s ease;
-    }
-
-    .main-nav button:hover,
-    .main-nav button.is-active,
-    .main-nav a:hover {
-      color: var(--accent-color);
-    }
-
-    .main-nav button.is-active::after,
-    .main-nav button:hover::after,
-    .main-nav a:hover::after {
-      width: 100%;
-    }
-
+    .btn-back,
     .btn-wa,
     .controls {
       transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    body.is-entering .main-menu,
+    body.is-entering .btn-back,
     body.is-entering .btn-wa,
     body.is-entering .controls {
       opacity: 0;
       transform: translateY(10px);
     }
 
+    /* Tombol kembali serasi dengan .btn-about di halaman utama */
     .btn-back {
+      position: fixed;
+      top: 26px;
+      left: 32px;
+      z-index: 100;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 2px 7px;
+      padding: 8px 2px 9px;
       background: transparent;
       color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 500;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       border-bottom: 1.2px solid var(--accent-color);
-      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
     .btn-back:hover {
@@ -199,7 +133,7 @@
 
     .center-title {
       position: fixed;
-      top: 78px;
+      top: 26px;
       left: 50%;
       z-index: 50;
       text-align: center;
@@ -250,37 +184,31 @@
       width: 175px;
       height: 120px;
       transform-style: preserve-3d;
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 10;
     }
 
     .carousel-item {
       position: absolute;
       inset: 0;
-      border-radius: 0;
+      border-radius: 10px;
       overflow: hidden;
       background: #e9e2d7;
       box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16);
-      border: 1px solid rgba(197, 160, 89, 0.45);
+      border: 1.5px solid rgba(197, 160, 89, 0.45);
       cursor: pointer;
       opacity: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
       transition:
-        transform 1.25s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.1s cubic-bezier(0.18, 0.9, 0.25, 1),
+        opacity 0.55s ease,
         box-shadow 0.25s ease,
         border-color 0.25s ease;
     }
 
     .carousel-item.settled {
       opacity: 1;
-      transition:
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .carousel-item img {
@@ -296,12 +224,11 @@
       box-shadow: 0 20px 40px rgba(43, 36, 29, 0.28);
     }
 
-    /* Mode persegi empat rapat 3 kolom */
     .rows-board {
       display: none;
-      width: min(1320px, 100%);
+      width: min(1040px, 100%);
       flex-direction: column;
-      gap: 10px;
+      gap: 16px;
       z-index: 10;
     }
 
@@ -310,30 +237,45 @@
     }
 
     .photo-row {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fcfbf8;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(43, 36, 29, 0.06);
     }
 
     .photo-row-track {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      padding-right: 4px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .row-card {
-      position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 0;
+      height: 104px;
+      flex-shrink: 0;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(197, 160, 89, 0.25);
-      background: #e9e2d7;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      box-shadow: 0 6px 16px rgba(43, 36, 29, 0.08);
       cursor: pointer;
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      background: #e9e2d7;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .row-card:hover {
       border-color: var(--gold-accent);
-      box-shadow: 0 12px 26px rgba(43, 36, 29, 0.16);
+      transform: scale(1.012);
     }
 
     .row-card img {
@@ -341,11 +283,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .row-card:hover img {
-      transform: scale(1.04);
     }
 
     .lightbox {
@@ -385,8 +322,8 @@
       display: block;
       max-width: min(84vw, 980px);
       max-height: 68vh;
-      border-radius: 0;
-      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 10px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
       background: #1f1a15;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
     }
@@ -394,7 +331,7 @@
     .lightbox-nav {
       width: 44px;
       height: 44px;
-      border-radius: 0;
+      border-radius: 50%;
       border: 1px solid rgba(197, 160, 89, 0.5);
       background: rgba(249, 247, 242, 0.08);
       color: #f9f7f2;
@@ -425,10 +362,10 @@
     }
 
     .lightbox-thumb {
-      width: 84px;
+      width: 78px;
       height: 54px;
       object-fit: cover;
-      border-radius: 0;
+      border-radius: 8px;
       border: 1.5px solid rgba(197, 160, 89, 0.35);
       cursor: pointer;
       opacity: 0.72;
@@ -447,7 +384,7 @@
       background: var(--gold-accent);
       color: var(--primary-color);
       border: none;
-      border-radius: 0;
+      border-radius: 2px;
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
@@ -465,10 +402,10 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       padding: 6px 10px;
-      border-radius: 0;
-      background: rgba(249, 247, 242, 0.94);
+      border-radius: 999px;
+      background: rgba(249, 247, 242, 0.92);
       border: 1px solid rgba(197, 160, 89, 0.38);
       box-shadow: 0 12px 28px rgba(43, 36, 29, 0.1);
     }
@@ -476,7 +413,7 @@
     .btn-arrow-2d {
       width: 48px;
       height: 40px;
-      border-radius: 0;
+      border-radius: 999px;
       border: 1px solid rgba(139, 111, 71, 0.45);
       background: transparent;
       color: var(--primary-color);
@@ -508,7 +445,7 @@
     .btn-grid-dots {
       width: 42px;
       height: 40px;
-      border-radius: 0;
+      border-radius: 999px;
       border: 1px solid rgba(139, 111, 71, 0.45);
       background: transparent;
       color: var(--primary-color);
@@ -531,27 +468,14 @@
     }
 
     @media (max-width: 768px) {
-      .main-menu {
-        padding: 14px 16px;
-        flex-wrap: wrap;
-      }
-
-      .main-nav {
-        gap: 14px;
-      }
-
-      .main-nav button,
-      .main-nav a {
-        font-size: 0.7rem;
-        letter-spacing: 1px;
-      }
-
       body.grid-mode {
-        padding: 176px 12px 98px;
+        padding: 146px 14px 98px;
       }
 
       .btn-back {
-        font-size: 0.74rem;
+        top: 18px;
+        left: 18px;
+        font-size: 0.76rem;
         letter-spacing: 1px;
       }
 
@@ -561,13 +485,21 @@
       }
 
       .center-title {
-        top: 106px;
+        top: 66px;
         max-width: 92vw;
       }
 
+      .photo-row {
+        padding: 8px;
+      }
+
       .photo-row-track {
-        grid-template-columns: 1fr;
+        max-height: 184px;
         gap: 8px;
+      }
+
+      .row-card {
+        height: 86px;
       }
 
       .btn-wa {
@@ -583,7 +515,7 @@
       }
 
       .lightbox-thumb {
-        width: 68px;
+        width: 64px;
         height: 46px;
       }
     }
@@ -591,18 +523,7 @@
 </head>
 <body class="is-entering">
 
-  <header class="main-menu" aria-label="Menu Utama">
-    <div class="main-menu-left">
-      <a href="index.html" class="btn-back">&#8592; Kembali</a>
-    </div>
-    <nav class="main-nav">
-      <button type="button" id="menuCarousel" class="is-active" onclick="setViewMode('carousel')">Carousel 3D</button>
-      <button type="button" id="menuGrid" onclick="setViewMode('grid')">Grid 3 Kolom</button>
-      <a href="index_2.html">About</a>
-      <a href="testimony.html">Testimony</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+  <a href="https://ekaaprianto145-design.github.io/contoh-projek/index.html" class="btn-back">&#8592; Kembali</a>
 
   <div class="center-title" id="centerTitle">
     <span class="center-eyebrow">Curated Residences</span>
@@ -624,12 +545,12 @@
       type="button"
       class="btn-grid-dots"
       id="btnGridDots"
-      aria-label="Mode Persegi Empat"
-      title="Mode Persegi Empat (3 Kolom)"
+      aria-label="Mode Berbaris"
+      title="Mode Berbaris (Gulir Atas-Bawah per Baris)"
       onclick="toggleGridMode()"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
         <circle cx="9" cy="9" r="1.6"/>
         <circle cx="15" cy="9" r="1.6"/>
         <circle cx="9" cy="15" r="1.6"/>
@@ -641,6 +562,7 @@
     </button>
   </div>
 
+  <!-- Ganti 6281234567890 dengan nomor WA aktif (format internasional tanpa +) -->
   <a
     href="https://wa.me/6281234567890?text=Halo%20PARADUTA%20SOLUSINDO%2C%20saya%20ingin%20bertanya%20soal%20galeri%20foto."
     target="_blank"
@@ -694,36 +616,17 @@
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxNote = document.getElementById('lightboxNote');
     const lightboxThumbs = document.getElementById('lightboxThumbs');
-    const menuCarousel = document.getElementById('menuCarousel');
-    const menuGrid = document.getElementById('menuGrid');
 
     let centerIndex = 0;
     let currentDeg = 0;
     let activeIndex = 0;
     let hasPlayedSnakeIntro = false;
-    let introFallbackTimer = null;
     let lastResizeWidth = window.innerWidth;
     let hoverOpenTimer = null;
     let lightboxLockUntil = 0;
     let startX = 0;
     let dragDistance = 0;
     let isDragging = false;
-
-    function syncMenuState() {
-      const isGrid = document.body.classList.contains('grid-mode');
-      menuCarousel?.classList.toggle('is-active', !isGrid);
-      menuGrid?.classList.toggle('is-active', isGrid);
-    }
-
-    function setViewMode(mode) {
-      cancelAutoExpand();
-      const wantGrid = mode === 'grid';
-      document.body.classList.toggle('grid-mode', wantGrid);
-      if (wantGrid && !rowsBoard.children.length) {
-        buildRowsBoard();
-      }
-      syncMenuState();
-    }
 
     function isMobileHoverDisabled() {
       return window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches;
@@ -770,19 +673,17 @@
 
     function getRadius() {
       const total = Math.max(photos.length, 1);
-      const cardWidth = window.innerWidth <= 768 ? 145 : 175;
-      const gap = 16;
-      const circumference = total * (cardWidth + gap);
-      return Math.round(circumference / (2 * Math.PI));
+      const base = window.innerWidth <= 768 ? 255 : 375;
+      return Math.max(base, total * 38);
     }
 
     function getCircleTransform(index, total, radius) {
-      const angle = (index * (360 / total)).toFixed(3);
+      const angle = index * (360 / total);
       return `rotateY(${angle}deg) translateZ(${radius}px)`;
     }
 
     function updateRotation() {
-      carousel.style.transform = `rotateY(${currentDeg.toFixed(3)}deg)`;
+      carousel.style.transform = `rotateY(${currentDeg}deg)`;
     }
 
     function rotateBy(step) {
@@ -825,11 +726,9 @@
       carousel.innerHTML = '';
       if (!total) return;
 
-      clearTimeout(introFallbackTimer);
-
       const radius = getRadius();
-      const cornerX = Math.round(window.innerWidth * 0.55);
-      const cornerY = Math.round(window.innerHeight * 0.52);
+      const cornerX = window.innerWidth * 0.58;
+      const cornerY = window.innerHeight * 0.55;
 
       photos.forEach((src, index) => {
         const item = document.createElement('div');
@@ -837,11 +736,10 @@
         const targetTransform = getCircleTransform(index, total, radius);
 
         if (!hasPlayedSnakeIntro) {
-          item.style.transform = `translate3d(${cornerX}px, ${cornerY}px, -380px) rotateY(-220deg) scale(0.45)`;
+          item.style.transform = `translate3d(${cornerX}px, ${cornerY}px, -420px) rotateY(-260deg) scale(0.35)`;
           item.style.opacity = '0';
         } else {
           item.classList.add('settled');
-          item.style.transitionDelay = '0ms';
           item.style.transform = targetTransform;
           item.style.opacity = '1';
         }
@@ -873,47 +771,31 @@
 
       if (!hasPlayedSnakeIntro) {
         const items = [...carousel.querySelectorAll('.carousel-item')];
-        const stepDelay = 85;
-        const itemDuration = 1250;
-        let settledCount = 0;
-
-        const finishIntro = () => {
-          if (hasPlayedSnakeIntro) return;
-          hasPlayedSnakeIntro = true;
-          clearTimeout(introFallbackTimer);
-          items.forEach((el) => {
-            el.style.transitionDelay = '0ms';
-            el.classList.add('settled');
-          });
-        };
+        const stepDelay = 110;
+        const itemDuration = 1100;
 
         requestAnimationFrame(() => {
-          document.body.classList.remove('is-entering');
+          requestAnimationFrame(() => {
+            document.body.classList.remove('is-entering');
 
-          items.forEach((item, idx) => {
-            const delay = idx * stepDelay;
-            item.style.transitionDelay = `${delay}ms`;
-            item.style.opacity = '1';
-            item.style.transform = getCircleTransform(idx, total, radius);
+            items.forEach((item, idx) => {
+              const delay = idx * stepDelay;
+              item.style.transitionDelay = `${delay}ms`;
+              item.style.opacity = '1';
+              item.style.transform = getCircleTransform(idx, total, radius);
 
-            const onEnd = (ev) => {
-              if (ev.propertyName !== 'transform') return;
-              item.removeEventListener('transitionend', onEnd);
-              item.style.transitionDelay = '0ms';
-              item.classList.add('settled');
-              settledCount += 1;
-              if (settledCount >= items.length) {
-                finishIntro();
-              }
-            };
-            item.addEventListener('transitionend', onEnd);
+              setTimeout(() => {
+                item.style.transitionDelay = '';
+                item.classList.add('settled');
+              }, itemDuration + 80 + delay);
+            });
+
+            setTimeout(() => {
+              centerTitle.classList.add('revealed');
+            }, 500);
+
+            hasPlayedSnakeIntro = true;
           });
-
-          introFallbackTimer = setTimeout(finishIntro, itemDuration + Math.max(0, items.length - 1) * stepDelay + 250);
-
-          setTimeout(() => {
-            centerTitle.classList.add('revealed');
-          }, 420);
         });
       } else {
         centerTitle.classList.add('revealed');
@@ -961,8 +843,11 @@
     }
 
     function toggleGridMode() {
-      const nextMode = document.body.classList.contains('grid-mode') ? 'carousel' : 'grid';
-      setViewMode(nextMode);
+      cancelAutoExpand();
+      document.body.classList.toggle('grid-mode');
+      if (document.body.classList.contains('grid-mode') && !rowsBoard.children.length) {
+        buildRowsBoard();
+      }
     }
 
     function setLightboxPhoto(index) {
@@ -1078,7 +963,6 @@
       }
     });
 
-    syncMenuState();
     syncHintText();
     buildCarousel();
     buildRowsBoard();
