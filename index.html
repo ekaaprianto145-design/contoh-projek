@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PARADUTA SOLUSINDO</title>
+    <title>PARADUTA SOLUSINDO — Architectural Interior Atelier</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #2b241d;
+            --primary-color: #231f1c;
             --accent-color: #8b6f47;
             --gold-accent: #c5a059;
             --header-bg: #f9f7f2;
             --cream-bg: #f7f4ef;
+            --stone-bg: #ece6dc;
             --light-bg: #f4f1ec;
-            --text-dark: #2b241d;
+            --text-dark: #231f1c;
             --text-muted: #665f57;
             --border-gold: rgba(139, 111, 71, 0.35);
         }
@@ -74,7 +75,7 @@
             z-index: 1000;
             background: rgba(249, 247, 242, 0.96);
             backdrop-filter: blur(8px);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
         }
         .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--primary-color); flex-shrink: 0; }
         .logo-icon { width: 26px; height: 40px; flex-shrink: 0; }
@@ -96,18 +97,127 @@
         nav ul li a:hover { color: var(--accent-color); }
         nav ul li a:hover::after { width: 100%; }
 
-        /* Hero */
-        .hero { position: relative; width: 100%; height: calc(100vh - 78px); min-height: 420px; max-height: 820px; overflow: hidden; background-color: #1f1f1f; }
-        .hero-slides { position: relative; width: 100%; height: 100%; }
-        .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; }
-        .hero-slide.active { opacity: 1; z-index: 1; }
-        .hero-bg-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; animation: subtleZoom 18s ease-in-out infinite alternate; }
-        @keyframes subtleZoom { 0% { transform: scale(1) translate3d(0, 0, 0); } 100% { transform: scale(1.05) translate3d(0, -1%, 0); } }
+        /* Hero Atelier (Split Editorial) */
+        .hero-atelier {
+            padding: 52px 7% 64px;
+            background: linear-gradient(180deg, #f9f7f2 0%, var(--stone-bg) 100%);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1.02fr 1.18fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 3.2px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 14px;
+        }
+        .hero-copy h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.3rem, 4.1vw, 3.55rem);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: 0.4px;
+            color: var(--primary-color);
+            margin-bottom: 18px;
+        }
+        .hero-copy p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.85;
+            max-width: 540px;
+            margin-bottom: 28px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-hero-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 26px;
+            background: var(--primary-color);
+            color: #f9f7f2;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            border: 1px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        .btn-hero-primary:hover { background: var(--accent-color); border-color: var(--accent-color); }
+        .btn-hero-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 24px;
+            background: transparent;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            border: 1px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        .btn-hero-ghost:hover { background: var(--primary-color); border-color: var(--primary-color); color: #f9f7f2; }
+
+        .hero-frame {
+            position: relative;
+            height: 490px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #231f1c;
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            box-shadow: 0 24px 54px rgba(35, 31, 28, 0.14);
+        }
+        .hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
+        .hero-slide.active { opacity: 1; }
+        .hero-caption {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            background: rgba(35, 31, 28, 0.78);
+            backdrop-filter: blur(6px);
+            color: #f9f7f2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border: 1px solid rgba(197, 160, 89, 0.32);
+        }
+        .hero-caption span { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-accent); }
+        .hero-caption strong { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1rem; }
+
+        .atelier-strip {
+            margin-top: 34px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(139, 111, 71, 0.25);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .atelier-stat small { display: block; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+        .atelier-stat strong { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; color: var(--primary-color); }
 
         /* About */
         .about-section {
             position: relative;
-            padding: 105px 7% 130px;
+            padding: 100px 7% 126px;
             display: grid;
             grid-template-columns: 0.72fr 1px 1.15fr 1.05fr;
             gap: 42px;
@@ -116,30 +226,8 @@
             overflow: hidden;
         }
         .about-divider { width: 1px; height: 360px; background: linear-gradient(to bottom, transparent, rgba(139, 111, 71, 0.55) 20%, rgba(139, 111, 71, 0.55) 80%, transparent); }
-        .about-section::after {
-            content: "";
-            position: absolute;
-            left: -10%;
-            right: -10%;
-            bottom: -18px;
-            height: 36px;
-            background: radial-gradient(ellipse at 50% 0%, rgba(139, 111, 71, 0.12) 0%, rgba(139, 111, 71, 0) 72%);
-            border-radius: 50%;
-            opacity: 0;
-            transform: translateX(-24px) scaleX(0.95);
-            transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-        .about-section.flow-active::after { opacity: 1; animation: waterWaveIdle 5.5s ease-in-out infinite alternate; }
-        @keyframes waterWaveIdle { 0% { transform: translateX(-24px) translateY(0px) scaleX(0.98); } 50% { transform: translateX(12px) translateY(-3px) scaleX(1.02); } 100% { transform: translateX(28px) translateY(1px) scaleX(0.99); } }
-        .about-flow-item { opacity: 1; transform: translate3d(0, 0, 0) skewY(0deg); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.19, 1, 0.22, 1); will-change: transform, opacity; }
-        .about-section.flow-active .experience-box.about-flow-item { transition-delay: 0.05s; }
-        .about-section.flow-active .about-media.about-flow-item { transition-delay: 0.18s; }
-        .about-section.flow-active .about-text.about-flow-item { transition-delay: 0.32s; }
-        .about-section.flow-hidden .about-flow-item { opacity: 0; transform: translate3d(-36px, 28px, 0) skewY(1.4deg); transition-delay: 0s; }
-        .about-section.flow-hidden .about-media.about-flow-item { transform: translate3d(0px, 36px, 0) scale(0.97) skewY(-1deg); }
-        .about-section.flow-hidden .about-text.about-flow-item { transform: translate3d(36px, 28px, 0) skewY(1.2deg); }
-        .experience-box { padding-left: 6px; }
+        .about-flow-item { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.19, 1, 0.22, 1); will-change: transform, opacity; }
+        .about-section.flow-hidden .about-flow-item { opacity: 0; transform: translate3d(0, 26px, 0); }
         .experience-box span { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 2.2px; color: var(--text-muted); text-transform: uppercase; line-height: 1.65; }
         .experience-box h2 { font-family: 'Playfair Display', serif; font-size: clamp(3.4rem, 5.2vw, 5.2rem); font-weight: 400; color: var(--accent-color); line-height: 1.02; margin-top: 16px; }
 
@@ -148,12 +236,12 @@
         .about-media {
             position: relative;
             width: 100%;
-            height: 450px;
+            height: 440px;
             overflow: hidden;
             border-radius: 10px;
             background: #e6dfd5;
-            box-shadow: 0 18px 40px rgba(43, 36, 29, 0.12);
-            border: 1px solid rgba(197, 160, 89, 0.25);
+            box-shadow: 0 18px 40px rgba(35, 31, 28, 0.12);
+            border: 1px solid rgba(197, 160, 89, 0.28);
         }
         .about-media::before {
             content: "";
@@ -166,19 +254,12 @@
             z-index: 2;
         }
         .about-media:hover::before { transform: translateX(140%); }
-        .about-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        .about-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
         .about-media:hover img { transform: scale(1.03); }
-
         .about-mirror {
             position: relative;
             width: 100%;
-            height: 115px;
+            height: 110px;
             margin-top: 6px;
             overflow: hidden;
             border-radius: 10px;
@@ -188,7 +269,7 @@
         }
         .about-mirror img {
             width: 100%;
-            height: 450px;
+            height: 440px;
             object-fit: cover;
             display: block;
             transform: scaleY(-1);
@@ -197,8 +278,8 @@
             opacity: 0.75;
         }
 
-        .about-text h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(2rem, 3vw, 2.75rem); margin-bottom: 22px; color: var(--primary-color); line-height: 1.18; }
-        .about-text p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.85; margin-bottom: 30px; }
+        .about-text h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(2rem, 3vw, 2.75rem); margin-bottom: 20px; color: var(--primary-color); line-height: 1.18; }
+        .about-text p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.85; margin-bottom: 28px; }
         .btn-about { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0 10px; background: transparent; color: var(--primary-color); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.8px; border-bottom: 1.2px solid var(--accent-color); transition: color 0.3s ease, gap 0.3s ease, border-color 0.3s ease; }
         .btn-about:hover { color: var(--accent-color); gap: 15px; border-color: var(--primary-color); }
 
@@ -209,161 +290,81 @@
             border-top: 1px solid rgba(197, 160, 89, 0.18);
             border-bottom: 1px solid rgba(197, 160, 89, 0.18);
         }
-        .collection-header { margin-bottom: 42px; }
+        .collection-header { margin-bottom: 38px; }
         .collection-eyebrow { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 10px; }
-        .collection-heading { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 3.6vw, 3.05rem); font-weight: 400; color: var(--primary-color); letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+        .collection-heading { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 3.6vw, 3.05rem); font-weight: 400; color: var(--primary-color); display: inline-flex; align-items: center; gap: 22px; flex-wrap: wrap; }
         .collection-heading::after { content: ""; width: 72px; height: 1px; background: linear-gradient(90deg, var(--gold-accent), transparent); }
-        .collection-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(139, 111, 71, 0.2); margin-bottom: 40px; flex-wrap: wrap; }
-        .filter-tabs { display: flex; align-items: center; gap: 18px 32px; flex-wrap: wrap; }
-        .filter-tabs button { position: relative; background: none; border: none; font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.9px; color: var(--text-muted); cursor: pointer; padding: 8px 0; transition: color 0.25s ease; }
+        .collection-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(139, 111, 71, 0.2); margin-bottom: 38px; flex-wrap: wrap; }
+        .filter-tabs { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; }
+        .filter-tabs button { position: relative; background: none; border: none; font-family: 'Montserrat', sans-serif; font-size: 0.86rem; font-weight: 500; letter-spacing: 0.8px; color: var(--text-muted); cursor: pointer; padding: 8px 0; transition: color 0.25s ease; }
+        .filter-tabs button span { font-size: 0.72rem; color: var(--accent-color); margin-left: 4px; }
         .filter-tabs button::after { content: ""; position: absolute; left: 0; bottom: -19px; width: 100%; height: 2px; background: var(--gold-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
         .filter-tabs button.active, .filter-tabs button:hover { color: var(--primary-color); }
         .filter-tabs button.active::after, .filter-tabs button:hover::after { transform: scaleX(1); }
-        .btn-all-collection { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 205px; padding: 13px 26px; border: 1px solid var(--accent-color); color: var(--primary-color); text-decoration: none; font-size: 0.84rem; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; background: transparent; transition: all 0.3s ease; }
+        .toolbar-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-reset-filter { padding: 12px 18px; border: 1px solid rgba(139, 111, 71, 0.45); background: transparent; color: var(--text-muted); font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; }
+        .btn-reset-filter:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .btn-all-collection { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 195px; padding: 12px 24px; border: 1px solid var(--accent-color); color: var(--primary-color); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; transition: all 0.3s ease; }
         .btn-all-collection:hover { background: var(--primary-color); border-color: var(--primary-color); color: #f9f7f2; }
+
         .grid-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
         .card-link { display: block; text-decoration: none; color: inherit; cursor: pointer; }
-        .card { position: relative; overflow: hidden; height: 410px; border-radius: 10px; background: #e9e2d7; border: 1px solid rgba(197, 160, 89, 0.25); box-shadow: 0 14px 32px rgba(43, 36, 29, 0.08); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; }
-        .card-link:hover .card { transform: translateY(-6px); box-shadow: 0 24px 46px rgba(43, 36, 29, 0.16); }
+        .card { position: relative; overflow: hidden; height: 410px; border-radius: 10px; background: #e9e2d7; border: 1px solid rgba(197, 160, 89, 0.25); box-shadow: 0 14px 32px rgba(35, 31, 28, 0.08); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; }
+        .card-link:hover .card { transform: translateY(-6px); box-shadow: 0 24px 46px rgba(35, 31, 28, 0.16); }
         .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
         .card-link:hover .card img { transform: scale(1.06); }
-        .card-overlay { position: absolute; inset: 0; padding: 26px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, rgba(27, 23, 19, 0) 48%, rgba(27, 23, 19, 0.78) 100%); color: #f9f7f2; opacity: 0.92; transition: opacity 0.35s ease; }
-        .card-tag { font-size: 0.72rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 6px; }
-        .card-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.25; margin-bottom: 8px; }
-        .card-cta { font-size: 0.78rem; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(249, 247, 242, 0.85); display: inline-flex; align-items: center; gap: 8px; transition: transform 0.3s ease, color 0.3s ease; }
-        .card-link:hover .card-cta { color: var(--gold-accent); transform: translateX(4px); }
+        .card-overlay { position: absolute; inset: 0; padding: 26px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, rgba(27, 23, 19, 0) 42%, rgba(27, 23, 19, 0.84) 100%); color: #f9f7f2; }
+        .card-tag { font-size: 0.7rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 6px; }
+        .card-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.25; margin-bottom: 6px; }
+        .card-spec { font-size: 0.76rem; color: rgba(249, 247, 242, 0.78); margin-bottom: 10px; }
+        .card-cta { font-size: 0.76rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-accent); display: inline-flex; align-items: center; gap: 8px; }
 
-        /* Testimoni */
-        .testimony-section {
-            padding: 102px 7%;
-            background: radial-gradient(circle at top, #fbf9f5 0%, var(--light-bg) 70%);
-            text-align: center;
-            overflow: hidden;
-        }
+        /* Testimoni Editorial */
+        .testimony-section { padding: 102px 7%; background: radial-gradient(circle at top, #fbf9f5 0%, var(--light-bg) 70%); text-align: center; }
         .section-eyebrow { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 10px; }
         .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 3.4vw, 2.9rem); font-weight: 400; color: var(--primary-color); margin-bottom: 12px; }
         .section-subtitle { max-width: 640px; margin: 0 auto 36px; font-size: 0.94rem; color: var(--text-muted); line-height: 1.8; }
-        .testimony-card {
-            max-width: 1060px;
-            margin: 0 auto;
-            padding: 46px 42px;
-            border-radius: 14px;
-            background: #fcfbf8;
-            border: 1px solid rgba(197, 160, 89, 0.28);
-            box-shadow: 0 22px 52px rgba(43, 36, 29, 0.08);
-        }
-        .testimony-box {
-            display: grid;
-            grid-template-columns: minmax(200px, 1.15fr) auto minmax(200px, 0.95fr);
-            align-items: center;
-            justify-items: center;
-            gap: 36px;
-        }
+        .testimony-card { max-width: 1060px; margin: 0 auto; padding: 44px 42px; border-radius: 14px; background: #fcfbf8; border: 1px solid rgba(197, 160, 89, 0.28); box-shadow: 0 22px 52px rgba(35, 31, 28, 0.08); }
+        .testimony-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 22px; margin-bottom: 28px; border-bottom: 1px solid rgba(139, 111, 71, 0.16); flex-wrap: wrap; }
+        .testimony-counter { font-family: 'Playfair Display', serif; font-size: 1.15rem; letter-spacing: 2px; color: var(--accent-color); }
+        .testimony-nav-btns { display: flex; gap: 10px; }
+        .testimony-nav-btn { padding: 8px 14px; border: 1px solid var(--border-gold); background: transparent; color: var(--primary-color); font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; }
+        .testimony-nav-btn:hover { background: var(--primary-color); color: #f9f7f2; }
+
+        .testimony-box { display: grid; grid-template-columns: minmax(200px, 1.15fr) auto minmax(200px, 0.95fr); align-items: center; justify-items: center; gap: 36px; }
         .testimony-center-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .testimony-media {
-            position: relative;
-            width: 210px;
-            height: 210px;
-            margin: 0 auto;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid var(--gold-accent);
-            background: linear-gradient(145deg, #2b241d, #564532);
-            box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16);
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .testimony-media:hover { transform: scale(1.03); box-shadow: 0 18px 38px rgba(43, 36, 29, 0.22); }
-        .testimony-media:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
+        .testimony-media { position: relative; width: 204px; height: 204px; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold-accent); background: #231f1c; cursor: pointer; transition: transform 0.3s ease; }
+        .testimony-media:hover { transform: scale(1.03); }
         .testimony-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-        .testimony-fallback { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px; color: #f9f7f2; font-family: 'Playfair Display', serif; font-size: 1.45rem; letter-spacing: 2px; }
-        .testimony-fallback span { margin-top: 6px; font-family: 'Montserrat', sans-serif; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-accent); }
+        .testimony-fallback { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; color: #f9f7f2; font-family: 'Playfair Display', serif; font-size: 1.45rem; }
         .testimony-media.is-fallback .testimony-img { display: none; }
         .testimony-media.is-fallback .testimony-fallback { display: flex; }
-        .testimony-tap-hint { font-size: 0.72rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); }
+        .testimony-tap-hint { font-size: 0.7rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); }
 
         .quote-text, .quote-author { opacity: 1; transform: translateX(0); transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .quote-text { text-align: left; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; line-height: 1.75; color: var(--primary-color); }
+        .quote-text { text-align: left; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.18rem; line-height: 1.75; color: var(--primary-color); }
         .quote-mark { display: block; font-style: normal; font-size: 2.2rem; line-height: 0.6; color: var(--gold-accent); margin-bottom: 12px; }
         .quote-author { text-align: left; }
         .quote-stars { color: var(--gold-accent); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 8px; }
         .quote-author-name { font-size: 0.98rem; font-weight: 600; color: var(--primary-color); }
         .quote-project { font-size: 0.82rem; color: var(--accent-color); margin-top: 4px; }
 
-        .testimony-box.is-hidden-state .quote-text,
-        .testimony-box.is-animating-out .quote-text { opacity: 0; transform: translateX(-60px); }
-        .testimony-box.is-hidden-state .quote-author,
-        .testimony-box.is-animating-out .quote-author { opacity: 0; transform: translateX(60px); }
-        .testimony-box.is-hidden-state .testimony-img,
-        .testimony-box.is-animating-out .testimony-img { opacity: 0; transform: scale(0.82) rotate(-180deg); }
+        .testimony-box.is-hidden-state .quote-text, .testimony-box.is-animating-out .quote-text { opacity: 0; transform: translateX(-60px); }
+        .testimony-box.is-hidden-state .quote-author, .testimony-box.is-animating-out .quote-author { opacity: 0; transform: translateX(60px); }
+        .testimony-box.is-hidden-state .testimony-img, .testimony-box.is-animating-out .testimony-img { opacity: 0; transform: scale(0.82) rotate(-180deg); }
 
-        .testimony-cta {
-            margin-top: 40px;
-            padding-top: 28px;
-            border-top: 1px solid rgba(139, 111, 71, 0.18);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            text-align: left;
-        }
+        .testimony-cta { margin-top: 38px; padding-top: 26px; border-top: 1px solid rgba(139, 111, 71, 0.18); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; text-align: left; }
         .testimony-cta p { font-size: 0.94rem; color: var(--text-muted); flex: 1 1 320px; }
-        .testimony-cta strong { color: var(--primary-color); font-weight: 600; }
-        .btn-consult {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 26px;
-            background: var(--primary-color);
-            color: #f9f7f2;
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            border: 1px solid var(--primary-color);
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
+        .btn-consult { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; background: var(--primary-color); color: #f9f7f2; text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; border: 1px solid var(--primary-color); transition: all 0.3s ease; }
         .btn-consult:hover { background: var(--accent-color); border-color: var(--accent-color); }
 
         /* Footer */
-        footer {
-            background: linear-gradient(180deg, #1f1a15 0%, #16120f 100%);
-            color: #d6cfc5;
-            padding: 72px 7% 36px;
-            border-top: 1px solid rgba(197, 160, 89, 0.28);
-        }
-        .footer-top-cta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            padding-bottom: 42px;
-            margin-bottom: 44px;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.22);
-            flex-wrap: wrap;
-        }
+        footer { background: linear-gradient(180deg, #1f1a15 0%, #16120f 100%); color: #d6cfc5; padding: 72px 7% 36px; border-top: 1px solid rgba(197, 160, 89, 0.28); }
+        .footer-top-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 42px; margin-bottom: 44px; border-bottom: 1px solid rgba(197, 160, 89, 0.22); flex-wrap: wrap; }
         .footer-top-cta h3 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 400; color: #f9f7f2; }
         .footer-top-cta p { font-size: 0.9rem; color: #b8afa3; margin-top: 6px; }
-        .btn-footer-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 26px;
-            border: 1px solid var(--gold-accent);
-            color: var(--gold-accent);
-            text-decoration: none;
-            font-size: 0.82rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
+        .btn-footer-cta { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border: 1px solid var(--gold-accent); color: var(--gold-accent); text-decoration: none; font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.3s ease; }
         .btn-footer-cta:hover { background: var(--gold-accent); color: #16120f; }
-
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px; margin-bottom: 50px; }
         .footer-col h4 { color: #f9f7f2; margin-bottom: 18px; font-size: 0.88rem; letter-spacing: 2px; text-transform: uppercase; position: relative; padding-bottom: 10px; }
         .footer-col h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 1px; background: var(--gold-accent); }
@@ -371,66 +372,39 @@
         .footer-col a:hover { color: var(--gold-accent); transform: translateX(4px); }
         .footer-bottom { border-top: 1px solid rgba(197, 160, 89, 0.2); padding-top: 22px; text-align: center; font-size: 0.84rem; color: #a89f92; }
 
-        .floating-btn {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 54px;
-            height: 54px;
-            background: var(--accent-color);
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 1.35rem;
-            box-shadow: 0 8px 22px rgba(43, 36, 29, 0.28);
-            transition: transform 0.3s, background-color 0.3s, color 0.3s;
-            z-index: 999;
-        }
+        .floating-btn { position: fixed; bottom: 24px; right: 24px; width: 54px; height: 54px; background: var(--accent-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.35rem; box-shadow: 0 8px 22px rgba(35, 31, 28, 0.28); transition: transform 0.3s, background-color 0.3s, color 0.3s; z-index: 999; }
         .floating-btn:hover { transform: scale(1.08); background: var(--gold-accent); color: #1b1713; }
 
-        /* Tablet & Laptop kecil */
         @media (max-width: 1120px) {
+            .hero-split { grid-template-columns: 1fr; }
+            .hero-frame { height: 390px; }
             .about-section { grid-template-columns: 0.65fr 1px 1.05fr 1fr; gap: 28px; }
             .grid-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-
-        /* Tablet portrait */
         @media (max-width: 900px) {
+            .atelier-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .about-section { grid-template-columns: 1fr; gap: 28px; padding: 72px 6% 96px; }
             .about-divider { display: none; }
-            .about-media { height: 360px; }
-            .about-mirror { height: 90px; }
-            .about-mirror img { height: 360px; }
-            .testimony-card { padding: 32px 24px; }
+            .about-media { height: 340px; }
+            .about-mirror { height: 86px; }
+            .about-mirror img { height: 340px; }
+            .testimony-card { padding: 30px 22px; }
             .testimony-box { grid-template-columns: 1fr; gap: 20px; }
             .testimony-media { width: 170px; height: 170px; }
             .testimony-center-stack { order: -1; }
             .quote-text, .quote-author, .testimony-cta { text-align: center; justify-content: center; }
         }
-
-        /* HP */
         @media (max-width: 768px) {
             header { padding: 12px 18px; flex-wrap: wrap; }
-            .logo-text { font-size: 0.92rem; letter-spacing: 1.5px; }
             nav { width: 100%; }
-            nav ul { justify-content: flex-start; gap: 14px 18px; }
-            nav ul li a { font-size: 0.74rem; letter-spacing: 1.1px; }
-            .hero { height: 54vh; min-height: 300px; }
-            .about-section { padding: 56px 5% 84px; }
-            .about-media { height: 260px; }
-            .about-mirror { height: 68px; }
-            .about-mirror img { height: 260px; }
-            .collection-section { padding: 68px 5% 76px; }
-            .filter-tabs { gap: 10px 18px; }
+            nav ul { justify-content: flex-start; gap: 12px 18px; }
+            nav ul li a { font-size: 0.74rem; }
+            .hero-atelier { padding: 32px 5% 44px; }
+            .hero-frame { height: 280px; }
             .filter-tabs button::after { display: none; }
-            .btn-all-collection { width: 100%; }
+            .btn-all-collection, .btn-reset-filter, .btn-consult, .btn-footer-cta, .btn-hero-primary, .btn-hero-ghost { width: 100%; justify-content: center; }
             .grid-gallery { grid-template-columns: 1fr; gap: 18px; }
             .card { height: 280px; }
-            .btn-consult, .btn-footer-cta { width: 100%; justify-content: center; }
-            .floating-btn { width: 48px; height: 48px; bottom: 18px; right: 18px; }
         }
     </style>
 </head>
@@ -463,9 +437,37 @@
         </nav>
     </header>
 
-    <section class="hero" id="top">
-        <div class="hero-slides">
-            <img class="hero-bg-img hero-slide active" data-role="campus" src="IMAGES.jpeg" alt="PARADUTA SOLUSINDO">
+    <section class="hero-atelier" id="top">
+        <div class="hero-split">
+            <div class="hero-copy">
+                <span class="hero-eyebrow">Architectural Interior Atelier</span>
+                <h1>Presisi Ruang untuk Hunian Berkelas</h1>
+                <p>Kami merancang dan memproduksi interior residensial kustom—dari dapur terintegrasi, ruang makan, hingga walk-in wardrobe—dengan ketelitian ukuran dan material yang tahan lama.</p>
+                <div class="hero-actions">
+                    <a href="#layanan" class="btn-hero-primary">Lihat Koleksi &#8594;</a>
+                    <a href="contact.html" class="btn-hero-ghost">Jadwalkan Survei</a>
+                </div>
+            </div>
+
+            <div class="hero-frame">
+                <img class="hero-slide active" src="IMAGES.jpeg" alt="PARADUTA SOLUSINDO Residence">
+                <img class="hero-slide" src="images (6).jpg" alt="Custom Island Kitchen">
+                <img class="hero-slide" src="images (12).jpg" alt="Tailored Walk-In Wardrobe">
+                <div class="hero-caption">
+                    <div>
+                        <span id="heroTag">Signature Residence</span><br>
+                        <strong id="heroTitle">South Jakarta Private Fit-Out</strong>
+                    </div>
+                    <a href="File.html" style="color:#c5a059;text-decoration:none;font-size:0.78rem;letter-spacing:1.4px;text-transform:uppercase;">Galeri 3D &#8594;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="atelier-strip">
+            <div class="atelier-stat"><small>Berdiri</small><strong>Sejak 2006</strong></div>
+            <div class="atelier-stat"><small>Pengalaman</small><strong>20+ Tahun</strong></div>
+            <div class="atelier-stat"><small>Cakupan</small><strong>Jabodetabek</strong></div>
+            <div class="atelier-stat"><small>Pendekatan</small><strong>Bespoke Fit-Out</strong></div>
         </div>
     </section>
 
@@ -498,14 +500,17 @@
 
         <div class="collection-toolbar">
             <div class="filter-tabs" role="tablist" aria-label="Kategori Koleksi">
-                <button type="button" class="active" data-category="kitchen" onclick="selectCategory('kitchen', this)">Kitchen</button>
-                <button type="button" class="category-tab" data-category="dining" onclick="selectCategory('dining', this)">Dining Room</button>
-                <button type="button" class="category-tab" data-category="wardrobe" onclick="selectCategory('wardrobe', this)">Wardrobe</button>
-                <button type="button" class="category-tab" data-category="bedroom" onclick="selectCategory('bedroom', this)">Bed Room</button>
-                <button type="button" class="category-tab" data-category="living" onclick="selectCategory('living', this)">Living Room</button>
+                <button type="button" class="active" data-category="kitchen" onclick="selectCategory('kitchen', this)">Kitchen <span>(3)</span></button>
+                <button type="button" class="category-tab" data-category="dining" onclick="selectCategory('dining', this)">Dining Room <span>(3)</span></button>
+                <button type="button" class="category-tab" data-category="wardrobe" onclick="selectCategory('wardrobe', this)">Wardrobe <span>(3)</span></button>
+                <button type="button" class="category-tab" data-category="bedroom" onclick="selectCategory('bedroom', this)">Bed Room <span>(3)</span></button>
+                <button type="button" class="category-tab" data-category="living" onclick="selectCategory('living', this)">Living Room <span>(3)</span></button>
             </div>
 
-            <a href="File.html" class="btn-all-collection" id="allCollectionLink">All Collection &#8594;</a>
+            <div class="toolbar-actions">
+                <button type="button" class="btn-reset-filter" onclick="resetCollectionFilter()">Reset / All</button>
+                <a href="File.html" class="btn-all-collection" id="allCollectionLink">All Collection &#8594;</a>
+            </div>
         </div>
 
         <div class="grid-gallery" id="collectionGrid"></div>
@@ -519,6 +524,14 @@
         </p>
 
         <div class="testimony-card">
+            <div class="testimony-topbar">
+                <div class="testimony-counter" id="testimonyCounter">01 / 03</div>
+                <div class="testimony-nav-btns">
+                    <button type="button" class="testimony-nav-btn" onclick="prevSlide()">&#8592; Prev</button>
+                    <button type="button" class="testimony-nav-btn" onclick="nextSlide()">Next &#8594;</button>
+                </div>
+            </div>
+
             <div class="testimony-box is-hidden-state">
                 <div class="quote-text">
                     <span class="quote-mark" aria-hidden="true">&ldquo;</span>
@@ -532,15 +545,11 @@
                         role="button"
                         tabindex="0"
                         aria-label="Klik gambar untuk melihat testimoni berikutnya"
-                        title="Klik gambar untuk geser testimoni"
                         onclick="nextSlide()"
                         onkeydown="handleQuoteKeydown(event)"
                     >
-                        <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Foto proyek klien" onerror="handleQuoteImgError()">
-                        <div class="testimony-fallback" id="quoteFallback">
-                            <strong id="quoteInitials">KR</strong>
-                            <span>Verified Client</span>
-                        </div>
+                        <img id="quoteImg" class="testimony-img" src="images (6).jpg" alt="Foto proyek klien" onerror="handleQuoteImgError()">
+                        <div class="testimony-fallback" id="quoteFallback"><strong id="quoteInitials">KR</strong></div>
                     </div>
                     <span class="testimony-tap-hint">Klik gambar untuk geser</span>
                 </div>
@@ -589,9 +598,7 @@
                 <a href="contact.html">Contact</a>
             </div>
         </div>
-        <div class="footer-bottom">
-            &copy; 2026 PARADUTA SOLUSINDO. All Rights Reserved.
-        </div>
+        <div class="footer-bottom">&copy; 2026 PARADUTA SOLUSINDO. All Rights Reserved.</div>
     </footer>
 
     <a href="contact.html" class="floating-btn" title="Hubungi Kami">&#9993;</a>
@@ -610,75 +617,69 @@
             setTimeout(() => preloader.classList.add('is-open'), openDelay);
             setTimeout(() => preloader.classList.add('is-done'), doneDelay);
         }
-
-        window.addEventListener('load', function () {
-            resetToTopOnReload();
-            runCurtainAnimation(document.getElementById('curtainPreloader'), 450, 1400);
-        });
-        window.addEventListener('pageshow', function (event) {
-            if (event.persisted) {
-                resetToTopOnReload();
-                runCurtainAnimation(document.getElementById('curtainPreloader'), 150, 1100);
-            }
-        });
+        window.addEventListener('load', () => runCurtainAnimation(document.getElementById('curtainPreloader'), 450, 1400));
 
         const collectionData = {
             kitchen: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (6).jpg', alt: 'Kitchen Set 1', tag: 'Kitchen', title: 'Signature Island Kitchen', url: 'File.html?foto=0' },
-                    { src: 'images (7).jpg', alt: 'Kitchen Set 2', tag: 'Kitchen', title: 'Warm Timber Pantry', url: 'File.html?foto=1' },
-                    { src: 'images (8).jpg', alt: 'Kitchen Set 3', tag: 'Kitchen', title: 'Minimalist Cabinetry', url: 'File.html?foto=2' }
+                    { src: 'images (6).jpg', alt: 'Kitchen Set 1', tag: 'Kitchen', title: 'Signature Island Kitchen', spec: 'Oak Veneer • Quartz Top • Soft-Close', url: 'File.html?foto=0' },
+                    { src: 'images (7).jpg', alt: 'Kitchen Set 2', tag: 'Kitchen', title: 'Warm Timber Pantry', spec: 'Walnut Finish • Recessed LED • Custom', url: 'File.html?foto=1' },
+                    { src: 'images (8).jpg', alt: 'Kitchen Set 3', tag: 'Kitchen', title: 'Minimalist Cabinetry', spec: 'Matte Lacquer • Sintered Stone', url: 'File.html?foto=2' }
                 ]
             },
             dining: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (9).jpg', alt: 'Dining Room 1', tag: 'Dining Room', title: 'Formal Marble Dining', url: 'File.html?foto=3' },
-                    { src: 'images (10).jpg', alt: 'Dining Room 2', tag: 'Dining Room', title: 'Atelier Dining Suite', url: 'File.html?foto=4' },
-                    { src: 'images (11).jpg', alt: 'Dining Room 3', tag: 'Dining Room', title: 'Warm Brass Dining', url: 'File.html?foto=5' }
+                    { src: 'images (9).jpg', alt: 'Dining Room 1', tag: 'Dining Room', title: 'Formal Marble Dining', spec: 'Travertine Accent • Brass Trim', url: 'File.html?foto=3' },
+                    { src: 'images (10).jpg', alt: 'Dining Room 2', tag: 'Dining Room', title: 'Atelier Dining Suite', spec: 'Solid Timber • Acoustic Wall', url: 'File.html?foto=4' },
+                    { src: 'images (11).jpg', alt: 'Dining Room 3', tag: 'Dining Room', title: 'Warm Brass Dining', spec: 'Custom Credenza • Ambient Cove', url: 'File.html?foto=5' }
                 ]
             },
             wardrobe: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (12).jpg', alt: 'Wardrobe 1', tag: 'Wardrobe', title: 'Walk-In Dressing Room', url: 'File.html?foto=6' },
-                    { src: 'images (13).jpg', alt: 'Wardrobe 2', tag: 'Wardrobe', title: 'Glass Pivot Wardrobe', url: 'File.html?foto=7' },
-                    { src: 'images (14).jpg', alt: 'Wardrobe 3', tag: 'Wardrobe', title: 'Suite Closet System', url: 'File.html?foto=8' }
+                    { src: 'images (12).jpg', alt: 'Wardrobe 1', tag: 'Wardrobe', title: 'Walk-In Dressing Room', spec: 'Tinted Glass • Island Vanity', url: 'File.html?foto=6' },
+                    { src: 'images (13).jpg', alt: 'Wardrobe 2', tag: 'Wardrobe', title: 'Glass Pivot Wardrobe', spec: 'Aluminum Frame • Sensor Lighting', url: 'File.html?foto=7' },
+                    { src: 'images (14).jpg', alt: 'Wardrobe 3', tag: 'Wardrobe', title: 'Suite Closet System', spec: 'Modular Drawer • Linen Finish', url: 'File.html?foto=8' }
                 ]
             },
             bedroom: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (6).jpg', alt: 'Bed Room 1', tag: 'Bed Room', title: 'Master Suite Sanctuary', url: 'File.html?foto=0' },
-                    { src: 'images (9).jpg', alt: 'Bed Room 2', tag: 'Bed Room', title: 'Soft Linen Bedroom', url: 'File.html?foto=3' },
-                    { src: 'images (12).jpg', alt: 'Bed Room 3', tag: 'Bed Room', title: 'Private Suite Interior', url: 'File.html?foto=6' }
+                    { src: 'images (6).jpg', alt: 'Bed Room 1', tag: 'Bed Room', title: 'Master Suite Sanctuary', spec: 'Panel Headboard • Warm Oak', url: 'File.html?foto=0' },
+                    { src: 'images (9).jpg', alt: 'Bed Room 2', tag: 'Bed Room', title: 'Soft Linen Bedroom', spec: 'Custom Bedside • Stone Trim', url: 'File.html?foto=3' },
+                    { src: 'images (12).jpg', alt: 'Bed Room 3', tag: 'Bed Room', title: 'Private Suite Interior', spec: 'Integrated Closet • Dimmer', url: 'File.html?foto=6' }
                 ]
             },
             living: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (7).jpg', alt: 'Living Room 1', tag: 'Living Room', title: 'Grand Salon Lounge', url: 'File.html?foto=1' },
-                    { src: 'images (10).jpg', alt: 'Living Room 2', tag: 'Living Room', title: 'Sculpted Living Space', url: 'File.html?foto=4' },
-                    { src: 'images (13).jpg', alt: 'Living Room 3', tag: 'Living Room', title: 'Editorial Residence Hall', url: 'File.html?foto=7' }
+                    { src: 'images (7).jpg', alt: 'Living Room 1', tag: 'Living Room', title: 'Grand Salon Lounge', spec: 'Feature Wall • Concealed Storage', url: 'File.html?foto=1' },
+                    { src: 'images (10).jpg', alt: 'Living Room 2', tag: 'Living Room', title: 'Sculpted Living Space', spec: 'Low Profile Console • Brass Line', url: 'File.html?foto=4' },
+                    { src: 'images (13).jpg', alt: 'Living Room 3', tag: 'Living Room', title: 'Editorial Residence Hall', spec: 'Open Plan • Architectural Joinery', url: 'File.html?foto=7' }
                 ]
             }
         };
 
         function renderCollection(category) {
-            const data = collectionData[category] || collectionData.kitchen;
             const grid = document.getElementById('collectionGrid');
             const allLink = document.getElementById('allCollectionLink');
-            if (allLink) allLink.href = data.allUrl;
+            if (allLink) allLink.href = 'File.html';
             if (!grid) return;
 
-            grid.innerHTML = data.items.map(item => `
+            const list = category === 'all'
+                ? Object.values(collectionData).flatMap(d => d.items).slice(0, 6)
+                : (collectionData[category] || collectionData.kitchen).items;
+
+            grid.innerHTML = list.map(item => `
                 <a class="card-link" href="${item.url}">
                     <div class="card">
                         <img src="${item.src}" alt="${item.alt}">
                         <div class="card-overlay">
                             <span class="card-tag">${item.tag}</span>
                             <h3 class="card-title">${item.title}</h3>
+                            <div class="card-spec">${item.spec}</div>
                             <span class="card-cta">Lihat Detail <span aria-hidden="true">&#8594;</span></span>
                         </div>
                     </div>
@@ -691,56 +692,48 @@
             if (btn) btn.classList.add('active');
             renderCollection(category);
         }
+
+        function resetCollectionFilter() {
+            document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
+            renderCollection('all');
+        }
         renderCollection('kitchen');
 
         const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroMeta = [
+            { tag: 'Signature Residence', title: 'South Jakarta Private Fit-Out' },
+            { tag: 'Kitchen Atelier', title: 'Custom Island & Quartz Counter' },
+            { tag: 'Dressing Suite', title: 'Tailored Walk-In Wardrobe' }
+        ];
         let currentHeroSlide = 0;
         if (heroSlides.length > 1) {
             setInterval(() => {
                 heroSlides[currentHeroSlide].classList.remove('active');
                 currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
                 heroSlides[currentHeroSlide].classList.add('active');
-            }, 4000);
+                const tagEl = document.getElementById('heroTag');
+                const titleEl = document.getElementById('heroTitle');
+                if (tagEl && titleEl && heroMeta[currentHeroSlide]) {
+                    tagEl.textContent = heroMeta[currentHeroSlide].tag;
+                    titleEl.textContent = heroMeta[currentHeroSlide].title;
+                }
+            }, 4200);
         }
 
         const aboutSection = document.getElementById('about');
         if (aboutSection && 'IntersectionObserver' in window) {
             const aboutObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        aboutSection.classList.remove('flow-hidden');
-                        requestAnimationFrame(() => aboutSection.classList.add('flow-active'));
-                    } else {
-                        aboutSection.classList.remove('flow-active');
-                        aboutSection.classList.add('flow-hidden');
-                    }
+                    aboutSection.classList.toggle('flow-hidden', !entry.isIntersecting);
                 });
             }, { threshold: 0.2 });
             aboutObserver.observe(aboutSection);
         }
 
         const testimonies = [
-            {
-                text: 'Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi.',
-                author: 'Klien Residensial — Jakarta',
-                project: 'Custom Kitchen Set & Island',
-                initials: 'KR',
-                img: 'images (6).jpg'
-            },
-            {
-                text: 'Hasil pengerjaan detail, material sesuai kesepakatan, dan selesai tepat waktu tanpa drama.',
-                author: 'Klien Residensial — Tangerang Selatan',
-                project: 'Walk-In Wardrobe & Bedroom',
-                initials: 'TS',
-                img: 'images (12).jpg'
-            },
-            {
-                text: 'Tim responsif dari tahap pengukuran sampai pemasangan akhir—rumah terasa jauh lebih berkelas.',
-                author: 'Klien Residensial — Kelapa Gading',
-                project: 'Living & Dining Room Interior',
-                initials: 'KG',
-                img: 'images (9).jpg'
-            }
+            { text: 'Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi.', author: 'Klien Residensial — Jakarta', project: 'Custom Kitchen Set & Island', initials: 'KR', img: 'images (6).jpg' },
+            { text: 'Hasil pengerjaan detail, material sesuai kesepakatan, dan selesai tepat waktu tanpa drama.', author: 'Klien Residensial — Tangerang Selatan', project: 'Walk-In Wardrobe & Bedroom', initials: 'TS', img: 'images (12).jpg' },
+            { text: 'Tim responsif dari tahap pengukuran sampai pemasangan akhir—rumah terasa jauh lebih berkelas.', author: 'Klien Residensial — Kelapa Gading', project: 'Living & Dining Room Interior', initials: 'KG', img: 'images (9).jpg' }
         ];
 
         let currentSlide = 0;
@@ -749,36 +742,22 @@
         let isHovered = false;
         const AUTO_SLIDE_DELAY = 6800;
 
-        function handleQuoteImgError() {
-            const media = document.getElementById('quoteMedia');
-            if (media) media.classList.add('is-fallback');
-        }
-
-        function handleQuoteKeydown(event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                nextSlide();
-            }
-        }
+        function handleQuoteImgError() { document.getElementById('quoteMedia')?.classList.add('is-fallback'); }
+        function handleQuoteKeydown(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextSlide(); } }
 
         function renderSlideContent(index) {
             const item = testimonies[index];
-            const quoteText = document.getElementById('quoteText');
-            const quoteAuthor = document.getElementById('quoteAuthor');
-            const quoteProject = document.getElementById('quoteProject');
-            const quoteInitials = document.getElementById('quoteInitials');
-            const quoteImg = document.getElementById('quoteImg');
+            document.getElementById('testimonyCounter').textContent = `0${index + 1} / 0${testimonies.length}`;
+            document.getElementById('quoteText').textContent = item.text;
+            document.getElementById('quoteAuthor').textContent = item.author;
+            document.getElementById('quoteProject').textContent = item.project;
+            document.getElementById('quoteInitials').textContent = item.initials;
             const media = document.getElementById('quoteMedia');
-
-            if (quoteText) quoteText.textContent = item.text;
-            if (quoteAuthor) quoteAuthor.textContent = item.author;
-            if (quoteProject) quoteProject.textContent = item.project;
-            if (quoteInitials) quoteInitials.textContent = item.initials;
-
-            if (media && quoteImg && item.img) {
+            const img = document.getElementById('quoteImg');
+            if (media && img && item.img) {
                 media.classList.remove('is-fallback');
-                quoteImg.src = item.img;
-                quoteImg.alt = item.author;
+                img.src = item.img;
+                img.alt = item.author;
             }
         }
 
@@ -787,51 +766,40 @@
             isTransitioning = true;
             const box = document.querySelector('.testimony-box');
             if (!box) { isTransitioning = false; return; }
-
             box.classList.add('is-animating-out');
             setTimeout(() => {
                 renderSlideContent(currentSlide);
                 box.classList.add('is-hidden-state');
                 box.classList.remove('is-animating-out');
-                requestAnimationFrame(() => {
-                    box.classList.remove('is-hidden-state');
-                    isTransitioning = false;
-                });
+                requestAnimationFrame(() => { box.classList.remove('is-hidden-state'); isTransitioning = false; });
             }, 350);
         }
 
         function nextSlide() { currentSlide = (currentSlide + 1) % testimonies.length; updateSlide(); startAutoSlide(); }
+        function prevSlide() { currentSlide = (currentSlide - 1 + testimonies.length) % testimonies.length; updateSlide(); startAutoSlide(); }
 
         function startAutoSlide() {
             stopAutoSlide();
             if (isHovered) return;
-            autoSlideTimer = setInterval(() => {
-                currentSlide = (currentSlide + 1) % testimonies.length;
-                updateSlide();
-            }, AUTO_SLIDE_DELAY);
+            autoSlideTimer = setInterval(nextSlide, AUTO_SLIDE_DELAY);
         }
         function stopAutoSlide() { if (autoSlideTimer) { clearInterval(autoSlideTimer); autoSlideTimer = null; } }
 
         renderSlideContent(0);
-
         const testimonySection = document.getElementById('testimoni');
         if (testimonySection) {
             testimonySection.addEventListener('mouseenter', () => { isHovered = true; stopAutoSlide(); });
             testimonySection.addEventListener('mouseleave', () => { isHovered = false; startAutoSlide(); });
-
             if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
+                new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         const box = entry.target.querySelector('.testimony-box');
                         if (!box || isTransitioning) return;
-                        if (entry.isIntersecting) box.classList.remove('is-animating-out', 'is-hidden-state');
-                        else box.classList.add('is-hidden-state');
+                        box.classList.toggle('is-hidden-state', !entry.isIntersecting);
                     });
-                }, { threshold: 0.25 });
-                observer.observe(testimonySection);
+                }, { threshold: 0.25 }).observe(testimonySection);
             }
         }
-
         startAutoSlide();
     </script>
 </body>
