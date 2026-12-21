@@ -40,40 +40,106 @@
     body.grid-mode {
       overflow-y: auto;
       justify-content: flex-start;
-      padding: 132px 18px 108px;
+      padding: 158px 18px 108px;
     }
 
-    .btn-back,
+    /* Top Main Menu */
+    .main-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(249, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .main-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav button,
+    .main-nav a {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .main-nav button::after,
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold-accent);
+      transition: width 0.25s ease;
+    }
+
+    .main-nav button:hover,
+    .main-nav button.is-active,
+    .main-nav a:hover {
+      color: var(--accent-color);
+    }
+
+    .main-nav button.is-active::after,
+    .main-nav button:hover::after,
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+
     .btn-wa,
     .controls {
       transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    body.is-entering .btn-back,
+    body.is-entering .main-menu,
     body.is-entering .btn-wa,
     body.is-entering .controls {
       opacity: 0;
       transform: translateY(10px);
     }
 
-    /* Tombol kembali serasi dengan .btn-about di halaman utama */
     .btn-back {
-      position: fixed;
-      top: 26px;
-      left: 32px;
-      z-index: 100;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 2px 9px;
+      padding: 6px 2px 7px;
       background: transparent;
       color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 500;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       border-bottom: 1.2px solid var(--accent-color);
+      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
     .btn-back:hover {
@@ -133,7 +199,7 @@
 
     .center-title {
       position: fixed;
-      top: 26px;
+      top: 78px;
       left: 50%;
       z-index: 50;
       text-align: center;
@@ -224,7 +290,7 @@
       box-shadow: 0 20px 40px rgba(43, 36, 29, 0.28);
     }
 
-    /* Mode persegi empat rapat 3 kolom seperti referensi */
+    /* Mode persegi empat rapat 3 kolom */
     .rows-board {
       display: none;
       width: min(1320px, 100%);
@@ -459,14 +525,27 @@
     }
 
     @media (max-width: 768px) {
+      .main-menu {
+        padding: 14px 16px;
+        flex-wrap: wrap;
+      }
+
+      .main-nav {
+        gap: 14px;
+      }
+
+      .main-nav button,
+      .main-nav a {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+      }
+
       body.grid-mode {
-        padding: 146px 12px 98px;
+        padding: 176px 12px 98px;
       }
 
       .btn-back {
-        top: 18px;
-        left: 18px;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         letter-spacing: 1px;
       }
 
@@ -476,7 +555,7 @@
       }
 
       .center-title {
-        top: 66px;
+        top: 106px;
         max-width: 92vw;
       }
 
@@ -504,9 +583,20 @@
     }
   </style>
 </head>
-<body class="is-entering grid-mode">
+<body class="is-entering">
 
-  <a href="https://ekaaprianto145-design.github.io/contoh-projek/index.html" class="btn-back">&#8592; Kembali</a>
+  <header class="main-menu" aria-label="Menu Utama">
+    <div class="main-menu-left">
+      <a href="index.html" class="btn-back">&#8592; Kembali</a>
+    </div>
+    <nav class="main-nav">
+      <button type="button" id="menuCarousel" class="is-active" onclick="setViewMode('carousel')">Carousel 3D</button>
+      <button type="button" id="menuGrid" onclick="setViewMode('grid')">Grid 3 Kolom</button>
+      <a href="index_2.html">About</a>
+      <a href="testimony.html">Testimony</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
 
   <div class="center-title" id="centerTitle">
     <span class="center-eyebrow">Curated Residences</span>
@@ -598,6 +688,8 @@
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxNote = document.getElementById('lightboxNote');
     const lightboxThumbs = document.getElementById('lightboxThumbs');
+    const menuCarousel = document.getElementById('menuCarousel');
+    const menuGrid = document.getElementById('menuGrid');
 
     let centerIndex = 0;
     let currentDeg = 0;
@@ -609,6 +701,22 @@
     let startX = 0;
     let dragDistance = 0;
     let isDragging = false;
+
+    function syncMenuState() {
+      const isGrid = document.body.classList.contains('grid-mode');
+      menuCarousel?.classList.toggle('is-active', !isGrid);
+      menuGrid?.classList.toggle('is-active', isGrid);
+    }
+
+    function setViewMode(mode) {
+      cancelAutoExpand();
+      const wantGrid = mode === 'grid';
+      document.body.classList.toggle('grid-mode', wantGrid);
+      if (wantGrid && !rowsBoard.children.length) {
+        buildRowsBoard();
+      }
+      syncMenuState();
+    }
 
     function isMobileHoverDisabled() {
       return window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches;
@@ -825,11 +933,8 @@
     }
 
     function toggleGridMode() {
-      cancelAutoExpand();
-      document.body.classList.toggle('grid-mode');
-      if (document.body.classList.contains('grid-mode') && !rowsBoard.children.length) {
-        buildRowsBoard();
-      }
+      const nextMode = document.body.classList.contains('grid-mode') ? 'carousel' : 'grid';
+      setViewMode(nextMode);
     }
 
     function setLightboxPhoto(index) {
@@ -945,11 +1050,10 @@
       }
     });
 
+    syncMenuState();
     syncHintText();
     buildCarousel();
     buildRowsBoard();
-    document.body.classList.remove('is-entering');
-    centerTitle.classList.add('revealed');
   </script>
 </body>
 </html>
