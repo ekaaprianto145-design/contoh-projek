@@ -159,10 +159,10 @@
         .btn-about { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0 10px; background: transparent; color: var(--primary-color); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.8px; border-bottom: 1.2px solid var(--accent-color); transition: color 0.3s ease, gap 0.3s ease, border-color 0.3s ease; }
         .btn-about:hover { color: var(--accent-color); gap: 15px; border-color: var(--primary-color); }
 
-        /* Featured Collection — gaya baru yang berbeda & elegan */
+        /* Featured Collection — Architectural Lookbook (tanpa Reset / All) */
         .collection-section {
             padding: 96px 7% 104px;
-            background: linear-gradient(180deg, #f3eee5 0%, #fcfbf8 100%);
+            background: var(--cream-bg);
             border-top: 1px solid rgba(197, 160, 89, 0.24);
             border-bottom: 1px solid rgba(197, 160, 89, 0.24);
         }
@@ -172,133 +172,146 @@
             align-items: flex-end;
             gap: 24px;
             flex-wrap: wrap;
-            margin-bottom: 34px;
+            margin-bottom: 30px;
         }
-        .collection-eyebrow { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 10px; }
-        .collection-heading { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 3.6vw, 3.05rem); font-weight: 400; color: var(--primary-color); display: inline-flex; align-items: center; gap: 20px; }
-        .collection-heading::after { content: ""; width: 64px; height: 1px; background: linear-gradient(90deg, var(--gold-accent), transparent); }
-        .collection-note { max-width: 390px; font-size: 0.88rem; color: var(--text-muted); border-left: 2px solid var(--gold-accent); padding-left: 14px; }
+        .collection-eyebrow {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        .collection-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.1rem, 3.6vw, 3.05rem);
+            font-weight: 400;
+            color: var(--primary-color);
+        }
+        .collection-note {
+            max-width: 390px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-left: 1.5px solid var(--gold-accent);
+            padding-left: 14px;
+        }
 
         .collection-toolbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 18px;
-            padding: 14px 18px;
-            border-radius: 12px;
-            background: rgba(249, 247, 242, 0.9);
-            border: 1px solid rgba(197, 160, 89, 0.28);
-            margin-bottom: 34px;
+            gap: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(139, 111, 71, 0.22);
+            margin-bottom: 36px;
             flex-wrap: wrap;
         }
-        .filter-tabs { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .filter-tabs {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
         .filter-tabs button {
+            position: relative;
             background: transparent;
-            border: 1px solid transparent;
-            border-radius: 999px;
+            border: none;
+            padding: 6px 0;
             font-family: 'Montserrat', sans-serif;
             font-size: 0.82rem;
             font-weight: 500;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.9px;
             color: var(--text-muted);
             cursor: pointer;
-            padding: 8px 16px;
-            transition: all 0.25s ease;
+            transition: color 0.25s ease;
         }
-        .filter-tabs button span { font-size: 0.72rem; opacity: 0.8; margin-left: 4px; }
-        .filter-tabs button:hover { color: var(--primary-color); border-color: rgba(139, 111, 71, 0.35); }
-        .filter-tabs button.active {
+        .filter-tabs button span {
+            font-size: 0.7rem;
+            opacity: 0.65;
+            margin-left: 3px;
+        }
+        .filter-tabs button::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 0;
+            height: 1.5px;
             background: var(--primary-color);
-            color: #f9f7f2;
-            border-color: var(--primary-color);
+            transition: width 0.3s ease;
         }
-        .filter-tabs button.active span { color: var(--gold-accent); }
+        .filter-tabs button:hover { color: var(--primary-color); }
+        .filter-tabs button.active { color: var(--primary-color); font-weight: 600; }
+        .filter-tabs button.active::after { width: 100%; }
 
-        .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-reset-filter {
-            padding: 9px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(139, 111, 71, 0.45);
-            background: transparent;
-            color: var(--primary-color);
-            font-size: 0.76rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .btn-reset-filter:hover { background: var(--cream-bg); }
         .btn-all-collection {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 20px;
-            border-radius: 999px;
-            border: 1px solid var(--accent-color);
+            padding: 6px 0;
             color: var(--primary-color);
             text-decoration: none;
             font-size: 0.78rem;
             font-weight: 600;
-            letter-spacing: 1.1px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-            transition: all 0.25s ease;
+            border-bottom: 1px solid var(--accent-color);
+            transition: gap 0.25s ease, color 0.25s ease;
         }
-        .btn-all-collection:hover { background: var(--accent-color); color: #f9f7f2; }
+        .btn-all-collection:hover { color: var(--accent-color); gap: 13px; }
 
-        /* Grid asimetris editorial */
+        /* Lookbook 1 utama + 2 pendamping */
         .grid-gallery {
             display: grid;
-            grid-template-columns: 1.35fr 1fr 1fr;
-            gap: 24px;
+            grid-template-columns: 1.45fr 1fr;
+            grid-template-rows: repeat(2, 270px);
+            gap: 22px;
         }
-        .grid-gallery.is-all-mode {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
+        .grid-gallery .card-link:first-child { grid-row: 1 / span 2; }
+        .grid-gallery .card-link:first-child .card { height: 100%; }
         .card-link { display: block; text-decoration: none; color: inherit; cursor: pointer; }
         .card {
             position: relative;
             overflow: hidden;
-            height: 430px;
-            border-radius: 14px;
+            height: 270px;
+            border-radius: 6px;
             background: #e9e2d7;
-            border: 1px solid rgba(197, 160, 89, 0.35);
-            box-shadow: 0 16px 36px rgba(43, 36, 29, 0.09);
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            border: 1px solid rgba(197, 160, 89, 0.26);
         }
-        .grid-gallery:not(.is-all-mode) .card-link:first-child .card {
-            border-top-left-radius: 96px;
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .card-link:hover .card { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(43, 36, 29, 0.16); }
-        .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .card-link:hover .card img { transform: scale(1.06); }
+        .card-link:hover .card img { transform: scale(1.04); }
         .card-index {
             position: absolute;
-            top: 18px;
-            right: 18px;
+            top: 16px;
+            left: 18px;
             z-index: 2;
-            padding: 5px 11px;
-            border-radius: 999px;
-            background: rgba(249, 247, 242, 0.92);
-            color: var(--primary-color);
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 1.4px;
-            border: 1px solid rgba(197, 160, 89, 0.45);
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            color: #f9f7f2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
         .card-overlay {
             position: absolute;
             inset: 0;
-            padding: 26px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            background: linear-gradient(180deg, rgba(27, 23, 19, 0) 44%, rgba(27, 23, 19, 0.84) 100%);
+            background: linear-gradient(180deg, rgba(27, 23, 19, 0) 48%, rgba(27, 23, 19, 0.82) 100%);
             color: #f9f7f2;
         }
-        .card-tag { font-size: 0.7rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 6px; }
-        .card-title { font-family: 'Playfair Display', serif; font-size: 1.38rem; font-weight: 400; line-height: 1.25; margin-bottom: 5px; }
-        .card-spec { font-size: 0.76rem; color: rgba(249, 247, 242, 0.82); margin-bottom: 10px; }
-        .card-cta { font-size: 0.75rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-accent); display: inline-flex; align-items: center; gap: 8px; }
+        .card-tag { font-size: 0.68rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 4px; }
+        .card-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.2; margin-bottom: 4px; }
+        .card-spec { font-size: 0.76rem; color: rgba(249, 247, 242, 0.82); margin-bottom: 8px; }
+        .card-cta { font-size: 0.72rem; letter-spacing: 1.3px; text-transform: uppercase; color: #f9f7f2; opacity: 0.9; }
 
         /* Testimoni awal */
         .testimony-section { padding: 102px 7%; background: radial-gradient(circle at top, #fbf9f5 0%, var(--light-bg) 70%); text-align: center; overflow: hidden; }
@@ -351,7 +364,6 @@
 
         @media (max-width: 1120px) {
             .about-section { grid-template-columns: 0.65fr 1px 1.05fr 1fr; gap: 28px; }
-            .grid-gallery, .grid-gallery.is-all-mode { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 900px) {
             .about-section { grid-template-columns: 1fr; gap: 28px; padding: 72px 6% 96px; }
@@ -359,6 +371,10 @@
             .about-media { height: 360px; }
             .about-mirror { height: 90px; }
             .about-mirror img { height: 360px; }
+            .grid-gallery { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .grid-gallery .card-link:first-child { grid-row: auto; }
+            .card, .grid-gallery .card-link:first-child .card { height: 280px; }
+            .filter-tabs { gap: 14px 18px; }
             .testimony-card { padding: 32px 24px; }
             .testimony-box { grid-template-columns: 1fr; gap: 20px; }
             .testimony-media { width: 170px; height: 170px; }
@@ -377,10 +393,7 @@
             .about-mirror { height: 68px; }
             .about-mirror img { height: 260px; }
             .collection-section { padding: 68px 5% 76px; }
-            .grid-gallery, .grid-gallery.is-all-mode { grid-template-columns: 1fr; gap: 18px; }
-            .grid-gallery:not(.is-all-mode) .card-link:first-child .card { border-top-left-radius: 14px; }
-            .card { height: 290px; }
-            .btn-all-collection, .btn-reset-filter, .btn-consult, .btn-footer-cta { width: 100%; justify-content: center; }
+            .btn-all-collection, .btn-consult, .btn-footer-cta { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -452,16 +465,13 @@
         <div class="collection-toolbar">
             <div class="filter-tabs" role="tablist" aria-label="Kategori Koleksi">
                 <button type="button" class="active" data-category="kitchen" onclick="selectCategory('kitchen', this)">Kitchen <span>(3)</span></button>
-                <button type="button" class="category-tab" data-category="dining" onclick="selectCategory('dining', this)">Dining Room <span>(3)</span></button>
-                <button type="button" class="category-tab" data-category="wardrobe" onclick="selectCategory('wardrobe', this)">Wardrobe <span>(3)</span></button>
-                <button type="button" class="category-tab" data-category="bedroom" onclick="selectCategory('bedroom', this)">Bed Room <span>(3)</span></button>
-                <button type="button" class="category-tab" data-category="living" onclick="selectCategory('living', this)">Living Room <span>(3)</span></button>
+                <button type="button" data-category="dining" onclick="selectCategory('dining', this)">Dining Room <span>(3)</span></button>
+                <button type="button" data-category="wardrobe" onclick="selectCategory('wardrobe', this)">Wardrobe <span>(3)</span></button>
+                <button type="button" data-category="bedroom" onclick="selectCategory('bedroom', this)">Bed Room <span>(3)</span></button>
+                <button type="button" data-category="living" onclick="selectCategory('living', this)">Living Room <span>(3)</span></button>
             </div>
 
-            <div class="toolbar-actions">
-                <button type="button" class="btn-reset-filter" onclick="resetCollectionFilter()">Reset / All</button>
-                <a href="File.html" class="btn-all-collection" id="allCollectionLink">All Collection &#8594;</a>
-            </div>
+            <a href="File.html" class="btn-all-collection" id="allCollectionLink">All Collection &#8594;</a>
         </div>
 
         <div class="grid-gallery" id="collectionGrid"></div>
@@ -580,7 +590,6 @@
 
         const collectionData = {
             kitchen: {
-                allUrl: 'File.html',
                 items: [
                     { src: 'images (6).jpg', alt: 'Kitchen Set 1', tag: 'Kitchen', title: 'Signature Island Kitchen', spec: 'Oak Veneer • Quartz Top', url: 'File.html?foto=0' },
                     { src: 'images (7).jpg', alt: 'Kitchen Set 2', tag: 'Kitchen', title: 'Warm Timber Pantry', spec: 'Walnut • Recessed LED', url: 'File.html?foto=1' },
@@ -588,7 +597,6 @@
                 ]
             },
             dining: {
-                allUrl: 'File.html',
                 items: [
                     { src: 'images (9).jpg', alt: 'Dining Room 1', tag: 'Dining Room', title: 'Formal Marble Dining', spec: 'Travertine • Brass Trim', url: 'File.html?foto=3' },
                     { src: 'images (10).jpg', alt: 'Dining Room 2', tag: 'Dining Room', title: 'Atelier Dining Suite', spec: 'Solid Timber • Custom', url: 'File.html?foto=4' },
@@ -596,7 +604,6 @@
                 ]
             },
             wardrobe: {
-                allUrl: 'File.html',
                 items: [
                     { src: 'images (12).jpg', alt: 'Wardrobe 1', tag: 'Wardrobe', title: 'Walk-In Dressing Room', spec: 'Tinted Glass • Vanity', url: 'File.html?foto=6' },
                     { src: 'images (13).jpg', alt: 'Wardrobe 2', tag: 'Wardrobe', title: 'Glass Pivot Wardrobe', spec: 'Aluminum • Sensor Light', url: 'File.html?foto=7' },
@@ -604,7 +611,6 @@
                 ]
             },
             bedroom: {
-                allUrl: 'File.html',
                 items: [
                     { src: 'images (6).jpg', alt: 'Bed Room 1', tag: 'Bed Room', title: 'Master Suite Sanctuary', spec: 'Panel Headboard • Oak', url: 'File.html?foto=0' },
                     { src: 'images (9).jpg', alt: 'Bed Room 2', tag: 'Bed Room', title: 'Soft Linen Bedroom', spec: 'Custom Bedside • Stone', url: 'File.html?foto=3' },
@@ -612,7 +618,6 @@
                 ]
             },
             living: {
-                allUrl: 'File.html',
                 items: [
                     { src: 'images (7).jpg', alt: 'Living Room 1', tag: 'Living Room', title: 'Grand Salon Lounge', spec: 'Feature Wall • Storage', url: 'File.html?foto=1' },
                     { src: 'images (10).jpg', alt: 'Living Room 2', tag: 'Living Room', title: 'Sculpted Living Space', spec: 'Low Console • Brass', url: 'File.html?foto=4' },
@@ -627,11 +632,7 @@
             if (allLink) allLink.href = 'File.html';
             if (!grid) return;
 
-            const isAll = category === 'all';
-            grid.classList.toggle('is-all-mode', isAll);
-            const list = isAll
-                ? Object.values(collectionData).flatMap(d => d.items).slice(0, 6)
-                : (collectionData[category] || collectionData.kitchen).items;
+            const list = (collectionData[category] || collectionData.kitchen).items.slice(0, 3);
 
             grid.innerHTML = list.map((item, idx) => `
                 <a class="card-link" href="${item.url}">
@@ -655,10 +656,6 @@
             renderCollection(category);
         }
 
-        function resetCollectionFilter() {
-            document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
-            renderCollection('all');
-        }
         renderCollection('kitchen');
 
         const heroSlides = document.querySelectorAll('.hero-slide');
