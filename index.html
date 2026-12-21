@@ -226,7 +226,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 22px;
+            gap: 10px;
         }
         .testimony-media {
             position: relative;
@@ -239,6 +239,16 @@
             background: linear-gradient(145deg, #2b241d, #564532);
             box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16);
             flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .testimony-media:hover {
+            transform: scale(1.03);
+            box-shadow: 0 18px 38px rgba(43, 36, 29, 0.22);
+        }
+        .testimony-media:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 4px;
         }
         .testimony-img {
             width: 100%;
@@ -270,6 +280,12 @@
         }
         .testimony-media.is-fallback .testimony-img { display: none; }
         .testimony-media.is-fallback .testimony-fallback { display: flex; }
+        .testimony-tap-hint {
+            font-size: 0.72rem;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
 
         .quote-text, .quote-author {
             opacity: 1;
@@ -303,51 +319,6 @@
         .testimony-box.is-animating-out .quote-author { opacity: 0; transform: translateX(60px); }
         .testimony-box.is-hidden-state .testimony-img,
         .testimony-box.is-animating-out .testimony-img { opacity: 0; transform: scale(0.82) rotate(-180deg); }
-
-        .slider-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .slider-dots {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(43, 36, 29, 0.04);
-            border: 1px solid rgba(197, 160, 89, 0.32);
-        }
-        .slider-nav-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: none;
-            background: transparent;
-            color: var(--primary-color);
-            font-size: 0.95rem;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
-        }
-        .slider-nav-btn:hover {
-            background: var(--accent-color);
-            color: #fff;
-        }
-        .slider-nav-btn:active {
-            transform: scale(0.94);
-        }
-        .slider-center-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--gold-accent);
-            box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.18);
-            pointer-events: none;
-        }
 
         .testimony-cta {
             margin-top: 40px;
@@ -531,7 +502,7 @@
         <div class="collection-toolbar">
             <div class="filter-tabs" role="tablist" aria-label="Kategori Koleksi">
                 <button type="button" class="active" data-category="kitchen" onclick="selectCategory('kitchen', this)">Kitchen</button>
-                <button type="button" data-category="dining" onclick="selectCategory('dining', this)">Dining Room</button>
+                <button type="button" class="category-tab" data-category="dining" onclick="selectCategory('dining', this)">Dining Room</button>
                 <button type="button" data-category="wardrobe" onclick="selectCategory('wardrobe', this)">Wardrobe</button>
                 <button type="button" data-category="bedroom" onclick="selectCategory('bedroom', this)">Bed Room</button>
                 <button type="button" data-category="living" onclick="selectCategory('living', this)">Living Room</button>
@@ -558,17 +529,23 @@
                 </div>
 
                 <div class="testimony-center-stack">
-                    <div class="testimony-media" id="quoteMedia">
+                    <div
+                        class="testimony-media"
+                        id="quoteMedia"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Klik gambar untuk melihat testimoni berikutnya"
+                        title="Klik gambar untuk geser testimoni"
+                        onclick="nextSlide()"
+                        onkeydown="handleQuoteKeydown(event)"
+                    >
                         <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Foto proyek klien" onerror="handleQuoteImgError()">
                         <div class="testimony-fallback" id="quoteFallback">
                             <strong id="quoteInitials">KR</strong>
                             <span>Verified Client</span>
                         </div>
                     </div>
-
-                    <div class="slider-controls">
-                        <div class="slider-dots" id="sliderDots" aria-label="Navigasi Testimoni"></div>
-                    </div>
+                    <span class="testimony-tap-hint">Klik gambar untuk geser</span>
                 </div>
 
                 <div class="quote-author">
@@ -773,21 +750,18 @@
         let isTransitioning = false;
         let autoSlideTimer = null;
         let isHovered = false;
-        const AUTO_SLIDE_DELAY = 4200;
+        const AUTO_SLIDE_DELAY = 6800;
 
         function handleQuoteImgError() {
             const media = document.getElementById('quoteMedia');
             if (media) media.classList.add('is-fallback');
         }
 
-        function renderDots() {
-            const dotsEl = document.getElementById('sliderDots');
-            if (!dotsEl) return;
-            dotsEl.innerHTML = `
-                <button type="button" class="slider-nav-btn" onclick="prevSlide()" aria-label="Testimoni sebelumnya">&#8592;</button>
-                <span class="slider-center-dot" aria-hidden="true"></span>
-                <button type="button" class="slider-nav-btn" onclick="nextSlide()" aria-label="Testimoni berikutnya">&#8594;</button>
-            `;
+        function handleQuoteKeydown(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            }
         }
 
         function renderSlideContent(index) {
@@ -809,7 +783,6 @@
                 quoteImg.src = item.img;
                 quoteImg.alt = item.author;
             }
-            renderDots();
         }
 
         function updateSlide() {
@@ -830,9 +803,7 @@
             }, 350);
         }
 
-        function goToSlide(index) { currentSlide = index; updateSlide(); startAutoSlide(); }
         function nextSlide() { currentSlide = (currentSlide + 1) % testimonies.length; updateSlide(); startAutoSlide(); }
-        function prevSlide() { currentSlide = (currentSlide - 1 + testimonies.length) % testimonies.length; updateSlide(); startAutoSlide(); }
 
         function startAutoSlide() {
             stopAutoSlide();
