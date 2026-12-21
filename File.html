@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeri Foto - ANUGERAH SURYA PRATAMA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>Galeri Foto - PARADUTA SOLUSINDO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary-color: #2b241d;
+      --accent-color: #8b6f47;
+      --gold-accent: #c5a059;
+      --header-bg: #f9f7f2;
+      --cream-bg: #f7f4ef;
+      --light-bg: #f4f1ec;
+      --text-dark: #2b241d;
+      --text-muted: #665f57;
+      --border-gold: rgba(139, 111, 71, 0.35);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -14,8 +26,8 @@
     }
 
     body {
-      background: #f4f5f7;
-      color: #111827;
+      background: radial-gradient(circle at top, #fcfbf8 0%, var(--cream-bg) 68%, var(--light-bg) 100%);
+      color: var(--text-dark);
       min-height: 100vh;
       overflow: hidden;
       display: flex;
@@ -28,13 +40,13 @@
     body.grid-mode {
       overflow-y: auto;
       justify-content: flex-start;
-      padding: 128px 20px 104px;
+      padding: 132px 20px 108px;
     }
 
     .btn-back,
     .btn-wa,
     .controls {
-      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
     body.is-entering .btn-back,
@@ -44,51 +56,58 @@
       transform: translateY(10px);
     }
 
+    /* Tombol kembali serasi dengan .btn-about di halaman utama */
     .btn-back {
       position: fixed;
-      top: 24px;
-      left: 24px;
+      top: 26px;
+      left: 32px;
       z-index: 100;
-      padding: 10px 22px;
-      background: #0d2b52;
-      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 2px 9px;
+      background: transparent;
+      color: var(--primary-color);
       text-decoration: none;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(13, 43, 82, 0.2);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border-bottom: 1.2px solid var(--accent-color);
     }
 
     .btn-back:hover {
-      background: #d4af37;
-      color: #111111;
+      color: var(--accent-color);
+      border-color: var(--primary-color);
+      transform: translateX(-3px);
     }
 
     .btn-wa {
       position: fixed;
-      right: 24px;
+      right: 26px;
       bottom: 28px;
       z-index: 120;
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: #25d366;
-      color: #ffffff;
+      background: var(--primary-color);
+      color: var(--gold-accent);
       text-decoration: none;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
-      border: 2px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(43, 36, 29, 0.22);
+      border: 1px solid var(--border-gold);
     }
 
     .btn-wa:hover {
-      background: #1ebe5d;
+      background: var(--accent-color);
+      color: #f9f7f2;
       transform: scale(1.06);
     }
 
     .btn-wa svg {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
 
@@ -114,16 +133,16 @@
 
     .center-title {
       position: fixed;
-      top: 34px;
+      top: 26px;
       left: 50%;
       z-index: 50;
       text-align: center;
       pointer-events: none;
-      padding: 6px 18px;
+      padding: 4px 20px;
       opacity: 0;
-      transform: translate(-50%, 36px) scale(0.92);
+      transform: translate(-50%, 30px) scale(0.96);
       transition:
-        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.85s ease;
     }
 
@@ -132,38 +151,32 @@
       transform: translate(-50%, 0) scale(1);
     }
 
-    .center-title h1 {
-      font-size: clamp(1.25rem, 2.7vw, 2.2rem);
-      font-weight: 800;
+    .center-eyebrow {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
       letter-spacing: 3px;
       text-transform: uppercase;
-      line-height: 1.22;
-      background: linear-gradient(
-        110deg,
-        #0d2b52 0%,
-        #1e60b8 25%,
-        #d4af37 50%,
-        #ff6b35 75%,
-        #0d2b52 100%
-      );
-      background-size: 260% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: #0d2b52;
-      animation: colorSweep 3.8s linear infinite;
+      color: var(--accent-color);
+      margin-bottom: 4px;
     }
 
-    @keyframes colorSweep {
-      0% { background-position: 0% center; }
-      100% { background-position: 260% center; }
+    .center-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 2.05rem);
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.18;
+      color: var(--primary-color);
     }
 
     .center-title p {
-      margin-top: 5px;
-      font-size: 0.8rem;
-      color: #4b5563;
-      letter-spacing: 0.8px;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
     }
 
     .carousel {
@@ -180,9 +193,9 @@
       inset: 0;
       border-radius: 10px;
       overflow: hidden;
-      background: #ffffff;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
-      border: 2px solid #ffffff;
+      background: #e9e2d7;
+      box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16);
+      border: 1.5px solid rgba(197, 160, 89, 0.45);
       cursor: pointer;
       opacity: 0;
       will-change: transform, opacity;
@@ -207,15 +220,15 @@
     }
 
     .carousel-item:hover {
-      border-color: #d4af37;
-      box-shadow: 0 16px 34px rgba(13, 43, 82, 0.35);
+      border-color: var(--gold-accent);
+      box-shadow: 0 20px 40px rgba(43, 36, 29, 0.28);
     }
 
     .rows-board {
       display: none;
       width: min(1040px, 100%);
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       z-index: 10;
     }
 
@@ -227,11 +240,11 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(13, 43, 82, 0.14);
+      background: #fcfbf8;
+      border: 1px solid rgba(197, 160, 89, 0.28);
       border-radius: 12px;
-      padding: 10px;
-      box-shadow: 0 6px 18px rgba(13, 43, 82, 0.08);
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(43, 36, 29, 0.06);
     }
 
     .photo-row-track {
@@ -253,16 +266,16 @@
       flex-shrink: 0;
       border-radius: 8px;
       overflow: hidden;
-      border: 2px solid #ffffff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      box-shadow: 0 6px 16px rgba(43, 36, 29, 0.08);
       cursor: pointer;
-      background: #ffffff;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: #e9e2d7;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .row-card:hover {
-      border-color: #d4af37;
-      transform: scale(1.015);
+      border-color: var(--gold-accent);
+      transform: scale(1.012);
     }
 
     .row-card img {
@@ -275,7 +288,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(10, 15, 28, 0.92);
+      background: rgba(22, 18, 15, 0.93);
       z-index: 9999;
       display: none;
       align-items: center;
@@ -310,31 +323,33 @@
       max-width: min(84vw, 980px);
       max-height: 68vh;
       border-radius: 10px;
-      background: #111827;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      background: #1f1a15;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
     }
 
     .lightbox-nav {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-size: 1.2rem;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      background: rgba(249, 247, 242, 0.08);
+      color: #f9f7f2;
+      font-size: 1.1rem;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .lightbox-nav:hover {
-      background: #d4af37;
-      color: #111111;
-      border-color: #d4af37;
+      background: var(--gold-accent);
+      color: var(--primary-color);
+      border-color: var(--gold-accent);
     }
 
     .lightbox-note {
       font-size: 0.8rem;
-      color: #fde68a;
+      color: #e2cfa2;
       text-align: center;
       min-height: 18px;
     }
@@ -351,27 +366,34 @@
       height: 54px;
       object-fit: cover;
       border-radius: 8px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(197, 160, 89, 0.35);
       cursor: pointer;
       opacity: 0.72;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
     }
 
     .lightbox-thumb:hover,
     .lightbox-thumb.active {
       opacity: 1;
-      border-color: #d4af37;
+      border-color: var(--gold-accent);
     }
 
     .lightbox-close {
       margin-top: 4px;
-      padding: 10px 26px;
-      background: #d4af37;
-      color: #111111;
+      padding: 11px 28px;
+      background: var(--gold-accent);
+      color: var(--primary-color);
       border: none;
-      border-radius: 30px;
-      font-weight: 700;
+      border-radius: 2px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .lightbox-close:hover {
+      background: #f9f7f2;
     }
 
     .controls {
@@ -381,34 +403,39 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(249, 247, 242, 0.92);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      box-shadow: 0 12px 28px rgba(43, 36, 29, 0.1);
     }
 
     .btn-arrow-2d {
-      width: 52px;
-      height: 44px;
-      border-radius: 30px;
-      border: 1px solid #0d2b52;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0d2b52;
+      width: 48px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 111, 71, 0.45);
+      background: transparent;
+      color: var(--primary-color);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .btn-arrow-2d svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
-      stroke-width: 2.3;
+      stroke-width: 2;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .btn-arrow-2d:hover {
-      background: #0d2b52;
-      color: #ffffff;
+      background: var(--primary-color);
+      color: #f9f7f2;
+      border-color: var(--primary-color);
     }
 
     body.grid-mode .controls .btn-arrow-2d {
@@ -416,33 +443,40 @@
     }
 
     .btn-grid-dots {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1px solid #0d2b52;
-      background: rgba(255, 255, 255, 0.95);
-      color: #0d2b52;
+      width: 42px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 111, 71, 0.45);
+      background: transparent;
+      color: var(--primary-color);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .btn-grid-dots:hover,
     body.grid-mode .btn-grid-dots {
-      background: #0d2b52;
-      color: #ffffff;
+      background: var(--primary-color);
+      color: var(--gold-accent);
+      border-color: var(--primary-color);
     }
 
     .btn-grid-dots svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       fill: currentColor;
     }
 
     @media (max-width: 768px) {
       body.grid-mode {
-        padding: 138px 14px 96px;
+        padding: 146px 14px 98px;
+      }
+
+      .btn-back {
+        top: 18px;
+        left: 18px;
+        font-size: 0.76rem;
+        letter-spacing: 1px;
       }
 
       .carousel {
@@ -451,7 +485,7 @@
       }
 
       .center-title {
-        top: 76px;
+        top: 66px;
         max-width: 92vw;
       }
 
@@ -492,7 +526,8 @@
   <a href="https://ekaaprianto145-design.github.io/contoh-projek/index.html" class="btn-back">&#8592; Kembali</a>
 
   <div class="center-title" id="centerTitle">
-    <h1>ANUGERAH<br>SURYA PRATAMA</h1>
+    <span class="center-eyebrow">Curated Residences</span>
+    <h1>PARADUTA SOLUSINDO</h1>
     <p id="hintText">Geser foto &bull; Tahan mouse ~0,7 detik di foto untuk melebarkan</p>
   </div>
 
@@ -529,7 +564,7 @@
 
   <!-- Ganti 6281234567890 dengan nomor WA aktif (format internasional tanpa +) -->
   <a
-    href="https://wa.me/6281234567890?text=Halo%20ANUGERAH%20SURYA%20PRATAMA%2C%20saya%20ingin%20bertanya%20soal%20galeri%20foto."
+    href="https://wa.me/6281234567890?text=Halo%20PARADUTA%20SOLUSINDO%2C%20saya%20ingin%20bertanya%20soal%20galeri%20foto."
     target="_blank"
     rel="noopener noreferrer"
     class="btn-wa"
