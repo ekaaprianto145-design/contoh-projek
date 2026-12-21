@@ -4,38 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PARADUTA SOLUSINDO</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #222222;
-            --accent-color: #b83b36;
-            --gold-accent: #d4af37;
-            --light-bg: #f8f9fa;
-            --text-dark: #222222;
-            --text-muted: #666666;
+            --primary-color: #2b241d;
+            --accent-color: #8b6f47;
+            --gold-accent: #c5a059;
+            --header-bg: #f9f7f2;
+            --cream-bg: #f7f4ef;
+            --light-bg: #f4f1ec;
+            --text-dark: #2b241d;
+            --text-muted: #665f57;
+            --border-gold: rgba(139, 111, 71, 0.35);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        section[id],
-        footer[id] {
-            scroll-margin-top: 88px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        section[id], footer[id] { scroll-margin-top: 88px; }
 
         body {
             font-family: 'Montserrat', sans-serif;
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
-            background: #ffffff;
+            background: var(--cream-bg);
         }
 
         /* Tirai elegan */
@@ -47,152 +39,79 @@
             pointer-events: none;
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
-
-        .curtain-preloader.is-done {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .curtain-half {
-            flex: 1;
-            height: 100%;
-            background: #f7f6f3;
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .curtain-half.left {
-            border-right: 1px solid rgba(184, 59, 54, 0.14);
-        }
-
-        .curtain-half.right {
-            border-left: 1px solid rgba(184, 59, 54, 0.14);
-        }
-
-        .curtain-preloader.is-open .curtain-half.left {
-            transform: translateX(-100%);
-        }
-
-        .curtain-preloader.is-open .curtain-half.right {
-            transform: translateX(100%);
-        }
-
+        .curtain-preloader.is-done { opacity: 0; visibility: hidden; }
+        .curtain-half { flex: 1; height: 100%; background: var(--cream-bg); transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+        .curtain-half.left { border-right: 1px solid var(--border-gold); }
+        .curtain-half.right { border-left: 1px solid var(--border-gold); }
+        .curtain-preloader.is-open .curtain-half.left { transform: translateX(-100%); }
+        .curtain-preloader.is-open .curtain-half.right { transform: translateX(100%); }
         .curtain-brand {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
+            font-family: 'Playfair Display', serif;
             font-size: clamp(1rem, 2.2vw, 1.55rem);
             font-weight: 500;
             letter-spacing: 5px;
-            color: #2b2b2b;
+            color: var(--primary-color);
             text-transform: uppercase;
             white-space: nowrap;
             transition: opacity 0.4s ease;
         }
+        .curtain-preloader.is-open .curtain-brand { opacity: 0; }
 
-        .curtain-preloader.is-open .curtain-brand {
-            opacity: 0;
-        }
-
-        /* Header statis di atas tanpa warna biru */
+        /* Header */
         header {
-            position: absolute;
-            top: 0;
-            left: 0;
+            position: relative;
             width: 100%;
-            padding: 20px 60px;
+            padding: 18px 60px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            background: transparent;
-            box-shadow: none;
+            background: var(--header-bg);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.22);
         }
-
-        .logo {
-            color: #fff;
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-decoration: none;
-            border-left: 3px solid var(--gold-accent);
-            padding-left: 12px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 28px;
-        }
-
+        .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--primary-color); }
+        .logo-icon { width: 28px; height: 44px; flex-shrink: 0; }
+        .logo-text { font-size: 1.18rem; font-weight: 500; letter-spacing: 2.5px; line-height: 1.15; text-transform: uppercase; color: var(--primary-color); }
+        nav ul { list-style: none; display: flex; gap: 36px; }
         nav ul li a {
-            color: #fff;
+            color: #2b2b2b;
             text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 500;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-            transition: color 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: var(--gold-accent);
-        }
-
-        .hero {
             position: relative;
-            width: 100%;
-            height: 100vh;
-            overflow: hidden;
-            background-color: #1f1f1f;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
         }
+        nav ul li a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--gold-accent); transition: width 0.3s ease; }
+        nav ul li a:hover { color: var(--accent-color); }
+        nav ul li a:hover::after { width: 100%; }
 
-        .hero-slides {
-            position: relative;
-            width: 100%;
-            height: 100%;
-        }
+        /* Hero */
+        .hero { position: relative; width: 100%; height: calc(100vh - 82px); min-height: 480px; overflow: hidden; background-color: #1f1f1f; }
+        .hero-slides { position: relative; width: 100%; height: 100%; }
+        .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; }
+        .hero-slide.active { opacity: 1; z-index: 1; }
+        .hero-bg-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; animation: subtleZoom 18s ease-in-out infinite alternate; }
+        @keyframes subtleZoom { 0% { transform: scale(1) translate3d(0, 0, 0); } 100% { transform: scale(1.05) translate3d(0, -1%, 0); } }
 
-        .hero-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-        }
-
-        .hero-slide.active {
-            opacity: 1;
-            z-index: 1;
-        }
-
-        .hero-bg-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            animation: subtleZoom 18s ease-in-out infinite alternate;
-        }
-
-        @keyframes subtleZoom {
-            0% { transform: scale(1) translate3d(0, 0, 0); }
-            100% { transform: scale(1.06) translate3d(0, -1%, 0); }
-        }
-
-        /* Bagian About + Efek Air Mengalir */
+        /* About */
         .about-section {
             position: relative;
-            padding: 90px 8%;
+            padding: 105px 7%;
             display: grid;
-            grid-template-columns: 0.8fr 1.15fr 1.05fr;
-            gap: 45px;
+            grid-template-columns: 0.72fr 1px 1.15fr 1.05fr;
+            gap: 42px;
             align-items: center;
-            background: #f3f1ed;
+            background: var(--cream-bg);
             overflow: hidden;
         }
-
+        .about-divider { width: 1px; height: 360px; background: linear-gradient(to bottom, transparent, rgba(139, 111, 71, 0.55) 20%, rgba(139, 111, 71, 0.55) 80%, transparent); }
         .about-section::after {
             content: "";
             position: absolute;
@@ -200,369 +119,293 @@
             right: -10%;
             bottom: -18px;
             height: 36px;
-            background: radial-gradient(ellipse at 50% 0%, rgba(34, 34, 34, 0.08) 0%, rgba(34, 34, 34, 0) 72%);
+            background: radial-gradient(ellipse at 50% 0%, rgba(139, 111, 71, 0.12) 0%, rgba(139, 111, 71, 0) 72%);
             border-radius: 50%;
             opacity: 0;
             transform: translateX(-24px) scaleX(0.95);
             transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
         }
-
-        .about-section.flow-active::after {
-            opacity: 1;
-            animation: waterWaveIdle 5.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes waterWaveIdle {
-            0% { transform: translateX(-24px) translateY(0px) scaleX(0.98); }
-            50% { transform: translateX(12px) translateY(-3px) scaleX(1.02); }
-            100% { transform: translateX(28px) translateY(1px) scaleX(0.99); }
-        }
-
-        .about-flow-item {
-            opacity: 1;
-            transform: translate3d(0, 0, 0) skewY(0deg);
-            transition:
-                opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1.15s cubic-bezier(0.19, 1, 0.22, 1);
-            will-change: transform, opacity;
-        }
-
+        .about-section.flow-active::after { opacity: 1; animation: waterWaveIdle 5.5s ease-in-out infinite alternate; }
+        @keyframes waterWaveIdle { 0% { transform: translateX(-24px) translateY(0px) scaleX(0.98); } 50% { transform: translateX(12px) translateY(-3px) scaleX(1.02); } 100% { transform: translateX(28px) translateY(1px) scaleX(0.99); } }
+        .about-flow-item { opacity: 1; transform: translate3d(0, 0, 0) skewY(0deg); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.19, 1, 0.22, 1); will-change: transform, opacity; }
         .about-section.flow-active .experience-box.about-flow-item { transition-delay: 0.05s; }
         .about-section.flow-active .about-media.about-flow-item { transition-delay: 0.18s; }
         .about-section.flow-active .about-text.about-flow-item { transition-delay: 0.32s; }
-
-        .about-section.flow-hidden .about-flow-item {
-            opacity: 0;
-            transform: translate3d(-36px, 28px, 0) skewY(1.4deg);
-            transition-delay: 0s;
-        }
-
-        .about-section.flow-hidden .about-media.about-flow-item {
-            transform: translate3d(0px, 36px, 0) scale(0.97) skewY(-1deg);
-        }
-
-        .about-section.flow-hidden .about-text.about-flow-item {
-            transform: translate3d(36px, 28px, 0) skewY(1.2deg);
-        }
-
-        .experience-box { padding-left: 10px; }
-
-        .experience-box span {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            color: #2b2b2b;
-            text-transform: uppercase;
-            line-height: 1.4;
-        }
-
-        .experience-box h2 {
-            font-size: 5rem;
-            font-weight: 400;
-            color: var(--accent-color);
-            line-height: 1.05;
-            margin-top: 12px;
-        }
-
-        .about-media {
-            width: 100%;
-            height: 460px;
-            overflow: hidden;
-            background: #e5e2dc;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        .about-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .about-text h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 400;
-            font-size: 2.2rem;
-            margin-bottom: 20px;
-            color: #262626;
-            line-height: 1.25;
-        }
-
-        .about-text p {
-            color: #555555;
-            font-size: 0.98rem;
-            line-height: 1.75;
-            margin-bottom: 28px;
-        }
-
-        .btn-about {
-            display: inline-block;
-            padding: 13px 32px;
-            background: #ffffff;
-            color: #262626;
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            border: 1px solid #e2dfd9;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .btn-about:hover {
-            background: var(--accent-color);
-            color: #ffffff;
-            border-color: var(--accent-color);
-        }
+        .about-section.flow-hidden .about-flow-item { opacity: 0; transform: translate3d(-36px, 28px, 0) skewY(1.4deg); transition-delay: 0s; }
+        .about-section.flow-hidden .about-media.about-flow-item { transform: translate3d(0px, 36px, 0) scale(0.97) skewY(-1deg); }
+        .about-section.flow-hidden .about-text.about-flow-item { transform: translate3d(36px, 28px, 0) skewY(1.2deg); }
+        .experience-box { padding-left: 6px; }
+        .experience-box span { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 2.2px; color: var(--text-muted); text-transform: uppercase; line-height: 1.65; }
+        .experience-box h2 { font-family: 'Playfair Display', serif; font-size: 5.2rem; font-weight: 400; color: var(--accent-color); line-height: 1.02; margin-top: 16px; }
+        .about-media { width: 100%; height: 490px; overflow: hidden; border-radius: 10px; background: #e6dfd5; box-shadow: 0 18px 40px rgba(43, 36, 29, 0.1); }
+        .about-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .about-text h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(2.1rem, 3vw, 2.75rem); margin-bottom: 22px; color: var(--primary-color); line-height: 1.18; }
+        .about-text p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.85; margin-bottom: 30px; }
+        .btn-about { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0 10px; background: transparent; color: var(--primary-color); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.8px; border-bottom: 1.2px solid var(--accent-color); transition: color 0.3s ease, gap 0.3s ease, border-color 0.3s ease; }
+        .btn-about:hover { color: var(--accent-color); gap: 15px; border-color: var(--primary-color); }
 
         /* Featured Collection */
         .collection-section {
-            padding: 80px 48px 90px;
-            background: #ffffff;
+            padding: 96px 7% 104px;
+            background: linear-gradient(180deg, #fcfbf8 0%, var(--cream-bg) 100%);
+            border-top: 1px solid rgba(197, 160, 89, 0.18);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.18);
         }
+        .collection-header { margin-bottom: 42px; }
+        .collection-eyebrow { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 10px; }
+        .collection-heading { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 3.6vw, 3.05rem); font-weight: 400; color: var(--primary-color); letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 22px; }
+        .collection-heading::after { content: ""; width: 72px; height: 1px; background: linear-gradient(90deg, var(--gold-accent), transparent); }
+        .collection-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(139, 111, 71, 0.2); margin-bottom: 40px; flex-wrap: wrap; }
+        .filter-tabs { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+        .filter-tabs button { position: relative; background: none; border: none; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.9px; color: var(--text-muted); cursor: pointer; padding: 8px 0; transition: color 0.25s ease; }
+        .filter-tabs button::after { content: ""; position: absolute; left: 0; bottom: -19px; width: 100%; height: 2px; background: var(--gold-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        .filter-tabs button.active, .filter-tabs button:hover { color: var(--primary-color); }
+        .filter-tabs button.active::after, .filter-tabs button:hover::after { transform: scaleX(1); }
+        .btn-all-collection { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 205px; padding: 13px 26px; border: 1px solid var(--accent-color); color: var(--primary-color); text-decoration: none; font-size: 0.84rem; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; background: transparent; transition: all 0.3s ease; }
+        .btn-all-collection:hover { background: var(--primary-color); border-color: var(--primary-color); color: #f9f7f2; }
+        .grid-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+        .card-link { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+        .card { position: relative; overflow: hidden; height: 410px; border-radius: 10px; background: #e9e2d7; border: 1px solid rgba(197, 160, 89, 0.25); box-shadow: 0 14px 32px rgba(43, 36, 29, 0.08); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; }
+        .card-link:hover .card { transform: translateY(-6px); box-shadow: 0 24px 46px rgba(43, 36, 29, 0.16); }
+        .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card-link:hover .card img { transform: scale(1.06); }
+        .card-overlay { position: absolute; inset: 0; padding: 26px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, rgba(27, 23, 19, 0) 48%, rgba(27, 23, 19, 0.78) 100%); color: #f9f7f2; opacity: 0.92; transition: opacity 0.35s ease; }
+        .card-tag { font-size: 0.72rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 6px; }
+        .card-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.25; margin-bottom: 8px; }
+        .card-cta { font-size: 0.78rem; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(249, 247, 242, 0.85); display: inline-flex; align-items: center; gap: 8px; transition: transform 0.3s ease, color 0.3s ease; }
+        .card-link:hover .card-cta { color: var(--gold-accent); transform: translateX(4px); }
 
-        .collection-heading {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(2.1rem, 3.6vw, 3.1rem);
-            font-weight: 300;
-            color: #222222;
-            letter-spacing: -0.5px;
-            margin-bottom: 34px;
-        }
-
-        .collection-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 36px;
-            flex-wrap: wrap;
-        }
-
-        .filter-tabs {
-            display: flex;
-            align-items: center;
-            gap: 44px;
-            flex-wrap: wrap;
-        }
-
-        .filter-tabs button {
-            background: none;
-            border: none;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 400;
-            color: #3a3a3a;
-            cursor: pointer;
-            padding: 4px 0;
-            transition: color 0.2s ease;
-        }
-
-        .filter-tabs button.active,
-        .filter-tabs button:hover {
-            color: var(--accent-color);
-        }
-
-        .btn-all-collection {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 195px;
-            padding: 15px 28px;
-            border: 1px solid #b55a56;
-            color: var(--accent-color);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 400;
-            background: #ffffff;
-            transition: all 0.25s ease;
-        }
-
-        .btn-all-collection:hover {
-            background: var(--accent-color);
-            color: #ffffff;
-        }
-
-        .grid-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 26px;
-        }
-
-        .card-link {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-        }
-
-        .card {
-            position: relative;
-            overflow: hidden;
-            height: 390px;
-            background: #f2f0ec;
-        }
-
-        .card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.6s ease;
-        }
-
-        .card-link:hover .card img {
-            transform: scale(1.04);
-        }
-
-        /* Bagian Testimoni */
+        /* Testimoni Elegan & Persuasif */
         .testimony-section {
-            padding: 90px 10%;
-            background: var(--light-bg);
+            padding: 102px 8%;
+            background: radial-gradient(circle at top, #fbf9f5 0%, var(--light-bg) 70%);
             text-align: center;
             overflow: hidden;
         }
-
+        .section-eyebrow {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
         .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.3rem;
+            font-size: clamp(2.2rem, 3.4vw, 2.9rem);
+            font-weight: 400;
             color: var(--primary-color);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
-
+        .section-subtitle {
+            max-width: 640px;
+            margin: 0 auto 36px;
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .testimony-card {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 46px 42px;
+            border-radius: 14px;
+            background: #fcfbf8;
+            border: 1px solid rgba(197, 160, 89, 0.28);
+            box-shadow: 0 22px 52px rgba(43, 36, 29, 0.08);
+        }
         .testimony-box {
-            max-width: 1020px;
-            margin: 34px auto 0;
             display: grid;
-            grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+            grid-template-columns: minmax(220px, 1.15fr) auto minmax(210px, 0.95fr);
             align-items: center;
-            gap: 28px;
+            gap: 36px;
         }
-
         .testimony-media {
-            width: 220px;
-            height: 220px;
+            position: relative;
+            width: 210px;
+            height: 210px;
             margin: 0 auto;
             border-radius: 50%;
             overflow: hidden;
-            border: 4px solid var(--gold-accent);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+            border: 3px solid var(--gold-accent);
+            background: linear-gradient(145deg, #2b241d, #564532);
+            box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16);
             flex-shrink: 0;
         }
-
         .testimony-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transform: rotate(0deg);
             transition: opacity 0.45s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .testimony-fallback {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            color: #f9f7f2;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+        }
+        .testimony-fallback span {
+            margin-top: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+        .testimony-media.is-fallback .testimony-img { display: none; }
+        .testimony-media.is-fallback .testimony-fallback { display: flex; }
 
-        .quote-text,
-        .quote-author {
+        .quote-text, .quote-author {
             opacity: 1;
             transform: translateX(0);
             transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .quote-text {
-            text-align: right;
-            font-size: 1rem;
-            line-height: 1.7;
-            color: #222222;
-        }
-
-        .quote-author {
             text-align: left;
-            font-size: 0.92rem;
-            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.75;
             color: var(--primary-color);
         }
+        .quote-mark {
+            display: block;
+            font-style: normal;
+            font-size: 2.2rem;
+            line-height: 0.6;
+            color: var(--gold-accent);
+            margin-bottom: 12px;
+        }
+        .quote-author { text-align: left; }
+        .quote-stars { color: var(--gold-accent); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 8px; }
+        .quote-author-name { font-size: 0.98rem; font-weight: 600; color: var(--primary-color); }
+        .quote-project { font-size: 0.82rem; color: var(--accent-color); margin-top: 4px; }
 
         .testimony-box.is-hidden-state .quote-text,
-        .testimony-box.is-animating-out .quote-text {
-            opacity: 0;
-            transform: translateX(-90px);
-        }
-
+        .testimony-box.is-animating-out .quote-text { opacity: 0; transform: translateX(-60px); }
         .testimony-box.is-hidden-state .quote-author,
-        .testimony-box.is-animating-out .quote-author {
-            opacity: 0;
-            transform: translateX(90px);
-        }
-
+        .testimony-box.is-animating-out .quote-author { opacity: 0; transform: translateX(60px); }
         .testimony-box.is-hidden-state .testimony-img,
-        .testimony-box.is-animating-out .testimony-img {
-            opacity: 0;
-            transform: scale(0.75) rotate(-360deg);
-        }
+        .testimony-box.is-animating-out .testimony-img { opacity: 0; transform: scale(0.82) rotate(-180deg); }
 
         .slider-controls {
-            grid-column: 1 / -1;
-            margin-top: 8px;
+            margin-top: 34px;
             display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 18px;
+            flex-wrap: wrap;
         }
-
         .slider-controls button {
-            padding: 8px 18px;
-            border: 1px solid var(--primary-color);
+            padding: 10px 22px;
+            border: 1px solid var(--accent-color);
             background: transparent;
             color: var(--primary-color);
             cursor: pointer;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             font-weight: 600;
             transition: 0.3s;
         }
+        .slider-controls button:hover { background: var(--accent-color); color: #fff; }
+        .slider-dots { display: flex; gap: 8px; align-items: center; }
+        .slider-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(139, 111, 71, 0.3);
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.25s ease;
+        }
+        .slider-dot.active { width: 24px; border-radius: 999px; background: var(--gold-accent); }
 
-        .slider-controls button:hover {
+        .testimony-cta {
+            margin-top: 40px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(139, 111, 71, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+        .testimony-cta p { font-size: 0.94rem; color: var(--text-muted); }
+        .testimony-cta strong { color: var(--primary-color); font-weight: 600; }
+        .btn-consult {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 26px;
             background: var(--primary-color);
-            color: #fff;
+            color: #f9f7f2;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            border: 1px solid var(--primary-color);
+            transition: all 0.3s ease;
         }
+        .btn-consult:hover { background: var(--accent-color); border-color: var(--accent-color); }
 
+        /* Footer Elegan */
         footer {
-            background: #111827;
-            color: #ccc;
-            padding: 70px 10% 30px;
+            background: linear-gradient(180deg, #1f1a15 0%, #16120f 100%);
+            color: #d6cfc5;
+            padding: 72px 8% 32px;
+            border-top: 1px solid rgba(197, 160, 89, 0.28);
         }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 40px;
-            margin-bottom: 50px;
+        .footer-top-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 42px;
+            margin-bottom: 44px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+            flex-wrap: wrap;
         }
-
-        .footer-col h4 {
-            color: #fff;
-            margin-bottom: 20px;
-            font-size: 1rem;
+        .footer-top-cta h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+            font-weight: 400;
+            color: #f9f7f2;
+        }
+        .footer-top-cta p { font-size: 0.9rem; color: #b8afa3; margin-top: 6px; }
+        .btn-footer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-size: 0.82rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
+            transition: all 0.3s ease;
         }
+        .btn-footer-cta:hover { background: var(--gold-accent); color: #16120f; }
 
-        .footer-col p,
-        .footer-col a {
-            display: block;
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-        }
-
-        .footer-col a:hover {
-            color: var(--gold-accent);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid #333;
-            padding-top: 20px;
-            text-align: center;
-            font-size: 0.85rem;
-        }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 50px; }
+        .footer-col h4 { color: #f9f7f2; margin-bottom: 18px; font-size: 0.88rem; letter-spacing: 2px; text-transform: uppercase; position: relative; padding-bottom: 10px; }
+        .footer-col h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 1px; background: var(--gold-accent); }
+        .footer-col p, .footer-col a { display: block; color: #cfc6b9; text-decoration: none; font-size: 0.9rem; margin-bottom: 10px; transition: color 0.25s ease, transform 0.25s ease; }
+        .footer-col a:hover { color: var(--gold-accent); transform: translateX(4px); }
+        .footer-bottom { border-top: 1px solid rgba(197, 160, 89, 0.2); padding-top: 22px; text-align: center; font-size: 0.84rem; color: #a89f92; }
 
         .floating-btn {
             position: fixed;
@@ -577,64 +420,35 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            font-size: 1.4rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            font-size: 1.35rem;
+            box-shadow: 0 8px 22px rgba(43, 36, 29, 0.28);
             transition: transform 0.3s, background-color 0.3s, color 0.3s;
             z-index: 999;
         }
-
-        .floating-btn:hover {
-            transform: scale(1.1);
-            background: var(--gold-accent);
-            color: #111;
-        }
+        .floating-btn:hover { transform: scale(1.08); background: var(--gold-accent); color: #1b1713; }
 
         @media (max-width: 992px) {
-            .about-section {
-                grid-template-columns: 1fr;
-                gap: 35px;
-                padding: 70px 8%;
-            }
-
-            .about-media { height: 360px; }
-
-            .grid-gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .collection-section {
-                padding: 70px 24px;
-            }
-
-            .filter-tabs {
-                gap: 20px;
-            }
+            .about-section { grid-template-columns: 1fr; gap: 32px; padding: 72px 8%; }
+            .about-divider { display: none; }
+            .about-media { height: 370px; }
+            .grid-gallery { grid-template-columns: 1fr; }
+            .collection-section { padding: 74px 24px; }
+            .filter-tabs { gap: 20px; }
+            .filter-tabs button::after { display: none; }
         }
-
         @media (max-width: 900px) {
-            .testimony-box {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            .testimony-media {
-                width: 170px;
-                height: 170px;
-                order: -1;
-            }
-
-            .quote-text,
-            .quote-author {
-                text-align: center;
-            }
+            .testimony-card { padding: 32px 24px; }
+            .testimony-box { grid-template-columns: 1fr; gap: 20px; }
+            .testimony-media { width: 170px; height: 170px; order: -1; }
+            .quote-text, .quote-author, .testimony-cta { text-align: center; justify-content: center; }
         }
-
         @media (max-width: 768px) {
-            header { padding: 15px 25px; }
+            header { padding: 14px 24px; }
+            .logo-text { font-size: 0.95rem; letter-spacing: 1.5px; }
             nav ul { display: none; }
             .about-section { padding: 60px 8%; }
-            .hero { height: 60vh; }
-            .card { height: 280px; }
+            .hero { height: 60vh; min-height: 360px; }
+            .card { height: 300px; }
         }
     </style>
 </head>
@@ -647,7 +461,16 @@
     </div>
 
     <header id="navbar">
-        <a href="#top" class="logo">PARADUTA SOLUSINDO</a>
+        <a href="#top" class="logo">
+            <svg class="logo-icon" viewBox="0 0 36 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="4" y1="22" x2="4" y2="48" stroke="#9e7f48" stroke-width="1.6"/>
+                <line x1="10" y1="12" x2="10" y2="50" stroke="#9e7f48" stroke-width="1.6"/>
+                <line x1="16" y1="2" x2="16" y2="44" stroke="#9e7f48" stroke-width="1.6"/>
+                <line x1="22" y1="10" x2="22" y2="48" stroke="#9e7f48" stroke-width="1.6"/>
+                <line x1="28" y1="20" x2="28" y2="46" stroke="#9e7f48" stroke-width="1.6"/>
+            </svg>
+            <span class="logo-text">PARADUTA<br>SOLUSINDO</span>
+        </a>
         <nav>
             <ul>
                 <li><a href="#about">About</a></li>
@@ -660,7 +483,7 @@
 
     <section class="hero" id="top">
         <div class="hero-slides">
-            <img class="hero-bg-img hero-slide active" data-role="campus" src="IMAGES.jpeg" alt="ANUGERAH SURYA PRATAMA">
+            <img class="hero-bg-img hero-slide active" data-role="campus" src="images (22).jpg" alt="PARADUTA SOLUSINDO">
         </div>
     </section>
 
@@ -669,18 +492,22 @@
             <span>YEARS OF<br>EXPERIENCE</span>
             <h2>20</h2>
         </div>
+        <div class="about-divider about-flow-item" aria-hidden="true"></div>
         <div class="about-media about-flow-item">
-            <img class="about-img" src="images (5).jpg" alt="Established 2006 ANUGERAH SURYA PRATAMA">
+            <img class="about-img" src="images (5).jpg" alt="Established 2006 PARADUTA SOLUSINDO">
         </div>
         <div class="about-text about-flow-item">
             <h3>Established 2006</h3>
-            <p>Since being founded in 2006, ANUGERAH SURYA PRATAMA has always been committed to providing the best service, so that from year to year it is increasingly trusted to handle various luxury residential projects.</p>
-            <a href="index_2.html" class="btn-about">About Us</a>
+            <p>Since being founded in 2006, PARADUTA SOLUSINDO has always been committed to providing the best service, so that from year to year it is increasingly trusted to handle various luxury residential projects.</p>
+            <a href="index_2.html" class="btn-about">About Us <span aria-hidden="true">&#8594;</span></a>
         </div>
     </section>
 
     <section class="collection-section" id="layanan">
-        <h2 class="collection-heading">Featured Collection</h2>
+        <div class="collection-header">
+            <span class="collection-eyebrow">Curated Residences</span>
+            <h2 class="collection-heading">Featured Collection</h2>
+        </div>
 
         <div class="collection-toolbar">
             <div class="filter-tabs" role="tablist" aria-label="Kategori Koleksi">
@@ -691,32 +518,67 @@
                 <button type="button" data-category="living" onclick="selectCategory('living', this)">Living Room</button>
             </div>
 
-            <a href="File.html" class="btn-all-collection" id="allCollectionLink">All Collection</a>
+            <a href="File.html" class="btn-all-collection" id="allCollectionLink">All Collection &#8594;</a>
         </div>
 
         <div class="grid-gallery" id="collectionGrid"></div>
     </section>
 
     <section class="testimony-section" id="testimoni">
+        <span class="section-eyebrow">Client Stories</span>
         <h2 class="section-title">What Clients Say</h2>
-        <div class="testimony-box is-hidden-state">
-            <p class="quote-text" id="quoteText">"Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi."</p>
-            <div class="testimony-media">
-                <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Testimoni Klien">
+        <p class="section-subtitle">
+            Setiap ruang dirancang agar bukan sekadar indah dipandang, tetapi juga nyaman dihuni bertahun-tahun—dengan presisi ukuran, material pilihan, dan pengerjaan yang terjaga.
+        </p>
+
+        <div class="testimony-card">
+            <div class="testimony-box is-hidden-state">
+                <div class="quote-text">
+                    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                    <span id="quoteText">Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi.</span>
+                </div>
+
+                <div class="testimony-media" id="quoteMedia">
+                    <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Foto proyek klien" onerror="handleQuoteImgError()">
+                    <div class="testimony-fallback" id="quoteFallback">
+                        <strong id="quoteInitials">KR</strong>
+                        <span>Verified Client</span>
+                    </div>
+                </div>
+
+                <div class="quote-author">
+                    <div class="quote-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="quote-author-name" id="quoteAuthor">Klien Residensial — Jakarta</div>
+                    <div class="quote-project" id="quoteProject">Custom Kitchen Set &amp; Island</div>
+                </div>
             </div>
-            <div class="quote-author" id="quoteAuthor">Klien Residensial — Jakarta</div>
+
             <div class="slider-controls">
                 <button type="button" onclick="prevSlide()">&#8592; Prev</button>
+                <div class="slider-dots" id="sliderDots" aria-label="Indikator Testimoni"></div>
                 <button type="button" onclick="nextSlide()">Next &#8594;</button>
+            </div>
+
+            <div class="testimony-cta">
+                <p><strong>Wujudkan hunian impian Anda.</strong> Konsultasikan ukuran ruang, konsep material, dan estimasi pengerjaan bersama tim kami.</p>
+                <a href="contact.html" class="btn-consult">Jadwalkan Survei &#8594;</a>
             </div>
         </div>
     </section>
 
     <footer id="kontak">
+        <div class="footer-top-cta">
+            <div>
+                <h3>Siap Menata Ulang Interior Hunian Anda?</h3>
+                <p>Pengukuran presisi, pengerjaan rapi, dan konsultasi langsung untuk rumah maupun apartemen.</p>
+            </div>
+            <a href="contact.html" class="btn-footer-cta">Konsultasi Gratis &#8594;</a>
+        </div>
+
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>ANUGERAH SURYA PRATAMA</h4>
-                <p>Custom interior, kitchen set, dan wardrobe residensial.</p>
+                <h4>PARADUTA SOLUSINDO</h4>
+                <p>Custom interior, kitchen set, dan wardrobe residensial dengan standar kualitas sejak 2006.</p>
             </div>
             <div class="footer-col">
                 <h4>Lokasi</h4>
@@ -735,7 +597,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; 2026 ANUGERAH SURYA PRATAMA. All Rights Reserved.
+            &copy; 2026 PARADUTA SOLUSINDO. All Rights Reserved.
         </div>
     </footer>
 
@@ -743,15 +605,10 @@
 
     <script>
         function resetToTopOnReload() {
-            if ('scrollRestoration' in history) {
-                history.scrollRestoration = 'manual';
-            }
-            if (window.location.hash) {
-                history.replaceState(null, '', window.location.pathname + window.location.search);
-            }
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
             window.scrollTo(0, 0);
         }
-
         resetToTopOnReload();
 
         function runCurtainAnimation(preloader, openDelay, doneDelay) {
@@ -765,7 +622,6 @@
             resetToTopOnReload();
             runCurtainAnimation(document.getElementById('curtainPreloader'), 450, 1400);
         });
-
         window.addEventListener('pageshow', function (event) {
             if (event.persisted) {
                 resetToTopOnReload();
@@ -777,41 +633,41 @@
             kitchen: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (6).jpg', alt: 'Kitchen Set 1', url: 'File.html?foto=0' },
-                    { src: 'images (7).jpg', alt: 'Kitchen Set 2', url: 'File.html?foto=1' },
-                    { src: 'images (8).jpg', alt: 'Kitchen Set 3', url: 'File.html?foto=2' }
+                    { src: 'images (6).jpg', alt: 'Kitchen Set 1', tag: 'Kitchen', title: 'Signature Island Kitchen', url: 'File.html?foto=0' },
+                    { src: 'images (7).jpg', alt: 'Kitchen Set 2', tag: 'Kitchen', title: 'Warm Timber Pantry', url: 'File.html?foto=1' },
+                    { src: 'images (8).jpg', alt: 'Kitchen Set 3', tag: 'Kitchen', title: 'Minimalist Cabinetry', url: 'File.html?foto=2' }
                 ]
             },
             dining: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (9).jpg', alt: 'Dining Room 1', url: 'File.html?foto=3' },
-                    { src: 'images (10).jpg', alt: 'Dining Room 2', url: 'File.html?foto=4' },
-                    { src: 'images (11).jpg', alt: 'Dining Room 3', url: 'File.html?foto=5' }
+                    { src: 'images (9).jpg', alt: 'Dining Room 1', tag: 'Dining Room', title: 'Formal Marble Dining', url: 'File.html?foto=3' },
+                    { src: 'images (10).jpg', alt: 'Dining Room 2', tag: 'Dining Room', title: 'Atelier Dining Suite', url: 'File.html?foto=4' },
+                    { src: 'images (11).jpg', alt: 'Dining Room 3', tag: 'Dining Room', title: 'Warm Brass Dining', url: 'File.html?foto=5' }
                 ]
             },
             wardrobe: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (12).jpg', alt: 'Wardrobe 1', url: 'File.html?foto=6' },
-                    { src: 'images (13).jpg', alt: 'Wardrobe 2', url: 'File.html?foto=7' },
-                    { src: 'images (14).jpg', alt: 'Wardrobe 3', url: 'File.html?foto=8' }
+                    { src: 'images (12).jpg', alt: 'Wardrobe 1', tag: 'Wardrobe', title: 'Walk-In Dressing Room', url: 'File.html?foto=6' },
+                    { src: 'images (13).jpg', alt: 'Wardrobe 2', tag: 'Wardrobe', title: 'Glass Pivot Wardrobe', url: 'File.html?foto=7' },
+                    { src: 'images (14).jpg', alt: 'Wardrobe 3', tag: 'Wardrobe', title: 'Suite Closet System', url: 'File.html?foto=8' }
                 ]
             },
             bedroom: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (6).jpg', alt: 'Bed Room 1', url: 'File.html?foto=0' },
-                    { src: 'images (9).jpg', alt: 'Bed Room 2', url: 'File.html?foto=3' },
-                    { src: 'images (12).jpg', alt: 'Bed Room 3', url: 'File.html?foto=6' }
+                    { src: 'images (6).jpg', alt: 'Bed Room 1', tag: 'Bed Room', title: 'Master Suite Sanctuary', url: 'File.html?foto=0' },
+                    { src: 'images (9).jpg', alt: 'Bed Room 2', tag: 'Bed Room', title: 'Soft Linen Bedroom', url: 'File.html?foto=3' },
+                    { src: 'images (12).jpg', alt: 'Bed Room 3', tag: 'Bed Room', title: 'Private Suite Interior', url: 'File.html?foto=6' }
                 ]
             },
             living: {
                 allUrl: 'File.html',
                 items: [
-                    { src: 'images (7).jpg', alt: 'Living Room 1', url: 'File.html?foto=1' },
-                    { src: 'images (10).jpg', alt: 'Living Room 2', url: 'File.html?foto=4' },
-                    { src: 'images (13).jpg', alt: 'Living Room 3', url: 'File.html?foto=7' }
+                    { src: 'images (7).jpg', alt: 'Living Room 1', tag: 'Living Room', title: 'Grand Salon Lounge', url: 'File.html?foto=1' },
+                    { src: 'images (10).jpg', alt: 'Living Room 2', tag: 'Living Room', title: 'Sculpted Living Space', url: 'File.html?foto=4' },
+                    { src: 'images (13).jpg', alt: 'Living Room 3', tag: 'Living Room', title: 'Editorial Residence Hall', url: 'File.html?foto=7' }
                 ]
             }
         };
@@ -820,17 +676,18 @@
             const data = collectionData[category] || collectionData.kitchen;
             const grid = document.getElementById('collectionGrid');
             const allLink = document.getElementById('allCollectionLink');
-
-            if (allLink) {
-                allLink.href = data.allUrl;
-            }
-
+            if (allLink) allLink.href = data.allUrl;
             if (!grid) return;
 
             grid.innerHTML = data.items.map(item => `
                 <a class="card-link" href="${item.url}">
                     <div class="card">
                         <img src="${item.src}" alt="${item.alt}">
+                        <div class="card-overlay">
+                            <span class="card-tag">${item.tag}</span>
+                            <h3 class="card-title">${item.title}</h3>
+                            <span class="card-cta">Lihat Detail <span aria-hidden="true">&#8594;</span></span>
+                        </div>
                     </div>
                 </a>
             `).join('');
@@ -841,12 +698,10 @@
             if (btn) btn.classList.add('active');
             renderCollection(category);
         }
-
         renderCollection('kitchen');
 
         const heroSlides = document.querySelectorAll('.hero-slide');
         let currentHeroSlide = 0;
-
         if (heroSlides.length > 1) {
             setInterval(() => {
                 heroSlides[currentHeroSlide].classList.remove('active');
@@ -868,25 +723,30 @@
                     }
                 });
             }, { threshold: 0.2 });
-
             aboutObserver.observe(aboutSection);
         }
 
         const testimonies = [
             {
-                text: '"Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi."',
+                text: 'Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi.',
                 author: 'Klien Residensial — Jakarta',
-                img: 'images(1).jpg'
+                project: 'Custom Kitchen Set & Island',
+                initials: 'KR',
+                img: 'images (6).jpg'
             },
             {
-                text: '"Hasil pengerjaan detail, material sesuai kesepakatan, dan tepat waktu."',
+                text: 'Hasil pengerjaan detail, material sesuai kesepakatan, dan selesai tepat waktu tanpa drama.',
                 author: 'Klien Residensial — Tangerang Selatan',
-                img: 'images(4).jpg'
+                project: 'Walk-In Wardrobe & Bedroom',
+                initials: 'TS',
+                img: 'images (12).jpg'
             },
             {
-                text: '"Tim responsif dari tahap pengukuran sampai pemasangan akhir."',
+                text: 'Tim responsif dari tahap pengukuran sampai pemasangan akhir—rumah terasa jauh lebih berkelas.',
                 author: 'Klien Residensial — Kelapa Gading',
-                img: 'images(2).jpg'
+                project: 'Living & Dining Room Interior',
+                initials: 'KG',
+                img: 'images (9).jpg'
             }
         ];
 
@@ -894,34 +754,50 @@
         let isTransitioning = false;
         let autoSlideTimer = null;
         let isHovered = false;
-        const AUTO_SLIDE_DELAY = 4000;
+        const AUTO_SLIDE_DELAY = 4200;
+
+        function handleQuoteImgError() {
+            const media = document.getElementById('quoteMedia');
+            if (media) media.classList.add('is-fallback');
+        }
+
+        function renderDots() {
+            const dotsEl = document.getElementById('sliderDots');
+            if (!dotsEl) return;
+            dotsEl.innerHTML = testimonies.map((_, i) => `
+                <button type="button" class="slider-dot ${i === currentSlide ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Testimoni ${i + 1}"></button>
+            `).join('');
+        }
 
         function renderSlideContent(index) {
+            const item = testimonies[index];
             const quoteText = document.getElementById('quoteText');
             const quoteAuthor = document.getElementById('quoteAuthor');
+            const quoteProject = document.getElementById('quoteProject');
+            const quoteInitials = document.getElementById('quoteInitials');
             const quoteImg = document.getElementById('quoteImg');
+            const media = document.getElementById('quoteMedia');
 
-            quoteText.textContent = testimonies[index].text;
-            quoteAuthor.textContent = testimonies[index].author;
+            if (quoteText) quoteText.textContent = item.text;
+            if (quoteAuthor) quoteAuthor.textContent = item.author;
+            if (quoteProject) quoteProject.textContent = item.project;
+            if (quoteInitials) quoteInitials.textContent = item.initials;
 
-            if (quoteImg && testimonies[index].img) {
-                quoteImg.src = testimonies[index].img;
-                quoteImg.alt = testimonies[index].author;
+            if (media && quoteImg && item.img) {
+                media.classList.remove('is-fallback');
+                quoteImg.src = item.img;
+                quoteImg.alt = item.author;
             }
+            renderDots();
         }
 
         function updateSlide() {
             if (isTransitioning) return;
             isTransitioning = true;
-
             const box = document.querySelector('.testimony-box');
-            if (!box) {
-                isTransitioning = false;
-                return;
-            }
+            if (!box) { isTransitioning = false; return; }
 
             box.classList.add('is-animating-out');
-
             setTimeout(() => {
                 renderSlideContent(currentSlide);
                 box.classList.add('is-hidden-state');
@@ -933,6 +809,10 @@
             }, 350);
         }
 
+        function goToSlide(index) { currentSlide = index; updateSlide(); startAutoSlide(); }
+        function nextSlide() { currentSlide = (currentSlide + 1) % testimonies.length; updateSlide(); startAutoSlide(); }
+        function prevSlide() { currentSlide = (currentSlide - 1 + testimonies.length) % testimonies.length; updateSlide(); startAutoSlide(); }
+
         function startAutoSlide() {
             stopAutoSlide();
             if (isHovered) return;
@@ -941,51 +821,24 @@
                 updateSlide();
             }, AUTO_SLIDE_DELAY);
         }
+        function stopAutoSlide() { if (autoSlideTimer) { clearInterval(autoSlideTimer); autoSlideTimer = null; } }
 
-        function stopAutoSlide() {
-            if (autoSlideTimer) {
-                clearInterval(autoSlideTimer);
-                autoSlideTimer = null;
-            }
-        }
-
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % testimonies.length;
-            updateSlide();
-            startAutoSlide();
-        }
-
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + testimonies.length) % testimonies.length;
-            updateSlide();
-            startAutoSlide();
-        }
+        renderSlideContent(0);
 
         const testimonySection = document.getElementById('testimoni');
         if (testimonySection) {
-            testimonySection.addEventListener('mouseenter', () => {
-                isHovered = true;
-                stopAutoSlide();
-            });
-
-            testimonySection.addEventListener('mouseleave', () => {
-                isHovered = false;
-                startAutoSlide();
-            });
+            testimonySection.addEventListener('mouseenter', () => { isHovered = true; stopAutoSlide(); });
+            testimonySection.addEventListener('mouseleave', () => { isHovered = false; startAutoSlide(); });
 
             if ('IntersectionObserver' in window) {
                 const observer = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         const box = entry.target.querySelector('.testimony-box');
                         if (!box || isTransitioning) return;
-                        if (entry.isIntersecting) {
-                            box.classList.remove('is-animating-out', 'is-hidden-state');
-                        } else {
-                            box.classList.add('is-hidden-state');
-                        }
+                        if (entry.isIntersecting) box.classList.remove('is-animating-out', 'is-hidden-state');
+                        else box.classList.add('is-hidden-state');
                     });
                 }, { threshold: 0.25 });
-
                 observer.observe(testimonySection);
             }
         }
