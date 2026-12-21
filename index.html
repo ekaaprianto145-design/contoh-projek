@@ -219,7 +219,14 @@
             display: grid;
             grid-template-columns: minmax(220px, 1.15fr) auto minmax(210px, 0.95fr);
             align-items: center;
+            justify-items: center;
             gap: 36px;
+        }
+        .testimony-center-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
         }
         .testimony-media {
             position: relative;
@@ -298,38 +305,45 @@
         .testimony-box.is-animating-out .testimony-img { opacity: 0; transform: scale(0.82) rotate(-180deg); }
 
         .slider-controls {
-            margin-top: 34px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 18px;
-            flex-wrap: wrap;
         }
-        .slider-controls button {
-            padding: 10px 22px;
+        .slider-dots {
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+        .slider-nav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
             border: 1px solid var(--accent-color);
             background: transparent;
             color: var(--primary-color);
+            font-size: 0.95rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            font-size: 0.82rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .slider-controls button:hover { background: var(--accent-color); color: #fff; }
-        .slider-dots { display: flex; gap: 8px; align-items: center; }
-        .slider-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(139, 111, 71, 0.3);
-            cursor: pointer;
-            padding: 0;
             transition: all 0.25s ease;
         }
-        .slider-dot.active { width: 24px; border-radius: 999px; background: var(--gold-accent); }
+        .slider-nav-btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+        .slider-center-dot {
+            width: 24px;
+            height: 10px;
+            border-radius: 999px;
+            border: none;
+            background: var(--gold-accent);
+            padding: 0;
+            cursor: default;
+            pointer-events: none;
+        }
 
         .testimony-cta {
             margin-top: 40px;
@@ -439,7 +453,8 @@
         @media (max-width: 900px) {
             .testimony-card { padding: 32px 24px; }
             .testimony-box { grid-template-columns: 1fr; gap: 20px; }
-            .testimony-media { width: 170px; height: 170px; order: -1; }
+            .testimony-media { width: 170px; height: 170px; }
+            .testimony-center-stack { order: -1; }
             .quote-text, .quote-author, .testimony-cta { text-align: center; justify-content: center; }
         }
         @media (max-width: 768px) {
@@ -538,11 +553,17 @@
                     <span id="quoteText">Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi.</span>
                 </div>
 
-                <div class="testimony-media" id="quoteMedia">
-                    <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Foto proyek klien" onerror="handleQuoteImgError()">
-                    <div class="testimony-fallback" id="quoteFallback">
-                        <strong id="quoteInitials">KR</strong>
-                        <span>Verified Client</span>
+                <div class="testimony-center-stack">
+                    <div class="testimony-media" id="quoteMedia">
+                        <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Foto proyek klien" onerror="handleQuoteImgError()">
+                        <div class="testimony-fallback" id="quoteFallback">
+                            <strong id="quoteInitials">KR</strong>
+                            <span>Verified Client</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-controls">
+                        <div class="slider-dots" id="sliderDots" aria-label="Navigasi Testimoni"></div>
                     </div>
                 </div>
 
@@ -551,12 +572,6 @@
                     <div class="quote-author-name" id="quoteAuthor">Klien Residensial — Jakarta</div>
                     <div class="quote-project" id="quoteProject">Custom Kitchen Set &amp; Island</div>
                 </div>
-            </div>
-
-            <div class="slider-controls">
-                <button type="button" onclick="prevSlide()">&#8592; Prev</button>
-                <div class="slider-dots" id="sliderDots" aria-label="Indikator Testimoni"></div>
-                <button type="button" onclick="nextSlide()">Next &#8594;</button>
             </div>
 
             <div class="testimony-cta">
@@ -764,9 +779,11 @@
         function renderDots() {
             const dotsEl = document.getElementById('sliderDots');
             if (!dotsEl) return;
-            dotsEl.innerHTML = testimonies.map((_, i) => `
-                <button type="button" class="slider-dot ${i === currentSlide ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Testimoni ${i + 1}"></button>
-            `).join('');
+            dotsEl.innerHTML = `
+                <button type="button" class="slider-nav-btn" onclick="prevSlide()" aria-label="Testimoni sebelumnya">&#8592;</button>
+                <span class="slider-center-dot" aria-hidden="true"></span>
+                <button type="button" class="slider-nav-btn" onclick="nextSlide()" aria-label="Testimoni berikutnya">&#8594;</button>
+            `;
         }
 
         function renderSlideContent(index) {
