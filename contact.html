@@ -4,159 +4,287 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us — ANUGERAH SURYA PRATAMA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --crimson: #a8322d;
+      --crimson-dark: #84231f;
+      --gold: #e5b84b;
+      --gold-soft: rgba(229, 184, 75, 0.16);
+      --ivory: #faf8f5;
+      --surface: #ffffff;
+      --ink: #181716;
+      --muted: #625d58;
+      --border: #e6dfd6;
+      --radius: 6px;
+      --shadow-soft: 0 18px 45px rgba(24, 23, 22, 0.06);
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: #ffffff;
-      color: #111111;
-      line-height: 1.6;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.01em;
     }
 
     /* Navbar */
     header {
-      background-color: #a8322d;
-      padding: 20px 60px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(168, 50, 45, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229, 184, 75, 0.25);
+      padding: 18px 60px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #fff;
     }
 
     .logo {
-      font-size: 1.3rem;
-      letter-spacing: 2px;
-      font-weight: 400;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.16em;
+      font-weight: 600;
       text-decoration: none;
       color: #fff;
-      border-left: 2px solid #f0c040;
-      padding-left: 12px;
-    }
-
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      margin-left: 28px;
-      font-size: 0.8rem;
-      letter-spacing: 1px;
+      border-left: 2px solid var(--gold);
+      padding-left: 14px;
       text-transform: uppercase;
     }
 
-    nav a:hover {
-      opacity: 0.8;
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1200px;
+    nav a {
+      position: relative;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #fff;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    /* Hero Banner */
+    .page-banner {
+      background:
+        radial-gradient(circle at 88% 20%, rgba(229, 184, 75, 0.16), transparent 42%),
+        linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 62%, #922b27 100%);
+      color: #fff;
+      padding: 84px 60px 76px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.35);
+    }
+
+    .page-banner-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 70px 40px;
     }
 
-    /* Hero Contact Section */
-    .contact-hero h1 {
-      font-size: 3rem;
-      font-weight: 300;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
       margin-bottom: 16px;
     }
 
-    .contact-hero p {
-      color: #555;
-      font-size: 1.05rem;
-      max-width: 480px;
-      margin-bottom: 60px;
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background-color: var(--gold);
     }
 
-    /* Info Grid (Showroom & Call Us) */
+    .page-banner h1 {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .page-banner p {
+      max-width: 560px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 72px 40px;
+    }
+
+    /* Info Cards */
     .info-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 60px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: -116px;
+      margin-bottom: 72px;
+      position: relative;
+      z-index: 2;
     }
 
-    .info-block h2 {
-      font-size: 1.8rem;
-      font-weight: 300;
-      margin-bottom: 16px;
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .info-block p {
-      color: #555;
-      font-size: 0.95rem;
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-top-color: var(--gold);
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .info-card h2 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
       margin-bottom: 6px;
     }
 
-    /* Map Section */
-    .map-container {
-      width: 100%;
-      height: 380px;
-      margin-bottom: 80px;
-      border: 0;
+    .info-card a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(168, 50, 45, 0.35);
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .map-container iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .info-card a:hover {
+      color: var(--crimson);
+      border-color: var(--crimson);
     }
 
-    /* Form Section */
+    /* Form + Editorial Aside */
     .form-section {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 60px;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 56px;
       align-items: start;
-      margin-bottom: 80px;
+      margin-bottom: 84px;
     }
 
     .form-intro h2 {
-      font-size: 2.8rem;
-      font-weight: 300;
-      line-height: 1.2;
-      margin-bottom: 20px;
+      font-size: clamp(2.2rem, 3.6vw, 3rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      color: var(--ink);
     }
 
     .form-intro p {
-      color: #666;
-      font-size: 0.9rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .highlights {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .highlights li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      background-color: var(--gold);
+      transform: rotate(45deg);
     }
 
     .required {
-      color: #a8322d;
+      color: var(--crimson);
     }
 
-    .contact-form .form-group {
-      margin-bottom: 22px;
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow-soft);
     }
 
-    .contact-form label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      color: #222;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 3px;
-      font-size: 0.95rem;
-      color: #333;
-      outline: none;
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: #a8322d;
+    .form-group {
+      margin-bottom: 20px;
     }
 
     .form-row {
@@ -165,74 +293,240 @@
       gap: 20px;
     }
 
-    .contact-form textarea {
-      height: 150px;
+    label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px 15px;
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      background-color: #fff;
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(168, 50, 45, 0.1);
+    }
+
+    textarea {
+      min-height: 148px;
       resize: vertical;
     }
 
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .privacy-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .btn-submit {
-      background-color: #a8322d;
+      background-color: var(--crimson);
       color: #fff;
-      border: none;
-      padding: 14px 36px;
-      font-size: 0.95rem;
+      border: 1px solid var(--crimson);
+      border-radius: 4px;
+      padding: 14px 30px;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      transition: background 0.2s;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .btn-submit:hover {
-      background-color: #8c2824;
+      background-color: var(--crimson-dark);
+      transform: translateY(-1px);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 4px;
+      background-color: var(--gold-soft);
+      border: 1px solid rgba(168, 50, 45, 0.25);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    /* Map Section */
+    .map-section {
+      padding: 0 40px 88px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .map-header h2 {
+      font-size: 2.3rem;
+      color: var(--ink);
+    }
+
+    .map-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 410px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid #eee;
-      padding: 50px 40px;
-      max-width: 1200px;
+      background-color: #161413;
+      color: rgba(255, 255, 255, 0.78);
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 58px 40px;
       display: grid;
       grid-template-columns: 1.5fr 1fr 1fr;
       gap: 40px;
     }
 
     .footer-logo {
-      font-size: 1.4rem;
-      font-weight: 300;
-      letter-spacing: 2px;
-      color: #a8322d;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.14em;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.62);
+      max-width: 320px;
     }
 
     footer h3 {
-      font-size: 1.3rem;
-      font-weight: 300;
-      margin-bottom: 14px;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 12px;
     }
 
     footer p {
-      font-size: 0.9rem;
-      color: #555;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.72);
       margin-bottom: 6px;
     }
 
+    footer a {
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      padding: 18px 40px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.52);
+    }
+
     /* Responsive */
+    @media (max-width: 920px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+        margin-top: -48px;
+      }
+
+      .form-section {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
       header {
-        padding: 20px;
+        padding: 16px 20px;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
       }
 
-      nav a {
-        margin: 0 10px;
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 20px;
       }
 
-      .info-grid,
-      .form-section,
-      .form-row,
-      footer {
+      .page-banner {
+        padding: 60px 24px 74px;
+      }
+
+      .container,
+      .map-section {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .contact-form {
+        padding: 26px 20px;
+      }
+
+      .form-row {
         grid-template-columns: 1fr;
       }
     }
@@ -242,93 +536,150 @@
 
   <!-- Navbar -->
   <header>
-    <a href="index.html" class="logo">ANUGERAH SURYA PRATAMA</a>
-    <nav>
+    <a href="index.html" class="logo">Anugerah Surya Pratama</a>
+    <nav aria-label="Navigasi Utama">
       <a href="index.html#about">About</a>
       <a href="index.html#collection">Collection</a>
       <a href="index.html#testimony">Testimony</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="active">Contact</a>
     </nav>
   </header>
 
+  <!-- Hero Banner -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div class="eyebrow">Konsultasi &amp; Showroom</div>
+      <h1>Contact Us</h1>
+      <p>Ingin berdiskusi lebih lanjut? Kami siap membantu mewujudkan interior hunian impian Anda dengan presisi dan karakter yang hangat.</p>
+    </div>
+  </section>
+
   <!-- Main Content -->
   <main class="container">
-    <!-- Hero -->
-    <section class="contact-hero">
-      <h1>Contact Us</h1>
-      <p>Want to chat further? We'd love to hear from you, let us help to make your dream home become reality.</p>
+    <!-- Info Cards -->
+    <section class="info-grid" aria-label="Informasi Kontak">
+      <article class="info-card">
+        <div class="info-label">01 / Showroom</div>
+        <h2>Jakarta Selatan</h2>
+        <p>Melayani Jakarta Selatan &amp; sekitarnya.</p>
+        <p>Custom interior, kitchen set, dan wardrobe residensial.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="info-label">02 / Direct Line</div>
+        <h2>Call &amp; Email</h2>
+        <p>Email: <a href="mailto:helpdesk@unpam.ac.id">helpdesk@unpam.ac.id</a></p>
+        <p>Marketing: <a href="tel:081234567890">0812-3456-7890</a></p>
+      </article>
+
+      <article class="info-card">
+        <div class="info-label">03 / Jam Layanan</div>
+        <h2>Jadwal Kunjungan</h2>
+        <p>Senin – Sabtu: 09.00 – 17.00 WIB</p>
+        <p>Survei lokasi &amp; konsultasi desain dengan perjanjian.</p>
+      </article>
     </section>
 
-    <!-- Showroom & Call Us -->
-    <section class="info-grid">
-      <div class="info-block">
-        <h2>Showroom</h2>
-        <p>Jakarta Selatan &amp; Sekitarnya</p>
-        <p>Custom interior, kitchen set, dan wardrobe residensial.</p>
+    <!-- Contact Form -->
+    <section class="form-section" aria-labelledby="form-heading">
+      <div class="form-intro">
+        <div class="eyebrow">Mulai Proyek Anda</div>
+        <h2 id="form-heading">Let us help build your dream home!</h2>
+        <p>Ceritakan kebutuhan ruangan, estimasi ukuran, atau referensi gaya yang Anda inginkan. Tim kami akan merespons dengan rekomendasi awal.</p>
+        <ul class="highlights">
+          <li>Konsultasi material, finishing, dan tata ruang</li>
+          <li>Estimasi penawaran transparan sesuai kebutuhan</li>
+          <li>Pendampingan dari tahap gambar hingga instalasi</li>
+        </ul>
       </div>
-      <div class="info-block">
-        <h2>Call Us</h2>
-        <p>Email: helpdesk@unpam.ac.id</p>
-        <p>Marketing: 0812-3456-7890</p>
-      </div>
+
+      <form class="contact-form" id="contactForm" action="#" method="POST">
+        <div class="form-group">
+          <label for="name">Full name <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Nama lengkap Anda" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="0812-xxxx-xxxx" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message <span class="required">*</span></label>
+          <textarea id="message" name="message" placeholder="Tuliskan detail proyek, jenis interior, atau jadwal konsultasi..." required></textarea>
+        </div>
+
+        <div class="form-footer">
+          <span class="privacy-note">Email Anda tidak akan dipublikasikan. Wajib diisi (<span class="required">*</span>).</span>
+          <button type="submit" class="btn-submit">Send Your Message &#8599;</button>
+        </div>
+
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
     </section>
   </main>
 
-  <!-- Google Maps Full Width -->
-  <section class="map-container">
-    <iframe 
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4715.834709737452!2d106.69353992702334!3d-6.325484226403936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69e50003d5e83d%3A0xe05ed8dfbdce2a2f!2sPARADUTA%20SOLUSINDO!5e0!3m2!1sid!2sid!4v1797822285675!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen="" 
-      loading="lazy" 
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-  </section>
-
-  <!-- Contact Form -->
-  <section class="container form-section">
-    <div class="form-intro">
-      <h2>Let us help build your dream home!</h2>
-      <p>Your email address will not be published.<br>Required fields are marked <span class="required">*</span></p>
+  <!-- Map Section -->
+  <section class="map-section" aria-labelledby="map-heading">
+    <div class="map-header">
+      <div>
+        <div class="eyebrow">Lokasi Peta</div>
+        <h2 id="map-heading">Temukan Titik Kami</h2>
+      </div>
+      <p>PARADUTA SOLUSINDO — Jl. Damai 2 No.166, Ciater, Serpong, Tangerang Selatan</p>
     </div>
 
-    <form class="contact-form" action="#" method="POST">
-      <div class="form-group">
-        <label for="name">Full name <span class="required">*</span></label>
-        <input type="text" id="name" name="name" placeholder="your name" required>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="email">Email address <span class="required">*</span></label>
-          <input type="email" id="email" name="email" placeholder="Your email address" required>
-        </div>
-        <div class="form-group">
-          <label for="phone">Phone <span class="required">*</span></label>
-          <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="message">Message <span class="required">*</span></label>
-        <textarea id="message" name="message" placeholder="Write your message here" required></textarea>
-      </div>
-
-      <button type="submit" class="btn-submit">Send Your Message &#8599;</button>
-    </form>
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4715.834709737452!2d106.69353992702334!3d-6.325484226403936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69e50003d5e83d%3A0xe05ed8dfbdce2a2f!2sPARADUTA%20SOLUSINDO!5e0!3m2!1sid!2sid!4v1797822285675!5m2!1sid!2sid"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Peta lokasi Anugerah Surya Pratama">
+      </iframe>
+    </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <div class="footer-logo">ANUGERAH SURYA PRATAMA</div>
-    <div>
-      <h3>Showroom</h3>
-      <p>Jakarta Selatan &amp; Sekitarnya</p>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Anugerah Surya Pratama</div>
+        <p class="footer-desc">Spesialis custom interior, kitchen set, dan wardrobe residensial dengan sentuhan detail yang rapi.</p>
+      </div>
+      <div>
+        <h3>Showroom</h3>
+        <p>Jakarta Selatan &amp; Sekitarnya</p>
+        <p>Senin – Sabtu, 09.00 – 17.00 WIB</p>
+      </div>
+      <div>
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:helpdesk@unpam.ac.id">helpdesk@unpam.ac.id</a></p>
+        <p>Marketing: <a href="tel:081234567890">0812-3456-7890</a></p>
+      </div>
     </div>
-    <div>
-      <h3>Contact Us</h3>
-      <p>Email: helpdesk@unpam.ac.id</p>
+    <div class="footer-bottom">
+      &copy; 2026 Anugerah Surya Pratama. All rights reserved.
     </div>
   </footer>
 
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      formStatus.textContent = `Terima kasih, ${name}. Pesan Anda sudah tercatat di tampilan pratinjau—hubungkan action/endpoint backend atau Formspree/EmailJS agar terkirim sungguhan.`;
+      formStatus.classList.add('is-visible');
+      contactForm.reset();
+    });
+  </script>
 </body>
 </html>
