@@ -3,289 +3,628 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Testimony - ANUGERAH SURYA PRATAMA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Testimony - PARADUTA SOLUSINDO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary-color: #2b241d;
+      --accent-color: #8b6f47;
+      --gold-accent: #c5a059;
+      --header-bg: #f9f7f2;
+      --cream-bg: #f7f4ef;
+      --light-bg: #f4f1ec;
+      --text-dark: #2b241d;
+      --text-muted: #665f57;
+      --border-gold: rgba(139, 111, 71, 0.35);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background:
-        radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.14), transparent 36%),
-        radial-gradient(circle at 90% 12%, rgba(13, 43, 82, 0.12), transparent 42%),
-        linear-gradient(180deg, #eef2f7 0%, #f7f8fa 55%, #edf1f6 100%);
-      color: #111827;
-      padding: 32px 20px 64px;
-      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #fcfbf8 0%, var(--cream-bg) 62%, var(--light-bg) 100%);
+      color: var(--text-dark);
+      line-height: 1.65;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Header pojok kiri atas: Tombol Home di atas, nama brand di bawahnya */
-    .top-brand-bar {
-      max-width: 1200px;
-      margin: 0 auto 28px;
+    /* Header selaras halaman utama */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      padding: 16px 6%;
       display: flex;
-      align-items: flex-start;
-    }
-
-    .brand-stack {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 14px;
-      background: rgba(13, 43, 82, 0.96);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 10px 26px rgba(13, 43, 82, 0.18);
-    }
-
-    .btn-home-top {
-      display: inline-flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #d4af37;
-      color: #0d2b52;
+      gap: 16px;
+      z-index: 1000;
+      background: rgba(249, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      color: var(--primary-color);
+      flex-shrink: 0;
     }
 
-    .btn-home-top:hover {
-      background: #f0cf62;
-      transform: translateY(-1px);
+    .logo-icon {
+      width: 26px;
+      height: 40px;
+      flex-shrink: 0;
     }
 
-    .brand-name-top {
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .brand-name-top span {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 600;
+    .logo-text {
+      font-size: clamp(0.95rem, 1.3vw, 1.18rem);
+      font-weight: 500;
       letter-spacing: 2.2px;
-      color: #e6c65c;
-      margin-top: 2px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--primary-color);
     }
 
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(16px, 2.6vw, 34px);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: #2b2b2b;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold-accent);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.is-active {
+      color: var(--accent-color);
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a.is-active::after {
+      width: 100%;
+    }
+
+    /* Konten utama */
     .container {
       max-width: 1200px;
       margin: 0 auto;
+      padding: 78px 6% 96px;
     }
 
-    /* Animasi Puting Beliung */
-    @keyframes putingBeliung {
-      0% {
-        opacity: 0;
-        transform: scale(0.05) rotate(-1080deg) translateY(150px);
-        filter: blur(8px);
-      }
-      60% {
-        opacity: 0.9;
-        transform: scale(1.05) rotate(20deg) translateY(-10px);
-        filter: blur(1px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg) translateY(0);
-        filter: blur(0);
-      }
+    .page-header {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .page-eyebrow {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-bottom: 10px;
     }
 
     h1.page-title {
-      text-align: center;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: 2px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 3.8vw, 3.1rem);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: var(--primary-color);
       margin-bottom: 12px;
-      background: linear-gradient(110deg, #0d2b52 0%, #1e569e 45%, #b88b1e 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: putingBeliung 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    h1.page-title::before,
+    h1.page-title::after {
+      content: "";
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-accent));
+    }
+
+    h1.page-title::after {
+      background: linear-gradient(90deg, var(--gold-accent), transparent);
     }
 
     .page-subtitle {
-      text-align: center;
-      font-size: 0.92rem;
-      color: #4b5563;
-      margin-bottom: 48px;
-    }
-
-    .page-subtitle::after {
-      content: "";
-      display: block;
-      width: 72px;
-      height: 3px;
-      margin: 14px auto 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0d2b52, #d4af37);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
     }
 
     .testimony-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 28px;
     }
 
     .testimony-card {
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-      border: 1px solid rgba(13, 43, 82, 0.14);
-      border-top: 4px solid #0d2b52;
-      border-radius: 16px;
-      padding: 16px 16px 22px;
-      box-shadow: 0 14px 32px rgba(13, 43, 82, 0.09);
+      background: #fcfbf8;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      border-top: 3px solid var(--gold-accent);
+      border-radius: 10px;
+      padding: 18px 18px 24px;
+      box-shadow: 0 14px 32px rgba(43, 36, 29, 0.08);
       opacity: 0;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transform: translateY(22px);
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .testimony-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .testimony-card:hover {
       transform: translateY(-6px);
-      border-top-color: #d4af37;
-      box-shadow: 0 20px 40px rgba(13, 43, 82, 0.15);
+      border-color: var(--accent-color);
+      box-shadow: 0 22px 46px rgba(43, 36, 29, 0.14);
+    }
+
+    .testimony-media {
+      width: 100%;
+      height: 245px;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      background: #e9e2d7;
+      border: 1px solid rgba(197, 160, 89, 0.22);
     }
 
     .testimony-card img {
       width: 100%;
-      height: 250px;
+      height: 100%;
       object-fit: cover;
-      border-radius: 11px;
-      margin-bottom: 18px;
-      border: 2px solid rgba(212, 175, 55, 0.35);
-      animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      opacity: 0;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .testimony-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .quote-stars {
+      color: var(--gold-accent);
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
     }
 
     .testimony-text {
-      font-size: 0.92rem;
-      line-height: 1.72;
-      color: #1f2937;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.04rem;
+      line-height: 1.78;
+      color: var(--primary-color);
       margin-bottom: 18px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(13, 43, 82, 0.04);
-      border-left: 3px solid #d4af37;
-      animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      opacity: 0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--cream-bg);
+      border-left: 2.5px solid var(--accent-color);
     }
 
     .testimony-author {
       font-size: 0.86rem;
-      font-weight: 700;
-      color: #0d2b52;
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(13, 43, 82, 0.16);
-      animation: putingBeliung 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      opacity: 0;
-    }
-
-    .card-1 { opacity: 1; }
-    .card-1 img { animation-delay: 0.1s; }
-    .card-1 .testimony-text { animation-delay: 0.35s; }
-    .card-1 .testimony-author { animation-delay: 0.5s; }
-
-    .card-2 { opacity: 1; }
-    .card-2 img { animation-delay: 0.3s; }
-    .card-2 .testimony-text { animation-delay: 0.55s; }
-    .card-2 .testimony-author { animation-delay: 0.7s; }
-
-    .card-3 { opacity: 1; }
-    .card-3 img { animation-delay: 0.5s; }
-    .card-3 .testimony-text { animation-delay: 0.75s; }
-    .card-3 .testimony-author { animation-delay: 0.9s; }
-
-    .back-wrapper {
-      text-align: center;
-      margin-top: 48px;
-    }
-
-    .btn-back {
-      display: inline-block;
-      padding: 12px 28px;
-      background: linear-gradient(135deg, #0d2b52 0%, #174682 100%);
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 999px;
-      font-size: 0.92rem;
       font-weight: 600;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      box-shadow: 0 8px 20px rgba(13, 43, 82, 0.18);
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      color: var(--primary-color);
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(139, 111, 71, 0.2);
     }
 
-    .btn-back:hover {
-      background: #d4af37;
-      color: #0d2b52;
-      transform: translateY(-2px);
+    .testimony-tag {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-top: 4px;
     }
 
-    @media (max-width: 900px) {
+    .cta-strip {
+      margin-top: 56px;
+      padding: 34px 36px;
+      border-radius: 12px;
+      background: #fcfbf8;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      box-shadow: 0 16px 36px rgba(43, 36, 29, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--primary-color);
+      margin-bottom: 4px;
+    }
+
+    .cta-strip p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: var(--primary-color);
+      color: #f9f7f2;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: 1px solid var(--primary-color);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      background: transparent;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: 1px solid var(--accent-color);
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #f9f7f2;
+    }
+
+    /* Footer selaras halaman utama */
+    footer {
+      background: linear-gradient(180deg, #1f1a15 0%, #16120f 100%);
+      color: #d6cfc5;
+      padding: 64px 7% 32px;
+      border-top: 1px solid rgba(197, 160, 89, 0.28);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 36px;
+      margin-bottom: 42px;
+    }
+
+    .footer-col h4 {
+      color: #f9f7f2;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 1px;
+      background: var(--gold-accent);
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      color: #cfc6b9;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold-accent);
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(197, 160, 89, 0.2);
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #a89f92;
+    }
+
+    .floating-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 54px;
+      height: 54px;
+      background: var(--accent-color);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.35rem;
+      box-shadow: 0 8px 22px rgba(43, 36, 29, 0.28);
+      transition: transform 0.3s, background-color 0.3s, color 0.3s;
+      z-index: 999;
+    }
+
+    .floating-btn:hover {
+      transform: scale(1.08);
+      background: var(--gold-accent);
+      color: #1b1713;
+    }
+
+    @media (max-width: 992px) {
+      .testimony-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 18px;
+        flex-wrap: wrap;
+      }
+
+      .logo-text {
+        font-size: 0.92rem;
+        letter-spacing: 1.5px;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav ul {
+        justify-content: flex-start;
+        gap: 12px 18px;
+      }
+
+      nav ul li a {
+        font-size: 0.74rem;
+        letter-spacing: 1.1px;
+      }
+
+      .container {
+        padding: 52px 5% 76px;
+      }
+
+      h1.page-title::before,
+      h1.page-title::after {
+        display: none;
+      }
+
       .testimony-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
+      }
+
+      .testimony-media {
+        height: 215px;
+      }
+
+      .cta-strip {
+        padding: 24px 20px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
 
-  <header class="top-brand-bar">
-    <div class="brand-stack">
-      <a href="index.html" class="btn-home-top">&#8592; Home</a>
-      <div class="brand-name-top">
-        ANUGERAH SURYA PRATAMA
-        <span>Official Client Review</span>
-      </div>
-    </div>
+  <header id="navbar">
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 36 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="4" y1="22" x2="4" y2="48" stroke="#9e7f48" stroke-width="1.6"/>
+        <line x1="10" y1="12" x2="10" y2="50" stroke="#9e7f48" stroke-width="1.6"/>
+        <line x1="16" y1="2" x2="16" y2="44" stroke="#9e7f48" stroke-width="1.6"/>
+        <line x1="22" y1="10" x2="22" y2="48" stroke="#9e7f48" stroke-width="1.6"/>
+        <line x1="28" y1="20" x2="28" y2="46" stroke="#9e7f48" stroke-width="1.6"/>
+      </svg>
+      <span class="logo-text">PARADUTA<br>SOLUSINDO</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#layanan">Collection</a></li>
+        <li><a href="testimony.html" class="is-active">Testimony</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <div class="container">
-    <h1 class="page-title">Testimony</h1>
-    <p class="page-subtitle">Kepercayaan pelanggan untuk kualitas desain, material, dan pengerjaan</p>
+  <main class="container">
+    <div class="page-header">
+      <span class="page-eyebrow">Client Stories</span>
+      <h1 class="page-title">Testimony</h1>
+      <p class="page-subtitle">
+        Kepercayaan pelanggan untuk kualitas desain, material, dan pengerjaan residensial sejak 2006.
+      </p>
+    </div>
 
     <div class="testimony-grid">
-      <div class="testimony-card card-1">
-        <img src="images (10).jpg" alt="Kitchen Ibu Lie Sian">
+      <article class="testimony-card">
+        <div class="testimony-media">
+          <img src="images (10).jpg" alt="Kitchen Ibu Lie Sian">
+        </div>
+        <div class="quote-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="testimony-text">
-          Saya merasa puas dengan desain &amp; model oleh INNERKITCHEN. Desainnya pas dan untuk harganya sesuai dengan kualitas yang saya dapat. Over all, ok buat INNERKITCHEN.....
+          &ldquo;Saya merasa puas dengan desain &amp; model oleh PARADUTA SOLUSINDO. Desainnya pas dan untuk harganya sesuai dengan kualitas yang saya dapat.&rdquo;
         </p>
-        <p class="testimony-author">Ibu Lie Sian - Pondok Hijau Golf, Gading Serpong</p>
-      </div>
+        <div class="testimony-author">
+          Ibu Lie Sian &mdash; Pondok Hijau Golf, Gading Serpong
+          <span class="testimony-tag">Custom Kitchen &amp; Island</span>
+        </div>
+      </article>
 
-      <div class="testimony-card card-2">
-        <img src="images (11).jpg" alt="Kitchen Bapak Suwono & Ibu Helen">
+      <article class="testimony-card">
+        <div class="testimony-media">
+          <img src="images (11).jpg" alt="Kitchen Bapak Suwono & Ibu Helen">
+        </div>
+        <div class="quote-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="testimony-text">
-          Menurut kami, harga INNERKITCHEN relatif masih lebih murah dibandingkan dengan kitchen yang lain, dengan kualitas material yang sama. Untuk penanganan after sales service nya juga ditanggapi dengan cepat. Kami akan merekomendasikan INNERKITCHEN kepada kerabat dan teman-teman kami.
+          &ldquo;Harga relatif kompetitif dengan kualitas material yang terjaga. Penanganan after sales service juga cepat dan kami siap merekomendasikan ke kerabat.&rdquo;
         </p>
-        <p class="testimony-author">Bapak Suwono &amp; Ibu Helen - Pulomas</p>
-      </div>
+        <div class="testimony-author">
+          Bapak Suwono &amp; Ibu Helen &mdash; Pulomas
+          <span class="testimony-tag">Kitchen &amp; Cabinetry</span>
+        </div>
+      </article>
 
-      <div class="testimony-card card-3">
-        <img src="images (12).jpg" alt="Kitchen Bapak Budiono">
+      <article class="testimony-card">
+        <div class="testimony-media">
+          <img src="images (12).jpg" alt="Kitchen Bapak Budiono">
+        </div>
+        <div class="quote-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="testimony-text">
-          Desain INNERKITCHEN inovatif dan bisa menyesuaikan dengan kondisi ruangan saya yang sebetulnya sulit, karena menyatu dengan tangga utama. Tapi INNERKITCHEN berhasil menyiasatinya. Saya puas dengan desainnya dan pekerjaannya yang rapih. Two thumbs up for INNERKITCHEN !
+          &ldquo;Desainnya inovatif dan mampu menyesuaikan kondisi ruangan yang menyatu dengan tangga utama. Hasil akhir dan kerapihan pemasangannya sangat memuaskan.&rdquo;
         </p>
-        <p class="testimony-author">Bapak Budiono - Gading Indah, Kelapa Gading</p>
+        <div class="testimony-author">
+          Bapak Budiono &mdash; Gading Indah, Kelapa Gading
+          <span class="testimony-tag">Tailored Interior Execution</span>
+        </div>
+      </article>
+    </div>
+
+    <section class="cta-strip" aria-label="Konsultasi Proyek">
+      <div>
+        <h2>Ingin Hasil Pengerjaan yang Sama?</h2>
+        <p>Jadwalkan survei dan konsultasi material bersama tim PARADUTA SOLUSINDO.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="File.html" class="btn-secondary">Lihat Galeri &#8594;</a>
+        <a href="contact.html" class="btn-primary">Konsultasi Gratis &#8594;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>PARADUTA SOLUSINDO</h4>
+        <p>Custom interior, kitchen set, dan wardrobe residensial dengan standar kualitas sejak 2006.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Lokasi</h4>
+        <p>Jakarta Selatan &amp; Sekitarnya</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <p>Email: helpdesk@unpam.ac.id</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <a href="index.html#about">About</a>
+        <a href="index.html#layanan">Collection</a>
+        <a href="testimony.html">Testimony</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
-  </div>
+    <div class="footer-bottom">
+      &copy; 2026 PARADUTA SOLUSINDO. All Rights Reserved.
+    </div>
+  </footer>
 
+  <a href="contact.html" class="floating-btn" title="Hubungi Kami">&#9993;</a>
+
+  <script>
+    const cards = document.querySelectorAll('.testimony-card');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Array.from(cards).indexOf(entry.target);
+            setTimeout(() => entry.target.classList.add('is-visible'), idx * 120);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      cards.forEach((card) => observer.observe(card));
+    } else {
+      cards.forEach((card) => card.classList.add('is-visible'));
+    }
+  </script>
 </body>
 </html>
