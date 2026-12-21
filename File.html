@@ -40,40 +40,106 @@
     body.grid-mode {
       overflow-y: auto;
       justify-content: flex-start;
-      padding: 132px 20px 108px;
+      padding: 158px 18px 108px;
     }
 
-    .btn-back,
+    /* Top Main Menu */
+    .main-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(249, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .main-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav button,
+    .main-nav a {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .main-nav button::after,
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold-accent);
+      transition: width 0.25s ease;
+    }
+
+    .main-nav button:hover,
+    .main-nav button.is-active,
+    .main-nav a:hover {
+      color: var(--accent-color);
+    }
+
+    .main-nav button.is-active::after,
+    .main-nav button:hover::after,
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+
     .btn-wa,
     .controls {
       transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    body.is-entering .btn-back,
+    body.is-entering .main-menu,
     body.is-entering .btn-wa,
     body.is-entering .controls {
       opacity: 0;
       transform: translateY(10px);
     }
 
-    /* Tombol kembali serasi dengan .btn-about di halaman utama */
     .btn-back {
-      position: fixed;
-      top: 26px;
-      left: 32px;
-      z-index: 100;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 2px 9px;
+      padding: 6px 2px 7px;
       background: transparent;
       color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 500;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       border-bottom: 1.2px solid var(--accent-color);
+      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
     .btn-back:hover {
@@ -133,7 +199,7 @@
 
     .center-title {
       position: fixed;
-      top: 26px;
+      top: 78px;
       left: 50%;
       z-index: 50;
       text-align: center;
@@ -191,11 +257,11 @@
     .carousel-item {
       position: absolute;
       inset: 0;
-      border-radius: 10px;
+      border-radius: 0;
       overflow: hidden;
       background: #e9e2d7;
       box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16);
-      border: 1.5px solid rgba(197, 160, 89, 0.45);
+      border: 1px solid rgba(197, 160, 89, 0.45);
       cursor: pointer;
       opacity: 0;
       will-change: transform, opacity;
@@ -224,11 +290,12 @@
       box-shadow: 0 20px 40px rgba(43, 36, 29, 0.28);
     }
 
+    /* Mode persegi empat rapat 3 kolom */
     .rows-board {
       display: none;
-      width: min(1040px, 100%);
+      width: min(1320px, 100%);
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
       z-index: 10;
     }
 
@@ -237,45 +304,30 @@
     }
 
     .photo-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: #fcfbf8;
-      border: 1px solid rgba(197, 160, 89, 0.28);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 12px 28px rgba(43, 36, 29, 0.06);
+      display: block;
     }
 
     .photo-row-track {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      max-height: 220px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      padding-right: 4px;
-      -webkit-overflow-scrolling: touch;
     }
 
     .row-card {
+      position: relative;
       width: 100%;
-      height: 104px;
-      flex-shrink: 0;
-      border-radius: 8px;
+      aspect-ratio: 16 / 10;
+      border-radius: 0;
       overflow: hidden;
-      border: 1px solid rgba(197, 160, 89, 0.35);
-      box-shadow: 0 6px 16px rgba(43, 36, 29, 0.08);
-      cursor: pointer;
+      border: 1px solid rgba(197, 160, 89, 0.25);
       background: #e9e2d7;
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .row-card:hover {
       border-color: var(--gold-accent);
-      transform: scale(1.012);
+      box-shadow: 0 12px 26px rgba(43, 36, 29, 0.16);
     }
 
     .row-card img {
@@ -283,6 +335,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .row-card:hover img {
+      transform: scale(1.04);
     }
 
     .lightbox {
@@ -322,8 +379,8 @@
       display: block;
       max-width: min(84vw, 980px);
       max-height: 68vh;
-      border-radius: 10px;
-      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: 0;
+      border: 1px solid rgba(197, 160, 89, 0.45);
       background: #1f1a15;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
     }
@@ -331,7 +388,7 @@
     .lightbox-nav {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
+      border-radius: 0;
       border: 1px solid rgba(197, 160, 89, 0.5);
       background: rgba(249, 247, 242, 0.08);
       color: #f9f7f2;
@@ -362,10 +419,10 @@
     }
 
     .lightbox-thumb {
-      width: 78px;
+      width: 84px;
       height: 54px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 0;
       border: 1.5px solid rgba(197, 160, 89, 0.35);
       cursor: pointer;
       opacity: 0.72;
@@ -384,7 +441,7 @@
       background: var(--gold-accent);
       color: var(--primary-color);
       border: none;
-      border-radius: 2px;
+      border-radius: 0;
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
@@ -402,10 +459,10 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(249, 247, 242, 0.92);
+      border-radius: 0;
+      background: rgba(249, 247, 242, 0.94);
       border: 1px solid rgba(197, 160, 89, 0.38);
       box-shadow: 0 12px 28px rgba(43, 36, 29, 0.1);
     }
@@ -413,7 +470,7 @@
     .btn-arrow-2d {
       width: 48px;
       height: 40px;
-      border-radius: 999px;
+      border-radius: 0;
       border: 1px solid rgba(139, 111, 71, 0.45);
       background: transparent;
       color: var(--primary-color);
@@ -445,7 +502,7 @@
     .btn-grid-dots {
       width: 42px;
       height: 40px;
-      border-radius: 999px;
+      border-radius: 0;
       border: 1px solid rgba(139, 111, 71, 0.45);
       background: transparent;
       color: var(--primary-color);
@@ -468,14 +525,27 @@
     }
 
     @media (max-width: 768px) {
+      .main-menu {
+        padding: 14px 16px;
+        flex-wrap: wrap;
+      }
+
+      .main-nav {
+        gap: 14px;
+      }
+
+      .main-nav button,
+      .main-nav a {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+      }
+
       body.grid-mode {
-        padding: 146px 14px 98px;
+        padding: 176px 12px 98px;
       }
 
       .btn-back {
-        top: 18px;
-        left: 18px;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         letter-spacing: 1px;
       }
 
@@ -485,21 +555,13 @@
       }
 
       .center-title {
-        top: 66px;
+        top: 106px;
         max-width: 92vw;
       }
 
-      .photo-row {
-        padding: 8px;
-      }
-
       .photo-row-track {
-        max-height: 184px;
+        grid-template-columns: 1fr;
         gap: 8px;
-      }
-
-      .row-card {
-        height: 86px;
       }
 
       .btn-wa {
@@ -515,7 +577,7 @@
       }
 
       .lightbox-thumb {
-        width: 64px;
+        width: 68px;
         height: 46px;
       }
     }
@@ -523,7 +585,18 @@
 </head>
 <body class="is-entering">
 
-  <a href="https://ekaaprianto145-design.github.io/contoh-projek/index.html" class="btn-back">&#8592; Kembali</a>
+  <header class="main-menu" aria-label="Menu Utama">
+    <div class="main-menu-left">
+      <a href="index.html" class="btn-back">&#8592; Kembali</a>
+    </div>
+    <nav class="main-nav">
+      <button type="button" id="menuCarousel" class="is-active" onclick="setViewMode('carousel')">Carousel 3D</button>
+      <button type="button" id="menuGrid" onclick="setViewMode('grid')">Grid 3 Kolom</button>
+      <a href="index_2.html">About</a>
+      <a href="testimony.html">Testimony</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
 
   <div class="center-title" id="centerTitle">
     <span class="center-eyebrow">Curated Residences</span>
@@ -545,12 +618,12 @@
       type="button"
       class="btn-grid-dots"
       id="btnGridDots"
-      aria-label="Mode Berbaris"
-      title="Mode Berbaris (Gulir Atas-Bawah per Baris)"
+      aria-label="Mode Persegi Empat"
+      title="Mode Persegi Empat (3 Kolom)"
       onclick="toggleGridMode()"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/>
         <circle cx="9" cy="9" r="1.6"/>
         <circle cx="15" cy="9" r="1.6"/>
         <circle cx="9" cy="15" r="1.6"/>
@@ -562,7 +635,6 @@
     </button>
   </div>
 
-  <!-- Ganti 6281234567890 dengan nomor WA aktif (format internasional tanpa +) -->
   <a
     href="https://wa.me/6281234567890?text=Halo%20PARADUTA%20SOLUSINDO%2C%20saya%20ingin%20bertanya%20soal%20galeri%20foto."
     target="_blank"
@@ -616,6 +688,8 @@
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxNote = document.getElementById('lightboxNote');
     const lightboxThumbs = document.getElementById('lightboxThumbs');
+    const menuCarousel = document.getElementById('menuCarousel');
+    const menuGrid = document.getElementById('menuGrid');
 
     let centerIndex = 0;
     let currentDeg = 0;
@@ -627,6 +701,22 @@
     let startX = 0;
     let dragDistance = 0;
     let isDragging = false;
+
+    function syncMenuState() {
+      const isGrid = document.body.classList.contains('grid-mode');
+      menuCarousel?.classList.toggle('is-active', !isGrid);
+      menuGrid?.classList.toggle('is-active', isGrid);
+    }
+
+    function setViewMode(mode) {
+      cancelAutoExpand();
+      const wantGrid = mode === 'grid';
+      document.body.classList.toggle('grid-mode', wantGrid);
+      if (wantGrid && !rowsBoard.children.length) {
+        buildRowsBoard();
+      }
+      syncMenuState();
+    }
 
     function isMobileHoverDisabled() {
       return window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches;
@@ -843,11 +933,8 @@
     }
 
     function toggleGridMode() {
-      cancelAutoExpand();
-      document.body.classList.toggle('grid-mode');
-      if (document.body.classList.contains('grid-mode') && !rowsBoard.children.length) {
-        buildRowsBoard();
-      }
+      const nextMode = document.body.classList.contains('grid-mode') ? 'carousel' : 'grid';
+      setViewMode(nextMode);
     }
 
     function setLightboxPhoto(index) {
@@ -963,6 +1050,7 @@
       }
     });
 
+    syncMenuState();
     syncHintText();
     buildCarousel();
     buildRowsBoard();
