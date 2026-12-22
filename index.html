@@ -313,38 +313,6 @@
         .card-spec { font-size: 0.76rem; color: rgba(249, 247, 242, 0.82); margin-bottom: 8px; }
         .card-cta { font-size: 0.72rem; letter-spacing: 1.3px; text-transform: uppercase; color: #f9f7f2; opacity: 0.9; }
 
-        /* Testimoni awal */
-        .testimony-section { padding: 102px 7%; background: radial-gradient(circle at top, #fbf9f5 0%, var(--light-bg) 70%); text-align: center; overflow: hidden; }
-        .section-eyebrow { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 10px; }
-        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 3.4vw, 2.9rem); font-weight: 400; color: var(--primary-color); margin-bottom: 12px; }
-        .section-subtitle { max-width: 640px; margin: 0 auto 36px; font-size: 0.94rem; color: var(--text-muted); line-height: 1.8; }
-        .testimony-card { max-width: 1060px; margin: 0 auto; padding: 46px 42px; border-radius: 14px; background: #fcfbf8; border: 1px solid rgba(197, 160, 89, 0.28); box-shadow: 0 22px 52px rgba(43, 36, 29, 0.08); }
-        .testimony-box { display: grid; grid-template-columns: minmax(200px, 1.15fr) auto minmax(200px, 0.95fr); align-items: center; justify-items: center; gap: 36px; }
-        .testimony-center-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .testimony-media { position: relative; width: 210px; height: 210px; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold-accent); background: linear-gradient(145deg, #2b241d, #564532); box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16); flex-shrink: 0; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .testimony-media:hover { transform: scale(1.03); box-shadow: 0 18px 38px rgba(43, 36, 29, 0.22); }
-        .testimony-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-        .testimony-fallback { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px; color: #f9f7f2; font-family: 'Playfair Display', serif; font-size: 1.45rem; letter-spacing: 2px; }
-        .testimony-fallback span { margin-top: 6px; font-family: 'Montserrat', sans-serif; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-accent); }
-        .testimony-media.is-fallback .testimony-img { display: none; }
-        .testimony-media.is-fallback .testimony-fallback { display: flex; }
-        .testimony-tap-hint { font-size: 0.72rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); }
-        .quote-text, .quote-author { opacity: 1; transform: translateX(0); transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .quote-text { text-align: left; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; line-height: 1.75; color: var(--primary-color); }
-        .quote-mark { display: block; font-style: normal; font-size: 2.2rem; line-height: 0.6; color: var(--gold-accent); margin-bottom: 12px; }
-        .quote-author { text-align: left; }
-        .quote-stars { color: var(--gold-accent); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 8px; }
-        .quote-author-name { font-size: 0.98rem; font-weight: 600; color: var(--primary-color); }
-        .quote-project { font-size: 0.82rem; color: var(--accent-color); margin-top: 4px; }
-        .testimony-box.is-hidden-state .quote-text, .testimony-box.is-animating-out .quote-text { opacity: 0; transform: translateX(-60px); }
-        .testimony-box.is-hidden-state .quote-author, .testimony-box.is-animating-out .quote-author { opacity: 0; transform: translateX(60px); }
-        .testimony-box.is-hidden-state .testimony-img, .testimony-box.is-animating-out .testimony-img { opacity: 0; transform: scale(0.82) rotate(-180deg); }
-        .testimony-cta { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(139, 111, 71, 0.18); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; text-align: left; }
-        .testimony-cta p { font-size: 0.94rem; color: var(--text-muted); flex: 1 1 320px; }
-        .testimony-cta strong { color: var(--primary-color); font-weight: 600; }
-        .btn-consult { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; background: var(--primary-color); color: #f9f7f2; text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; border: 1px solid var(--primary-color); transition: all 0.3s ease; }
-        .btn-consult:hover { background: var(--accent-color); border-color: var(--accent-color); }
-
         /* Footer awal */
         footer { background: linear-gradient(180deg, #1f1a15 0%, #16120f 100%); color: #d6cfc5; padding: 72px 7% 36px; border-top: 1px solid rgba(197, 160, 89, 0.28); }
         .footer-top-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 42px; margin-bottom: 44px; border-bottom: 1px solid rgba(197, 160, 89, 0.22); flex-wrap: wrap; }
@@ -375,11 +343,6 @@
             .grid-gallery .card-link:first-child { grid-row: auto; }
             .card, .grid-gallery .card-link:first-child .card { height: 280px; }
             .filter-tabs { gap: 14px 18px; }
-            .testimony-card { padding: 32px 24px; }
-            .testimony-box { grid-template-columns: 1fr; gap: 20px; }
-            .testimony-media { width: 170px; height: 170px; }
-            .testimony-center-stack { order: -1; }
-            .quote-text, .quote-author, .testimony-cta { text-align: center; justify-content: center; }
         }
         @media (max-width: 768px) {
             header { padding: 12px 18px; flex-wrap: wrap; }
@@ -393,7 +356,7 @@
             .about-mirror { height: 68px; }
             .about-mirror img { height: 260px; }
             .collection-section { padding: 68px 5% 76px; }
-            .btn-all-collection, .btn-consult, .btn-footer-cta { width: 100%; justify-content: center; }
+            .btn-all-collection, .btn-footer-cta { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -475,54 +438,6 @@
         </div>
 
         <div class="grid-gallery" id="collectionGrid"></div>
-    </section>
-
-    <section class="testimony-section" id="testimoni">
-        <span class="section-eyebrow">Client Stories</span>
-        <h2 class="section-title">What Clients Say</h2>
-        <p class="section-subtitle">
-            Setiap ruang dirancang agar bukan sekadar indah dipandang, tetapi juga nyaman dihuni bertahun-tahun—dengan presisi ukuran, material pilihan, dan pengerjaan yang terjaga.
-        </p>
-
-        <div class="testimony-card">
-            <div class="testimony-box is-hidden-state">
-                <div class="quote-text">
-                    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-                    <span id="quoteText">Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi.</span>
-                </div>
-
-                <div class="testimony-center-stack">
-                    <div
-                        class="testimony-media"
-                        id="quoteMedia"
-                        role="button"
-                        tabindex="0"
-                        aria-label="Klik gambar untuk melihat testimoni berikutnya"
-                        title="Klik gambar untuk geser testimoni"
-                        onclick="nextSlide()"
-                        onkeydown="handleQuoteKeydown(event)"
-                    >
-                        <img id="quoteImg" class="testimony-img" src="images(1).jpg" alt="Foto proyek klien" onerror="handleQuoteImgError()">
-                        <div class="testimony-fallback" id="quoteFallback">
-                            <strong id="quoteInitials">KR</strong>
-                            <span>Verified Client</span>
-                        </div>
-                    </div>
-                    <span class="testimony-tap-hint">Klik gambar untuk geser</span>
-                </div>
-
-                <div class="quote-author">
-                    <div class="quote-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                    <div class="quote-author-name" id="quoteAuthor">Klien Residensial — Jakarta</div>
-                    <div class="quote-project" id="quoteProject">Custom Kitchen Set &amp; Island</div>
-                </div>
-            </div>
-
-            <div class="testimony-cta">
-                <p><strong>Wujudkan hunian impian Anda.</strong> Konsultasikan ukuran ruang, konsep material, dan estimasi pengerjaan bersama tim kami.</p>
-                <a href="contact.html" class="btn-consult">Jadwalkan Survei &#8594;</a>
-            </div>
-        </div>
     </section>
 
     <footer id="kontak">
@@ -677,76 +592,6 @@
             }, { threshold: 0.2 });
             aboutObserver.observe(aboutSection);
         }
-
-        const testimonies = [
-            { text: 'Desain inovatif dan bisa menyesuaikan dengan kondisi ruangan yang rapi serta presisi.', author: 'Klien Residensial — Jakarta', project: 'Custom Kitchen Set & Island', initials: 'KR', img: 'images (6).jpg' },
-            { text: 'Hasil pengerjaan detail, material sesuai kesepakatan, dan selesai tepat waktu tanpa drama.', author: 'Klien Residensial — Tangerang Selatan', project: 'Walk-In Wardrobe & Bedroom', initials: 'TS', img: 'images (12).jpg' },
-            { text: 'Tim responsif dari tahap pengukuran sampai pemasangan akhir—rumah terasa jauh lebih berkelas.', author: 'Klien Residensial — Kelapa Gading', project: 'Living & Dining Room Interior', initials: 'KG', img: 'images (9).jpg' }
-        ];
-
-        let currentSlide = 0;
-        let isTransitioning = false;
-        let autoSlideTimer = null;
-        let isHovered = false;
-        const AUTO_SLIDE_DELAY = 6800;
-
-        function handleQuoteImgError() { document.getElementById('quoteMedia')?.classList.add('is-fallback'); }
-        function handleQuoteKeydown(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextSlide(); } }
-
-        function renderSlideContent(index) {
-            const item = testimonies[index];
-            document.getElementById('quoteText').textContent = item.text;
-            document.getElementById('quoteAuthor').textContent = item.author;
-            document.getElementById('quoteProject').textContent = item.project;
-            document.getElementById('quoteInitials').textContent = item.initials;
-            const media = document.getElementById('quoteMedia');
-            const img = document.getElementById('quoteImg');
-            if (media && img && item.img) {
-                media.classList.remove('is-fallback');
-                img.src = item.img;
-                img.alt = item.author;
-            }
-        }
-
-        function updateSlide() {
-            if (isTransitioning) return;
-            isTransitioning = true;
-            const box = document.querySelector('.testimony-box');
-            if (!box) { isTransitioning = false; return; }
-            box.classList.add('is-animating-out');
-            setTimeout(() => {
-                renderSlideContent(currentSlide);
-                box.classList.add('is-hidden-state');
-                box.classList.remove('is-animating-out');
-                requestAnimationFrame(() => { box.classList.remove('is-hidden-state'); isTransitioning = false; });
-            }, 350);
-        }
-
-        function nextSlide() { currentSlide = (currentSlide + 1) % testimonies.length; updateSlide(); startAutoSlide(); }
-
-        function startAutoSlide() {
-            stopAutoSlide();
-            if (isHovered) return;
-            autoSlideTimer = setInterval(nextSlide, AUTO_SLIDE_DELAY);
-        }
-        function stopAutoSlide() { if (autoSlideTimer) { clearInterval(autoSlideTimer); autoSlideTimer = null; } }
-
-        renderSlideContent(0);
-        const testimonySection = document.getElementById('testimoni');
-        if (testimonySection) {
-            testimonySection.addEventListener('mouseenter', () => { isHovered = true; stopAutoSlide(); });
-            testimonySection.addEventListener('mouseleave', () => { isHovered = false; startAutoSlide(); });
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        const box = entry.target.querySelector('.testimony-box');
-                        if (!box || isTransitioning) return;
-                        box.classList.toggle('is-hidden-state', !entry.isIntersecting);
-                    });
-                }, { threshold: 0.25 }).observe(testimonySection);
-            }
-        }
-        startAutoSlide();
     </script>
 </body>
 </html>
