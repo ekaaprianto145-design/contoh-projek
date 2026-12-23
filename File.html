@@ -4,29 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galeri Foto - PARADUTA SOLUSINDO</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary-color: #2b241d;
       --accent-color: #8b6f47;
       --gold-accent: #c5a059;
-      --header-bg: #f9f7f2;
+      --logo-navy: #1b2a6b;
+      --logo-red: #c8102e;
+      --header-bg: #ffffff;
       --cream-bg: #f7f4ef;
       --light-bg: #f4f1ec;
+      --surface-elevated: #fcfbf8;
       --text-dark: #2b241d;
       --text-muted: #665f57;
-      --border-gold: rgba(139, 111, 71, 0.35);
+      --border-gold: rgba(197, 160, 89, 0.42);
+      --border-soft: rgba(139, 111, 71, 0.24);
+      --shadow-soft: 0 12px 28px rgba(43, 36, 29, 0.1);
+      --shadow-card: 0 14px 32px rgba(43, 36, 29, 0.16);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-sans);
     }
 
     body {
-      background: radial-gradient(circle at top, #fcfbf8 0%, var(--cream-bg) 68%, var(--light-bg) 100%);
+      background:
+        radial-gradient(circle at 50% 0%, var(--surface-elevated) 0%, var(--cream-bg) 62%, var(--light-bg) 100%);
       color: var(--text-dark);
       min-height: 100vh;
       overflow: hidden;
@@ -40,31 +49,82 @@
     body.grid-mode {
       overflow-y: auto;
       justify-content: flex-start;
-      padding: 158px 18px 108px;
+      padding: 164px 18px 108px;
     }
 
-    /* Top Main Menu */
+    /* Top Main Menu - selaras dengan header halaman utama */
     .main-menu {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 18px 32px;
+      padding: 14px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      background: rgba(249, 247, 242, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(27, 42, 107, 0.1);
+      box-shadow: 0 4px 18px rgba(27, 42, 107, 0.05);
       transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .main-menu-left {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+      background: transparent;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--logo-red);
+      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-back:hover {
+      color: var(--logo-navy);
+      border-color: var(--logo-navy);
+      transform: translateX(-3px);
+    }
+
+    /* Logo Brand (ikon swirl biru-merah + teks 2 baris) */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      padding-left: 14px;
+      border-left: 1px solid rgba(43, 36, 29, 0.14);
+    }
+
+    .brand-logo-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.1px;
+      text-transform: uppercase;
+      color: var(--primary-color);
     }
 
     .main-nav {
@@ -81,9 +141,9 @@
       padding: 4px 0;
       color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 1.4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       cursor: pointer;
       position: relative;
@@ -98,14 +158,14 @@
       bottom: 0;
       width: 0;
       height: 1.5px;
-      background: var(--gold-accent);
+      background: linear-gradient(90deg, var(--logo-navy), var(--logo-red));
       transition: width 0.25s ease;
     }
 
     .main-nav button:hover,
     .main-nav button.is-active,
     .main-nav a:hover {
-      color: var(--accent-color);
+      color: var(--logo-navy);
     }
 
     .main-nav button.is-active::after,
@@ -126,28 +186,6 @@
       transform: translateY(10px);
     }
 
-    .btn-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 2px 7px;
-      background: transparent;
-      color: var(--primary-color);
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      border-bottom: 1.2px solid var(--accent-color);
-      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .btn-back:hover {
-      color: var(--accent-color);
-      border-color: var(--primary-color);
-      transform: translateX(-3px);
-    }
-
     .btn-wa {
       position: fixed;
       right: 26px;
@@ -156,18 +194,18 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background: var(--primary-color);
-      color: var(--gold-accent);
+      background: var(--logo-red);
+      color: #ffffff;
       text-decoration: none;
       display: grid;
       place-items: center;
-      box-shadow: 0 10px 24px rgba(43, 36, 29, 0.22);
-      border: 1px solid var(--border-gold);
+      box-shadow: 0 12px 26px rgba(200, 16, 46, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .btn-wa:hover {
-      background: var(--accent-color);
-      color: #f9f7f2;
+      background: var(--logo-navy);
+      color: #ffffff;
       transform: scale(1.06);
     }
 
@@ -199,12 +237,12 @@
 
     .center-title {
       position: fixed;
-      top: 78px;
+      top: 86px;
       left: 50%;
       z-index: 50;
       text-align: center;
       pointer-events: none;
-      padding: 4px 20px;
+      padding: 6px 24px;
       opacity: 0;
       transform: translate(-50%, 30px) scale(0.96);
       transition:
@@ -218,31 +256,41 @@
     }
 
     .center-eyebrow {
-      display: block;
-      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 3.2px;
       text-transform: uppercase;
       color: var(--accent-color);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .center-eyebrow::before,
+    .center-eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--border-gold);
     }
 
     .center-title h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.3rem, 2.5vw, 2.05rem);
-      font-weight: 400;
-      letter-spacing: 2px;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
-      line-height: 1.18;
+      line-height: 1.16;
       color: var(--primary-color);
     }
 
     .center-title p {
-      margin-top: 6px;
-      font-size: 0.76rem;
+      margin-top: 7px;
+      font-size: 0.75rem;
       font-weight: 400;
       color: var(--text-muted);
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
     }
 
     .carousel {
@@ -260,8 +308,8 @@
       border-radius: 0;
       overflow: hidden;
       background: #e9e2d7;
-      box-shadow: 0 14px 32px rgba(43, 36, 29, 0.16);
-      border: 1px solid rgba(197, 160, 89, 0.45);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-gold);
       cursor: pointer;
       opacity: 0;
       will-change: transform, opacity;
@@ -290,7 +338,6 @@
       box-shadow: 0 20px 40px rgba(43, 36, 29, 0.28);
     }
 
-    /* Mode persegi empat rapat 3 kolom */
     .rows-board {
       display: none;
       width: min(1320px, 100%);
@@ -319,7 +366,7 @@
       aspect-ratio: 16 / 10;
       border-radius: 0;
       overflow: hidden;
-      border: 1px solid rgba(197, 160, 89, 0.25);
+      border: 1px solid var(--border-soft);
       background: #e9e2d7;
       cursor: pointer;
       transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
@@ -327,7 +374,7 @@
 
     .row-card:hover {
       border-color: var(--gold-accent);
-      box-shadow: 0 12px 26px rgba(43, 36, 29, 0.16);
+      box-shadow: var(--shadow-soft);
     }
 
     .row-card img {
@@ -345,7 +392,8 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(22, 18, 15, 0.93);
+      background: rgba(24, 28, 42, 0.94);
+      backdrop-filter: blur(6px);
       z-index: 9999;
       display: none;
       align-items: center;
@@ -367,6 +415,17 @@
       gap: 14px;
     }
 
+    .lightbox-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
     .lightbox-stage {
       display: flex;
       align-items: center;
@@ -378,10 +437,10 @@
     .lightbox-content img#lightboxImg {
       display: block;
       max-width: min(84vw, 980px);
-      max-height: 68vh;
+      max-height: 66vh;
       border-radius: 0;
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      background: #1f1a15;
+      border: 1px solid var(--border-gold);
+      background: var(--primary-color);
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
     }
 
@@ -389,9 +448,9 @@
       width: 44px;
       height: 44px;
       border-radius: 0;
-      border: 1px solid rgba(197, 160, 89, 0.5);
-      background: rgba(249, 247, 242, 0.08);
-      color: #f9f7f2;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
       font-size: 1.1rem;
       cursor: pointer;
       flex-shrink: 0;
@@ -399,9 +458,9 @@
     }
 
     .lightbox-nav:hover {
-      background: var(--gold-accent);
-      color: var(--primary-color);
-      border-color: var(--gold-accent);
+      background: var(--logo-red);
+      color: #ffffff;
+      border-color: var(--logo-red);
     }
 
     .lightbox-note {
@@ -423,7 +482,7 @@
       height: 54px;
       object-fit: cover;
       border-radius: 0;
-      border: 1.5px solid rgba(197, 160, 89, 0.35);
+      border: 1.5px solid var(--border-gold);
       cursor: pointer;
       opacity: 0.72;
       transition: opacity 0.2s ease, border-color 0.2s ease;
@@ -438,19 +497,20 @@
     .lightbox-close {
       margin-top: 4px;
       padding: 11px 28px;
-      background: var(--gold-accent);
-      color: var(--primary-color);
+      background: var(--logo-red);
+      color: #ffffff;
       border: none;
       border-radius: 0;
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      transition: background 0.2s ease;
     }
 
     .lightbox-close:hover {
-      background: #f9f7f2;
+      background: var(--logo-navy);
     }
 
     .controls {
@@ -462,16 +522,16 @@
       gap: 10px;
       padding: 6px 10px;
       border-radius: 0;
-      background: rgba(249, 247, 242, 0.94);
-      border: 1px solid rgba(197, 160, 89, 0.38);
-      box-shadow: 0 12px 28px rgba(43, 36, 29, 0.1);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(27, 42, 107, 0.14);
+      box-shadow: var(--shadow-soft);
     }
 
     .btn-arrow-2d {
       width: 48px;
       height: 40px;
       border-radius: 0;
-      border: 1px solid rgba(139, 111, 71, 0.45);
+      border: 1px solid var(--border-soft);
       background: transparent;
       color: var(--primary-color);
       display: grid;
@@ -490,9 +550,9 @@
     }
 
     .btn-arrow-2d:hover {
-      background: var(--primary-color);
-      color: #f9f7f2;
-      border-color: var(--primary-color);
+      background: var(--logo-navy);
+      color: #ffffff;
+      border-color: var(--logo-navy);
     }
 
     body.grid-mode .controls .btn-arrow-2d {
@@ -503,7 +563,7 @@
       width: 42px;
       height: 40px;
       border-radius: 0;
-      border: 1px solid rgba(139, 111, 71, 0.45);
+      border: 1px solid var(--border-soft);
       background: transparent;
       color: var(--primary-color);
       display: grid;
@@ -513,9 +573,9 @@
 
     .btn-grid-dots:hover,
     body.grid-mode .btn-grid-dots {
-      background: var(--primary-color);
-      color: var(--gold-accent);
-      border-color: var(--primary-color);
+      background: var(--logo-navy);
+      color: #ffffff;
+      border-color: var(--logo-navy);
     }
 
     .btn-grid-dots svg {
@@ -526,8 +586,23 @@
 
     @media (max-width: 768px) {
       .main-menu {
-        padding: 14px 16px;
+        padding: 12px 16px;
         flex-wrap: wrap;
+      }
+
+      .brand-logo {
+        padding-left: 10px;
+        gap: 8px;
+      }
+
+      .brand-logo-mark {
+        width: 28px;
+        height: 28px;
+      }
+
+      .brand-logo-text {
+        font-size: 0.62rem;
+        letter-spacing: 1.5px;
       }
 
       .main-nav {
@@ -536,16 +611,16 @@
 
       .main-nav button,
       .main-nav a {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         letter-spacing: 1px;
       }
 
       body.grid-mode {
-        padding: 176px 12px 98px;
+        padding: 184px 12px 98px;
       }
 
       .btn-back {
-        font-size: 0.74rem;
+        font-size: 0.7rem;
         letter-spacing: 1px;
       }
 
@@ -555,8 +630,13 @@
       }
 
       .center-title {
-        top: 106px;
+        top: 112px;
         max-width: 92vw;
+      }
+
+      .center-eyebrow::before,
+      .center-eyebrow::after {
+        width: 12px;
       }
 
       .photo-row-track {
@@ -588,6 +668,17 @@
   <header class="main-menu" aria-label="Menu Utama">
     <div class="main-menu-left">
       <a href="index.html" class="btn-back">&#8592; Kembali</a>
+      <a href="index.html" class="brand-logo" aria-label="Beranda PARADUTA SOLUSINDO">
+        <svg class="brand-logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="8" cy="12" r="4.2" fill="#c8102e"/>
+          <path d="M18 39c6-12 7-24 20-32-5 12-5 22-14 32-3 3.4-6.5 4.2-10 2.5z" fill="#1b2a6b"/>
+          <path d="M13 33c7-10 9-20 21-27-5 9-6 17-13 26-2.8 3.5-6 4.5-9.5 2.8z" fill="#c8102e"/>
+        </svg>
+        <span class="brand-logo-text">
+          <span>PARADUTA</span>
+          <span>SOLUSINDO</span>
+        </span>
+      </a>
     </div>
     <nav class="main-nav">
       <button type="button" id="menuCarousel" class="is-active" onclick="setViewMode('carousel')">Carousel 3D</button>
@@ -650,6 +741,14 @@
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-content" onclick="event.stopPropagation()">
+      <div class="lightbox-brand">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="8" cy="12" r="4.2" fill="#c8102e"/>
+          <path d="M18 39c6-12 7-24 20-32-5 12-5 22-14 32-3 3.4-6.5 4.2-10 2.5z" fill="#4f6be8"/>
+          <path d="M13 33c7-10 9-20 21-27-5 9-6 17-13 26-2.8 3.5-6 4.5-9.5 2.8z" fill="#c8102e"/>
+        </svg>
+        <span>Paraduta Solusindo &bull; Galeri</span>
+      </div>
       <div class="lightbox-stage">
         <button type="button" class="lightbox-nav" aria-label="Foto Sebelumnya" onclick="stepLightbox(-1)">&#8592;</button>
         <img id="lightboxImg" src="" alt="Foto Diperbesar">
