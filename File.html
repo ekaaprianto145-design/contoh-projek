@@ -10,6 +10,7 @@
       --primary-color: #2b241d;
       --accent-color: #8b6f47;
       --gold-accent: #c5a059;
+      --gold-bright: #e6c67a;
       --logo-navy: #1b2a6b;
       --logo-red: #c8102e;
       --header-bg: #ffffff;
@@ -49,10 +50,10 @@
     body.grid-mode {
       overflow-y: auto;
       justify-content: flex-start;
-      padding: 164px 18px 108px;
+      padding: 204px 18px 108px;
     }
 
-    /* Top Main Menu - selaras dengan header halaman utama */
+    /* Top Main Menu */
     .main-menu {
       position: fixed;
       top: 0;
@@ -97,25 +98,6 @@
       color: var(--logo-navy);
       border-color: var(--logo-navy);
       transform: translateX(-3px);
-    }
-
-    /* Logo Brand (disamakan dengan index.html) */
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      padding-left: 14px;
-      border-left: 1px solid rgba(43, 36, 29, 0.14);
-      flex-shrink: 0;
-    }
-
-    .logo-img {
-      height: 48px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-      flex-shrink: 0;
-      filter: brightness(1.06) contrast(1.08) saturate(1.15);
     }
 
     .main-nav {
@@ -226,12 +208,18 @@
       display: none;
     }
 
+    /* Judul Tengah + Logo Menyala Mewah */
     .center-title {
       position: fixed;
-      top: 86px;
+      top: 78px;
       left: 50%;
       z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      width: max-content;
+      max-width: 92vw;
       pointer-events: none;
       padding: 6px 24px;
       opacity: 0;
@@ -244,6 +232,82 @@
     .center-title.revealed {
       opacity: 1;
       transform: translate(-50%, 0) scale(1);
+    }
+
+    .center-logo-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 8px 16px;
+      margin-bottom: 6px;
+      border-radius: 999px;
+    }
+
+    .center-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      background: radial-gradient(
+        circle,
+        rgba(230, 198, 122, 0.55) 0%,
+        rgba(200, 16, 46, 0.16) 48%,
+        transparent 75%
+      );
+      filter: blur(10px);
+      z-index: 0;
+      animation: logoHaloPulse 3.2s ease-in-out infinite;
+    }
+
+    .logo-img {
+      position: relative;
+      z-index: 1;
+      height: 54px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      flex-shrink: 0;
+      animation: logoGlowPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes logoGlowPulse {
+      0%, 100% {
+        filter:
+          brightness(1.08)
+          contrast(1.1)
+          saturate(1.2)
+          drop-shadow(0 0 6px rgba(197, 160, 89, 0.35))
+          drop-shadow(0 0 12px rgba(27, 42, 107, 0.14));
+        transform: scale(1);
+      }
+      50% {
+        filter:
+          brightness(1.24)
+          contrast(1.15)
+          saturate(1.32)
+          drop-shadow(0 0 14px rgba(230, 198, 122, 0.9))
+          drop-shadow(0 0 24px rgba(200, 16, 46, 0.35));
+        transform: scale(1.035);
+      }
+    }
+
+    @keyframes logoHaloPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.94);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.12);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .center-logo-wrap::before,
+      .logo-img {
+        animation: none;
+      }
     }
 
     .center-eyebrow {
@@ -274,6 +338,7 @@
       text-transform: uppercase;
       line-height: 1.16;
       color: var(--primary-color);
+      text-shadow: 0 0 18px rgba(197, 160, 89, 0.25);
     }
 
     .center-title p {
@@ -409,12 +474,19 @@
     .lightbox-brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 2.4px;
       text-transform: uppercase;
       color: #ffffff;
+    }
+
+    .lightbox-brand img {
+      height: 24px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(230, 198, 122, 0.75));
     }
 
     .lightbox-stage {
@@ -581,14 +653,6 @@
         flex-wrap: wrap;
       }
 
-      .brand-logo {
-        padding-left: 10px;
-      }
-
-      .logo-img {
-        height: 36px;
-      }
-
       .main-nav {
         gap: 14px;
       }
@@ -600,7 +664,7 @@
       }
 
       body.grid-mode {
-        padding: 184px 12px 98px;
+        padding: 218px 12px 98px;
       }
 
       .btn-back {
@@ -614,8 +678,11 @@
       }
 
       .center-title {
-        top: 112px;
-        max-width: 92vw;
+        top: 104px;
+      }
+
+      .logo-img {
+        height: 42px;
       }
 
       .center-eyebrow::before,
@@ -652,8 +719,6 @@
   <header class="main-menu" aria-label="Menu Utama">
     <div class="main-menu-left">
       <a href="index.html" class="btn-back">&#8592; Kembali</a>
-      <a href="index.html" class="brand-logo" aria-label="Beranda PARADUTA SOLUSINDO">
-      </a>
     </div>
     <nav class="main-nav">
       <button type="button" id="menuCarousel" class="is-active" onclick="setViewMode('carousel')">Carousel 3D</button>
@@ -665,7 +730,9 @@
   </header>
 
   <div class="center-title" id="centerTitle">
-    <span></span><img src="LOGO_1.png" alt="PARADUTA SOLUSINDO" class="logo-img"></span>
+    <div class="center-logo-wrap">
+      <img src="LOGO_1.png" alt="PARADUTA SOLUSINDO" class="logo-img">
+    </div>
     <span class="center-eyebrow">Curated Residences</span>
     <h1>PARADUTA SOLUSINDO</h1>
     <p id="hintText">Geser foto &bull; Tahan mouse ~0,7 detik di foto untuk melebarkan</p>
@@ -718,7 +785,7 @@
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-content" onclick="event.stopPropagation()">
       <div class="lightbox-brand">
-        <img src="logo.jpeg" alt="PARADUTA SOLUSINDO" style="height: 22px; width: auto; display: block;">
+        <img src="LOGO_1.png" alt="PARADUTA SOLUSINDO">
         <span>Paraduta Solusindo &bull; Galeri</span>
       </div>
       <div class="lightbox-stage">
