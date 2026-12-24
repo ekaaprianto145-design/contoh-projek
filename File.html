@@ -371,14 +371,18 @@
       z-index: 10;
     }
 
+    /* Pembatas kartu di Carousel 3D */
     .carousel-item {
       position: absolute;
       inset: 0;
+      padding: 5px;
       border-radius: 0;
       overflow: hidden;
-      background: #e9e2d7;
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-gold);
+      background: rgba(252, 251, 248, 0.96);
+      box-shadow:
+        0 14px 32px rgba(43, 36, 29, 0.18),
+        inset 0 0 0 1px rgba(27, 42, 107, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.68);
       cursor: pointer;
       opacity: 0;
       will-change: transform, opacity;
@@ -411,7 +415,7 @@
       display: none;
       width: min(1320px, 100%);
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       z-index: 10;
     }
 
@@ -423,20 +427,22 @@
       display: block;
     }
 
+    /* Pembatas di Grid 3 Kolom */
     .photo-row-track {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(8px, 1.2vw, 12px);
+      gap: clamp(14px, 1.8vw, 24px);
     }
 
     .row-card {
       position: relative;
       width: 100%;
+      padding: 6px;
       aspect-ratio: 16 / 10;
       border-radius: 0;
       overflow: hidden;
-      border: 1px solid var(--border-soft);
-      background: #e9e2d7;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      background: #fcfbf8;
       cursor: pointer;
       transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
@@ -564,9 +570,10 @@
       scrollbar-color: var(--gold-accent) rgba(255, 255, 255, 0.12);
     }
 
+    /* Pembatas di strip thumbnail Lightbox */
     .lightbox-thumbs {
       display: flex;
-      gap: 6px;
+      gap: 12px;
       justify-content: flex-start;
       width: max-content;
       min-width: 100%;
@@ -575,6 +582,8 @@
     .lightbox-thumb {
       width: clamp(58px, 11vw, 76px);
       height: clamp(38px, 7.2vw, 50px);
+      padding: 2px;
+      background: rgba(252, 251, 248, 0.92);
       object-fit: cover;
       flex-shrink: 0;
       border-radius: 0;
@@ -714,7 +723,7 @@
 
       .photo-row-track {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 12px;
       }
 
       .btn-wa {
@@ -959,13 +968,19 @@
       imgEl.src = resolvedPhotos[index] || original;
     }
 
+    /* Radius otomatis melebar setiap jumlah foto bertambah */
     function getRadius() {
       const total = Math.max(photos.length, 1);
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const minSide = Math.min(w, h);
-      const base = w <= 640 ? 220 : w <= 900 ? 310 : Math.min(480, Math.max(360, minSide * 0.56));
-      return Math.max(base, total * (w <= 640 ? 18 : 26));
+      const cardEl = carousel.querySelector('.carousel-item');
+      const cardWidth = cardEl
+        ? cardEl.getBoundingClientRect().width
+        : (w <= 640 ? 122 : w <= 900 ? 146 : 185);
+      const gapPx = w <= 640 ? 18 : 28;
+      const circumferenceRadius = (total * (cardWidth + gapPx)) / (2 * Math.PI);
+      const minRadius = w <= 640 ? 220 : w <= 900 ? 310 : Math.min(480, Math.max(360, Math.min(w, h) * 0.56));
+      return Math.max(minRadius, circumferenceRadius);
     }
 
     function getCircleTransform(index, total, radius) {
