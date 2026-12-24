@@ -99,32 +99,23 @@
       transform: translateX(-3px);
     }
 
-    /* Logo Brand (ikon swirl biru-merah + teks 2 baris) */
+    /* Logo Brand (disamakan dengan index.html) */
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
       text-decoration: none;
       padding-left: 14px;
       border-left: 1px solid rgba(43, 36, 29, 0.14);
-    }
-
-    .brand-logo-mark {
-      width: 34px;
-      height: 34px;
       flex-shrink: 0;
-      display: block;
     }
 
-    .brand-logo-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.12;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 2.1px;
-      text-transform: uppercase;
-      color: var(--primary-color);
+    .logo-img {
+      height: 48px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: brightness(1.06) contrast(1.08) saturate(1.15);
     }
 
     .main-nav {
@@ -592,17 +583,10 @@
 
       .brand-logo {
         padding-left: 10px;
-        gap: 8px;
       }
 
-      .brand-logo-mark {
-        width: 28px;
-        height: 28px;
-      }
-
-      .brand-logo-text {
-        font-size: 0.62rem;
-        letter-spacing: 1.5px;
+      .logo-img {
+        height: 36px;
       }
 
       .main-nav {
@@ -669,15 +653,7 @@
     <div class="main-menu-left">
       <a href="index.html" class="btn-back">&#8592; Kembali</a>
       <a href="index.html" class="brand-logo" aria-label="Beranda PARADUTA SOLUSINDO">
-        <svg class="brand-logo-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="8" cy="12" r="4.2" fill="#c8102e"/>
-          <path d="M18 39c6-12 7-24 20-32-5 12-5 22-14 32-3 3.4-6.5 4.2-10 2.5z" fill="#1b2a6b"/>
-          <path d="M13 33c7-10 9-20 21-27-5 9-6 17-13 26-2.8 3.5-6 4.5-9.5 2.8z" fill="#c8102e"/>
-        </svg>
-        <span class="brand-logo-text">
-          <span>PARADUTA</span>
-          <span>SOLUSINDO</span>
-        </span>
+        <img src="logo.jpeg" alt="PARADUTA SOLUSINDO" class="logo-img">
       </a>
     </div>
     <nav class="main-nav">
@@ -742,11 +718,7 @@
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-content" onclick="event.stopPropagation()">
       <div class="lightbox-brand">
-        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="8" cy="12" r="4.2" fill="#c8102e"/>
-          <path d="M18 39c6-12 7-24 20-32-5 12-5 22-14 32-3 3.4-6.5 4.2-10 2.5z" fill="#4f6be8"/>
-          <path d="M13 33c7-10 9-20 21-27-5 9-6 17-13 26-2.8 3.5-6 4.5-9.5 2.8z" fill="#c8102e"/>
-        </svg>
+        <img src="logo.jpeg" alt="PARADUTA SOLUSINDO" style="height: 22px; width: auto; display: block;">
         <span>Paraduta Solusindo &bull; Galeri</span>
       </div>
       <div class="lightbox-stage">
