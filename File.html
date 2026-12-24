@@ -26,7 +26,6 @@
       --font-display: 'Playfair Display', Georgia, serif;
       --font-sans: 'Montserrat', sans-serif;
       --header-offset: 76px;
-      --carousel-radius: 375px;
       --card-w: 185px;
       --card-h: 126px;
     }
@@ -459,7 +458,7 @@
       transform: scale(1.04);
     }
 
-    /* Lightbox responsif di semua orientasi */
+    /* Lightbox responsif + strip thumbnail sesuai jumlah foto */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -484,7 +483,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(8px, 1.6vh, 14px);
+      gap: clamp(8px, 1.4vh, 12px);
     }
 
     .lightbox-brand {
@@ -505,6 +504,12 @@
       filter: drop-shadow(0 0 8px rgba(230, 198, 122, 0.75));
     }
 
+    .lightbox-counter {
+      color: var(--gold-bright);
+      font-size: 0.7rem;
+      letter-spacing: 1.4px;
+    }
+
     .lightbox-stage {
       display: flex;
       align-items: center;
@@ -517,7 +522,7 @@
       display: block;
       width: auto;
       max-width: min(76vw, 940px);
-      max-height: min(60dvh, 660px);
+      max-height: min(56dvh, 620px);
       object-fit: contain;
       border-radius: 0;
       border: 1px solid var(--border-gold);
@@ -551,28 +556,39 @@
       min-height: 16px;
     }
 
+    .lightbox-thumbs-wrap {
+      width: min(92vw, 980px);
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-accent) rgba(255, 255, 255, 0.12);
+    }
+
     .lightbox-thumbs {
       display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-start;
+      width: max-content;
+      min-width: 100%;
     }
 
     .lightbox-thumb {
-      width: clamp(64px, 14vw, 88px);
-      height: clamp(42px, 9vw, 56px);
+      width: clamp(58px, 11vw, 76px);
+      height: clamp(38px, 7.2vw, 50px);
       object-fit: cover;
+      flex-shrink: 0;
       border-radius: 0;
       border: 1.5px solid var(--border-gold);
       cursor: pointer;
-      opacity: 0.72;
-      transition: opacity 0.2s ease, border-color 0.2s ease;
+      opacity: 0.65;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .lightbox-thumb:hover,
     .lightbox-thumb.active {
       opacity: 1;
-      border-color: var(--gold-accent);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
     }
 
     .lightbox-close {
@@ -670,7 +686,6 @@
       fill: currentColor;
     }
 
-    /* Tablet & HP */
     @media (max-width: 900px) {
       :root {
         --header-offset: 88px;
@@ -712,7 +727,6 @@
       }
     }
 
-    /* Layar pendek / landscape HP */
     @media (max-height: 540px) {
       :root {
         --header-offset: 56px;
@@ -808,6 +822,7 @@
       <div class="lightbox-brand">
         <img src="LOGO_1.png" alt="PARADUTA SOLUSINDO">
         <span>Paraduta Solusindo &bull; Galeri</span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
       </div>
       <div class="lightbox-stage">
         <button type="button" class="lightbox-nav" aria-label="Foto Sebelumnya" onclick="stepLightbox(-1)">&#8592;</button>
@@ -815,18 +830,20 @@
         <button type="button" class="lightbox-nav" aria-label="Foto Berikutnya" onclick="stepLightbox(1)">&#8594;</button>
       </div>
       <div class="lightbox-note" id="lightboxNote"></div>
-      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+      <div class="lightbox-thumbs-wrap" id="lightboxThumbsWrap">
+        <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+      </div>
       <button type="button" class="lightbox-close" onclick="closeLightbox()">Tutup Foto</button>
     </div>
   </div>
 
   <script>
     const photos = [
-      'images.jpg
-      'images(1)
-      'images(2).jpg
-      'images(3).jpg
-      'images (5).jpg
+      'images.jpg',
+      'images(1).jpg',
+      'images(2).jpg',
+      'images(3).jpg',
+      'images (5).jpg',
       'images (6).jpg',
       'images (7).jpg',
       'images (8).jpg',
@@ -835,16 +852,16 @@
       'images (11).jpg',
       'images (12).jpg',
       'images (13).jpg',
-      'images (16).jpg
-      'images (17).jpg
-      'images (18).jpg
-      'images (19).jpg
-      'images (20).jpg
-      'emages_21.jpeg
-      'emages_22.jpeg
-      'emages_23.jpeg
-      'emages_24.jpeg
-      'images (14).jpg' 
+      'images (16).jpg',
+      'images (17).jpg',
+      'images (18).jpg',
+      'images (19).jpg',
+      'images (20).jpg',
+      'emages_21.jpeg',
+      'emages_22.jpeg',
+      'emages_23.jpeg',
+      'emages_24.jpeg',
+      'images (14).jpg'
     ];
 
     const AUTO_EXPAND_DELAY = 650;
@@ -859,7 +876,9 @@
     const hintText = document.getElementById('hintText');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
     const lightboxNote = document.getElementById('lightboxNote');
+    const lightboxThumbsWrap = document.getElementById('lightboxThumbsWrap');
     const lightboxThumbs = document.getElementById('lightboxThumbs');
     const menuCarousel = document.getElementById('menuCarousel');
     const menuGrid = document.getElementById('menuGrid');
@@ -874,6 +893,7 @@
     let startX = 0;
     let dragDistance = 0;
     let isDragging = false;
+    let thumbEls = [];
 
     function syncMenuState() {
       const isGrid = document.body.classList.contains('grid-mode');
@@ -917,18 +937,23 @@
 
     function attachSafeImage(imgEl, index) {
       const original = photos[index];
-      let triedEncoded = false;
+      let stage = 0;
 
       imgEl.addEventListener('error', () => {
-        if (!triedEncoded) {
-          triedEncoded = true;
+        if (stage === 0) {
+          stage = 1;
           imgEl.src = encodePhotoSrc(original);
           return;
         }
-        brokenFlags[index] = true;
-        const fallback = findWorkingFallback(index);
-        resolvedPhotos[index] = fallback;
-        imgEl.src = fallback;
+        if (stage === 1) {
+          stage = 2;
+          brokenFlags[index] = true;
+          const fallback = findWorkingFallback(index);
+          if (fallback && fallback !== original) {
+            resolvedPhotos[index] = fallback;
+            imgEl.src = fallback;
+          }
+        }
       });
 
       imgEl.src = resolvedPhotos[index] || original;
@@ -939,8 +964,8 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       const minSide = Math.min(w, h);
-      const base = w <= 640 ? 185 : w <= 900 ? 255 : Math.min(375, Math.max(290, minSide * 0.45));
-      return Math.max(base, total * (w <= 640 ? 23 : 34));
+      const base = w <= 640 ? 220 : w <= 900 ? 310 : Math.min(480, Math.max(360, minSide * 0.56));
+      return Math.max(base, total * (w <= 640 ? 18 : 26));
     }
 
     function getCircleTransform(index, total, radius) {
@@ -1037,8 +1062,8 @@
 
       if (!hasPlayedSnakeIntro) {
         const items = [...carousel.querySelectorAll('.carousel-item')];
-        const stepDelay = 110;
-        const itemDuration = 1100;
+        const stepDelay = 60;
+        const itemDuration = 950;
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -1058,7 +1083,7 @@
 
             setTimeout(() => {
               centerTitle.classList.add('revealed');
-            }, 500);
+            }, 450);
 
             hasPlayedSnakeIntro = true;
           });
@@ -1113,10 +1138,42 @@
       setViewMode(nextMode);
     }
 
+    function buildThumbsOnce() {
+      if (thumbEls.length === photos.length) return;
+      lightboxThumbs.innerHTML = '';
+      thumbEls = photos.map((_, idx) => {
+        const thumb = document.createElement('img');
+        thumb.alt = `Foto ${idx + 1}`;
+        thumb.className = 'lightbox-thumb';
+        attachSafeImage(thumb, idx);
+        thumb.addEventListener('click', () => {
+          rotateToIndex(idx);
+          setLightboxPhoto(idx);
+        });
+        lightboxThumbs.appendChild(thumb);
+        return thumb;
+      });
+    }
+
+    function syncThumbState(idx) {
+      thumbEls.forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+      const activeThumb = thumbEls[idx];
+      if (activeThumb && lightboxThumbsWrap) {
+        const targetScroll = activeThumb.offsetLeft - (lightboxThumbsWrap.clientWidth - activeThumb.clientWidth) / 2;
+        lightboxThumbsWrap.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+      }
+    }
+
     function setLightboxPhoto(index) {
       const total = photos.length;
+      if (!total) return;
       activeIndex = ((index % total) + total) % total;
       lightboxNote.textContent = '';
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `(${activeIndex + 1} / ${total})`;
+      }
 
       const original = photos[activeIndex];
       const currentCandidate = resolvedPhotos[activeIndex] || original;
@@ -1141,32 +1198,14 @@
         lightboxNote.textContent = `File "${original}" tidak ditemukan di server, menampilkan foto cadangan.`;
       };
       probe.src = currentCandidate;
-    }
 
-    function renderThumbs(centerIdx) {
-      const total = photos.length;
-      lightboxThumbs.innerHTML = '';
-      const count = Math.min(3, total);
-
-      for (let i = 0; i < count; i++) {
-        const idx = (centerIdx + i) % total;
-        const thumb = document.createElement('img');
-        thumb.alt = `Foto ${idx + 1}`;
-        thumb.className = 'lightbox-thumb' + (idx === activeIndex ? ' active' : '');
-        attachSafeImage(thumb, idx);
-        thumb.addEventListener('click', () => {
-          setLightboxPhoto(idx);
-          rotateToIndex(idx);
-          renderThumbs(idx);
-        });
-        lightboxThumbs.appendChild(thumb);
-      }
+      syncThumbState(activeIndex);
     }
 
     function openLightbox(index) {
       if (!photos.length) return;
+      buildThumbsOnce();
       setLightboxPhoto(index);
-      renderThumbs(activeIndex);
       lightbox.classList.add('active');
     }
 
@@ -1175,7 +1214,6 @@
       const nextIdx = (activeIndex + delta + photos.length) % photos.length;
       rotateBy(delta);
       setLightboxPhoto(nextIdx);
-      renderThumbs(nextIdx);
     }
 
     function closeLightbox(e) {
