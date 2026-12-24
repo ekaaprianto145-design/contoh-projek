@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Galeri Foto - PARADUTA SOLUSINDO</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
@@ -25,6 +25,10 @@
       --shadow-card: 0 14px 32px rgba(43, 36, 29, 0.16);
       --font-display: 'Playfair Display', Georgia, serif;
       --font-sans: 'Montserrat', sans-serif;
+      --header-offset: 76px;
+      --carousel-radius: 375px;
+      --card-w: 185px;
+      --card-h: 126px;
     }
 
     * {
@@ -34,23 +38,28 @@
       font-family: var(--font-sans);
     }
 
+    html, body {
+      max-width: 100%;
+    }
+
     body {
       background:
         radial-gradient(circle at 50% 0%, var(--surface-elevated) 0%, var(--cream-bg) 62%, var(--light-bg) 100%);
       color: var(--text-dark);
-      min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body.grid-mode {
       overflow-y: auto;
       justify-content: flex-start;
-      padding: 204px 18px 108px;
+      padding: calc(var(--header-offset) + 132px) clamp(12px, 3vw, 28px) 108px;
     }
 
     /* Top Main Menu */
@@ -60,11 +69,11 @@
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 14px 32px;
+      padding: 12px clamp(12px, 3vw, 32px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(27, 42, 107, 0.1);
@@ -75,7 +84,7 @@
     .main-menu-left {
       display: flex;
       align-items: center;
-      gap: 18px;
+      flex-shrink: 0;
     }
 
     .btn-back {
@@ -86,11 +95,12 @@
       background: transparent;
       color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.74rem;
+      font-size: clamp(0.68rem, 1.4vw, 0.76rem);
       font-weight: 600;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       border-bottom: 1.5px solid var(--logo-red);
+      white-space: nowrap;
       transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
@@ -103,7 +113,8 @@
     .main-nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      justify-content: flex-end;
+      gap: clamp(10px, 2vw, 24px);
       flex-wrap: wrap;
     }
 
@@ -114,12 +125,13 @@
       padding: 4px 0;
       color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.74rem;
+      font-size: clamp(0.64rem, 1.3vw, 0.74rem);
       font-weight: 600;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       cursor: pointer;
       position: relative;
+      white-space: nowrap;
       transition: color 0.25s ease;
     }
 
@@ -161,11 +173,11 @@
 
     .btn-wa {
       position: fixed;
-      right: 26px;
-      bottom: 28px;
+      right: clamp(14px, 2.5vw, 26px);
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
       z-index: 120;
-      width: 52px;
-      height: 52px;
+      width: clamp(44px, 6vw, 52px);
+      height: clamp(44px, 6vw, 52px);
       border-radius: 50%;
       background: var(--logo-red);
       color: #ffffff;
@@ -183,21 +195,22 @@
     }
 
     .btn-wa svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
     }
 
     .scene {
       position: relative;
-      width: 100vw;
-      height: 100vh;
-      perspective: 1400px;
+      width: 100%;
+      height: 100dvh;
+      perspective: clamp(950px, 120vw, 1500px);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
       touch-action: pan-y;
+      overflow: hidden;
     }
 
     .scene:active {
@@ -211,19 +224,18 @@
     /* Judul Tengah + Logo Menyala Mewah */
     .center-title {
       position: fixed;
-      top: 78px;
+      top: calc(var(--header-offset) + 8px);
       left: 50%;
       z-index: 50;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      width: max-content;
-      max-width: 92vw;
+      width: min(94vw, 680px);
       pointer-events: none;
-      padding: 6px 24px;
+      padding: 4px 14px;
       opacity: 0;
-      transform: translate(-50%, 30px) scale(0.96);
+      transform: translate(-50%, 24px) scale(0.96);
       transition:
         transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.85s ease;
@@ -238,8 +250,8 @@
       position: relative;
       display: grid;
       place-items: center;
-      padding: 8px 16px;
-      margin-bottom: 6px;
+      padding: 4px 14px;
+      margin-bottom: 4px;
       border-radius: 999px;
     }
 
@@ -250,7 +262,7 @@
       border-radius: 999px;
       background: radial-gradient(
         circle,
-        rgba(230, 198, 122, 0.55) 0%,
+        rgba(230, 198, 122, 0.58) 0%,
         rgba(200, 16, 46, 0.16) 48%,
         transparent 75%
       );
@@ -262,8 +274,9 @@
     .logo-img {
       position: relative;
       z-index: 1;
-      height: 54px;
+      height: clamp(38px, 6.2vw, 56px);
       width: auto;
+      max-width: 180px;
       display: block;
       margin: 0 auto;
       object-fit: contain;
@@ -313,46 +326,47 @@
     .center-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.68rem;
+      gap: 8px;
+      font-size: clamp(0.58rem, 1.2vw, 0.68rem);
       font-weight: 600;
-      letter-spacing: 3.2px;
+      letter-spacing: clamp(1.8px, 0.5vw, 3.2px);
       text-transform: uppercase;
       color: var(--accent-color);
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .center-eyebrow::before,
     .center-eyebrow::after {
       content: "";
-      width: 22px;
+      width: clamp(12px, 2.5vw, 24px);
       height: 1px;
       background: var(--border-gold);
     }
 
     .center-title h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+      font-size: clamp(1.05rem, 3.2vw, 2.1rem);
       font-weight: 500;
-      letter-spacing: 2.4px;
+      letter-spacing: clamp(1.2px, 0.35vw, 2.4px);
       text-transform: uppercase;
-      line-height: 1.16;
+      line-height: 1.15;
       color: var(--primary-color);
       text-shadow: 0 0 18px rgba(197, 160, 89, 0.25);
     }
 
     .center-title p {
-      margin-top: 7px;
-      font-size: 0.75rem;
+      margin-top: 5px;
+      font-size: clamp(0.64rem, 1.5vw, 0.76rem);
       font-weight: 400;
       color: var(--text-muted);
-      letter-spacing: 0.7px;
+      letter-spacing: 0.5px;
     }
 
     .carousel {
       position: relative;
-      width: 175px;
-      height: 120px;
+      width: var(--card-w);
+      height: var(--card-h);
+      margin-top: clamp(46px, 9vh, 84px);
       transform-style: preserve-3d;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 10;
@@ -413,7 +427,7 @@
     .photo-row-track {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: clamp(8px, 1.2vw, 12px);
     }
 
     .row-card {
@@ -445,6 +459,7 @@
       transform: scale(1.04);
     }
 
+    /* Lightbox responsif di semua orientasi */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -454,7 +469,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: clamp(12px, 3vw, 24px);
+      overflow-y: auto;
     }
 
     .lightbox.active {
@@ -463,29 +479,29 @@
 
     .lightbox-content {
       position: relative;
-      max-width: 92vw;
-      max-height: 90vh;
+      width: min(96vw, 1080px);
+      max-height: 96dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: clamp(8px, 1.6vh, 14px);
     }
 
     .lightbox-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.72rem;
+      gap: 9px;
+      font-size: clamp(0.64rem, 1.4vw, 0.74rem);
       font-weight: 600;
-      letter-spacing: 2.4px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: #ffffff;
+      text-align: center;
     }
 
     .lightbox-brand img {
-      height: 24px;
+      height: 22px;
       width: auto;
-      display: block;
       filter: drop-shadow(0 0 8px rgba(230, 198, 122, 0.75));
     }
 
@@ -493,14 +509,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      max-width: 100%;
+      gap: clamp(6px, 1.5vw, 14px);
+      width: 100%;
     }
 
     .lightbox-content img#lightboxImg {
       display: block;
-      max-width: min(84vw, 980px);
-      max-height: 66vh;
+      width: auto;
+      max-width: min(76vw, 940px);
+      max-height: min(60dvh, 660px);
+      object-fit: contain;
       border-radius: 0;
       border: 1px solid var(--border-gold);
       background: var(--primary-color);
@@ -508,13 +526,13 @@
     }
 
     .lightbox-nav {
-      width: 44px;
-      height: 44px;
+      width: clamp(36px, 6vw, 46px);
+      height: clamp(36px, 6vw, 46px);
       border-radius: 0;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
       flex-shrink: 0;
       transition: background 0.2s ease, color 0.2s ease;
@@ -527,22 +545,22 @@
     }
 
     .lightbox-note {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: #e2cfa2;
       text-align: center;
-      min-height: 18px;
+      min-height: 16px;
     }
 
     .lightbox-thumbs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .lightbox-thumb {
-      width: 84px;
-      height: 54px;
+      width: clamp(64px, 14vw, 88px);
+      height: clamp(42px, 9vw, 56px);
       object-fit: cover;
       border-radius: 0;
       border: 1.5px solid var(--border-gold);
@@ -558,8 +576,7 @@
     }
 
     .lightbox-close {
-      margin-top: 4px;
-      padding: 11px 28px;
+      padding: 10px 24px;
       background: var(--logo-red);
       color: #ffffff;
       border: none;
@@ -568,7 +585,7 @@
       letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       transition: background 0.2s ease;
     }
 
@@ -578,11 +595,13 @@
 
     .controls {
       position: fixed;
-      bottom: 28px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 6px 10px;
       border-radius: 0;
       background: rgba(255, 255, 255, 0.96);
@@ -590,9 +609,13 @@
       box-shadow: var(--shadow-soft);
     }
 
+    body.is-entering .controls {
+      transform: translate(-50%, 10px);
+    }
+
     .btn-arrow-2d {
-      width: 48px;
-      height: 40px;
+      width: 44px;
+      height: 38px;
       border-radius: 0;
       border: 1px solid var(--border-soft);
       background: transparent;
@@ -603,8 +626,8 @@
     }
 
     .btn-arrow-2d svg {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
       stroke-width: 2;
       fill: none;
@@ -623,8 +646,8 @@
     }
 
     .btn-grid-dots {
-      width: 42px;
-      height: 40px;
+      width: 40px;
+      height: 38px;
       border-radius: 0;
       border: 1px solid var(--border-soft);
       background: transparent;
@@ -647,47 +670,31 @@
       fill: currentColor;
     }
 
-    @media (max-width: 768px) {
+    /* Tablet & HP */
+    @media (max-width: 900px) {
+      :root {
+        --header-offset: 88px;
+        --card-w: 146px;
+        --card-h: 100px;
+      }
+
       .main-menu {
-        padding: 12px 16px;
         flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
       }
 
       .main-nav {
-        gap: 14px;
+        justify-content: center;
+        gap: 8px 12px;
       }
+    }
 
-      .main-nav button,
-      .main-nav a {
-        font-size: 0.68rem;
-        letter-spacing: 1px;
-      }
-
-      body.grid-mode {
-        padding: 218px 12px 98px;
-      }
-
-      .btn-back {
-        font-size: 0.7rem;
-        letter-spacing: 1px;
-      }
-
-      .carousel {
-        width: 145px;
-        height: 100px;
-      }
-
-      .center-title {
-        top: 104px;
-      }
-
-      .logo-img {
-        height: 42px;
-      }
-
-      .center-eyebrow::before,
-      .center-eyebrow::after {
-        width: 12px;
+    @media (max-width: 640px) {
+      :root {
+        --header-offset: 96px;
+        --card-w: 122px;
+        --card-h: 84px;
       }
 
       .photo-row-track {
@@ -696,20 +703,34 @@
       }
 
       .btn-wa {
-        right: 16px;
-        bottom: 24px;
-        width: 46px;
-        height: 46px;
+        right: 12px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       }
 
-      .lightbox-nav {
-        width: 38px;
-        height: 38px;
+      .lightbox-content img#lightboxImg {
+        max-width: calc(100vw - 96px);
+      }
+    }
+
+    /* Layar pendek / landscape HP */
+    @media (max-height: 540px) {
+      :root {
+        --header-offset: 56px;
+        --card-w: 128px;
+        --card-h: 86px;
       }
 
-      .lightbox-thumb {
-        width: 68px;
-        height: 46px;
+      .logo-img {
+        height: 30px;
+      }
+
+      .center-title p {
+        display: none;
+      }
+
+      .controls,
+      .btn-wa {
+        bottom: 10px;
       }
     }
   </style>
@@ -718,14 +739,14 @@
 
   <header class="main-menu" aria-label="Menu Utama">
     <div class="main-menu-left">
-      <a href="index.html" class="btn-back">&#8592; Kembali</a>
+      <a href="https://ekaaprianto145-design.github.io/contoh-projek/index.html" class="btn-back">&#8592; Kembali</a>
     </div>
     <nav class="main-nav">
       <button type="button" id="menuCarousel" class="is-active" onclick="setViewMode('carousel')">Carousel 3D</button>
       <button type="button" id="menuGrid" onclick="setViewMode('grid')">Grid 3 Kolom</button>
-      <a href="index_2.html">About</a>
-      <a href="testimony.html">Testimony</a>
-      <a href="contact.html">Contact</a>
+      <a href="https://ekaaprianto145-design.github.io/contoh-projek/index_2.html">About</a>
+      <a href="https://ekaaprianto145-design.github.io/contoh-projek/testimony.html">Testimony</a>
+      <a href="https://ekaaprianto145-design.github.io/contoh-projek/contact.html">Contact</a>
     </nav>
   </header>
 
@@ -833,7 +854,7 @@
     let currentDeg = 0;
     let activeIndex = 0;
     let hasPlayedSnakeIntro = false;
-    let lastResizeWidth = window.innerWidth;
+    let lastResizeKey = '';
     let hoverOpenTimer = null;
     let lightboxLockUntil = 0;
     let startX = 0;
@@ -857,7 +878,7 @@
     }
 
     function isMobileHoverDisabled() {
-      return window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches;
+      return window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(hover: none)').matches;
     }
 
     function syncHintText() {
@@ -901,8 +922,11 @@
 
     function getRadius() {
       const total = Math.max(photos.length, 1);
-      const base = window.innerWidth <= 768 ? 255 : 375;
-      return Math.max(base, total * 38);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const minSide = Math.min(w, h);
+      const base = w <= 640 ? 185 : w <= 900 ? 255 : Math.min(375, Math.max(290, minSide * 0.45));
+      return Math.max(base, total * (w <= 640 ? 23 : 34));
     }
 
     function getCircleTransform(index, total, radius) {
@@ -1180,16 +1204,21 @@
       if (e.key === 'ArrowLeft') stepLightbox(-1);
     });
 
-    window.addEventListener('resize', () => {
+    function handleViewportChange() {
       syncHintText();
-      if (Math.abs(window.innerWidth - lastResizeWidth) > 20) {
-        lastResizeWidth = window.innerWidth;
+      const key = `${Math.round(window.innerWidth / 40)}x${Math.round(window.innerHeight / 40)}`;
+      if (key !== lastResizeKey) {
+        lastResizeKey = key;
         buildCarousel();
       }
-    });
+    }
+
+    window.addEventListener('resize', handleViewportChange);
+    window.addEventListener('orientationchange', () => setTimeout(handleViewportChange, 120));
 
     syncMenuState();
     syncHintText();
+    lastResizeKey = `${Math.round(window.innerWidth / 40)}x${Math.round(window.innerHeight / 40)}`;
     buildCarousel();
     buildRowsBoard();
   </script>
