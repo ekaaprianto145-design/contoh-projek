@@ -10,12 +10,15 @@
       --primary-color: #2b241d;
       --accent-color: #8b6f47;
       --gold-accent: #c5a059;
-      --header-bg: #f9f7f2;
+      --gold-bright: #e6c67a;
+      --logo-navy: #1b2a6b;
+      --logo-red: #c8102e;
+      --header-bg: #ffffff;
       --cream-bg: #f7f4ef;
       --light-bg: #f4f1ec;
       --text-dark: #2b241d;
       --text-muted: #665f57;
-      --border-gold: rgba(139, 111, 71, 0.35);
+      --border-gold: rgba(197, 160, 89, 0.35);
     }
 
     * {
@@ -37,20 +40,21 @@
       overflow-x: hidden;
     }
 
-    /* Header selaras halaman utama */
+    /* Header selaras logo awal & Galeri */
     header {
       position: sticky;
       top: 0;
       width: 100%;
-      padding: 16px 6%;
+      padding: 14px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       z-index: 1000;
-      background: rgba(249, 247, 242, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(27, 42, 107, 0.12);
+      box-shadow: 0 4px 18px rgba(27, 42, 107, 0.05);
     }
 
     .logo {
@@ -62,19 +66,42 @@
       flex-shrink: 0;
     }
 
-    .logo-icon {
-      width: 26px;
-      height: 40px;
-      flex-shrink: 0;
+    .logo-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .logo-img {
+      height: clamp(34px, 4.5vw, 44px);
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+      filter:
+        brightness(1.06)
+        contrast(1.08)
+        drop-shadow(0 0 8px rgba(230, 198, 122, 0.45));
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .logo:hover .logo-img {
+      transform: scale(1.03);
+      filter:
+        brightness(1.14)
+        contrast(1.12)
+        drop-shadow(0 0 12px rgba(230, 198, 122, 0.72));
     }
 
     .logo-text {
-      font-size: clamp(0.95rem, 1.3vw, 1.18rem);
-      font-weight: 500;
-      letter-spacing: 2.2px;
+      font-size: clamp(0.88rem, 1.25vw, 1.08rem);
+      font-weight: 600;
+      letter-spacing: 2px;
       line-height: 1.15;
       text-transform: uppercase;
-      color: var(--primary-color);
+      color: var(--logo-navy);
     }
 
     nav ul {
@@ -87,15 +114,15 @@
     }
 
     nav ul li a {
-      color: #2b2b2b;
+      color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 1.4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
       position: relative;
       padding-bottom: 4px;
-      transition: color 0.3s ease;
+      transition: color 0.25s ease;
       white-space: nowrap;
     }
 
@@ -106,13 +133,13 @@
       bottom: 0;
       width: 0;
       height: 1.5px;
-      background: var(--gold-accent);
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, var(--logo-navy), var(--logo-red));
+      transition: width 0.25s ease;
     }
 
     nav ul li a:hover,
     nav ul li a.is-active {
-      color: var(--accent-color);
+      color: var(--logo-navy);
     }
 
     nav ul li a:hover::after,
@@ -186,8 +213,8 @@
       display: flex;
       flex-direction: column;
       background: #fcfbf8;
-      border: 1px solid rgba(197, 160, 89, 0.28);
-      border-top: 3px solid var(--gold-accent);
+      border: 1px solid var(--border-gold);
+      border-top: 3px solid var(--logo-navy);
       border-radius: 10px;
       padding: 18px 18px 24px;
       box-shadow: 0 14px 32px rgba(43, 36, 29, 0.08);
@@ -207,7 +234,7 @@
 
     .testimony-card:hover {
       transform: translateY(-6px);
-      border-color: var(--accent-color);
+      border-color: var(--gold-accent);
       box-shadow: 0 22px 46px rgba(43, 36, 29, 0.14);
     }
 
@@ -218,7 +245,7 @@
       border-radius: 8px;
       margin-bottom: 18px;
       background: #e9e2d7;
-      border: 1px solid rgba(197, 160, 89, 0.22);
+      border: 1px solid rgba(197, 160, 89, 0.28);
     }
 
     .testimony-card img {
@@ -250,7 +277,7 @@
       padding: 14px 16px;
       border-radius: 8px;
       background: var(--cream-bg);
-      border-left: 2.5px solid var(--accent-color);
+      border-left: 2.5px solid var(--logo-red);
     }
 
     .testimony-author {
@@ -268,7 +295,7 @@
       font-weight: 500;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: var(--accent-color);
+      color: var(--logo-navy);
       margin-top: 4px;
     }
 
@@ -277,7 +304,7 @@
       padding: 34px 36px;
       border-radius: 12px;
       background: #fcfbf8;
-      border: 1px solid rgba(197, 160, 89, 0.3);
+      border: 1px solid var(--border-gold);
       box-shadow: 0 16px 36px rgba(43, 36, 29, 0.07);
       display: flex;
       align-items: center;
@@ -310,20 +337,20 @@
       align-items: center;
       gap: 10px;
       padding: 13px 26px;
-      background: var(--primary-color);
-      color: #f9f7f2;
+      background: var(--logo-navy);
+      color: #ffffff;
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      border: 1px solid var(--primary-color);
+      border: 1px solid var(--logo-navy);
       transition: all 0.3s ease;
     }
 
     .btn-primary:hover {
-      background: var(--accent-color);
-      border-color: var(--accent-color);
+      background: var(--logo-red);
+      border-color: var(--logo-red);
     }
 
     .btn-secondary {
@@ -332,28 +359,40 @@
       gap: 10px;
       padding: 13px 24px;
       background: transparent;
-      color: var(--primary-color);
+      color: var(--logo-navy);
       text-decoration: none;
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      border: 1px solid var(--accent-color);
+      border: 1px solid var(--logo-navy);
       transition: all 0.3s ease;
     }
 
     .btn-secondary:hover {
-      background: var(--primary-color);
-      border-color: var(--primary-color);
-      color: #f9f7f2;
+      background: var(--logo-navy);
+      color: #ffffff;
     }
 
-    /* Footer selaras halaman utama */
+    /* Footer */
     footer {
       background: linear-gradient(180deg, #1f1a15 0%, #16120f 100%);
       color: #d6cfc5;
       padding: 64px 7% 32px;
-      border-top: 1px solid rgba(197, 160, 89, 0.28);
+      border-top: 2px solid var(--gold-accent);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand img {
+      height: 30px;
+      width: auto;
+      filter: drop-shadow(0 0 8px rgba(230, 198, 122, 0.55));
     }
 
     .footer-grid {
@@ -412,7 +451,7 @@
       right: 24px;
       width: 54px;
       height: 54px;
-      background: var(--accent-color);
+      background: var(--logo-red);
       color: #fff;
       border-radius: 50%;
       display: flex;
@@ -420,15 +459,15 @@
       justify-content: center;
       text-decoration: none;
       font-size: 1.35rem;
-      box-shadow: 0 8px 22px rgba(43, 36, 29, 0.28);
+      box-shadow: 0 10px 24px rgba(200, 16, 46, 0.3);
       transition: transform 0.3s, background-color 0.3s, color 0.3s;
       z-index: 999;
     }
 
     .floating-btn:hover {
       transform: scale(1.08);
-      background: var(--gold-accent);
-      color: #1b1713;
+      background: var(--logo-navy);
+      color: #ffffff;
     }
 
     @media (max-width: 992px) {
@@ -444,8 +483,8 @@
       }
 
       .logo-text {
-        font-size: 0.92rem;
-        letter-spacing: 1.5px;
+        font-size: 0.86rem;
+        letter-spacing: 1.4px;
       }
 
       nav {
@@ -496,13 +535,9 @@
 
   <header id="navbar">
     <a href="index.html" class="logo">
-      <svg class="logo-icon" viewBox="0 0 36 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <line x1="4" y1="22" x2="4" y2="48" stroke="#9e7f48" stroke-width="1.6"/>
-        <line x1="10" y1="12" x2="10" y2="50" stroke="#9e7f48" stroke-width="1.6"/>
-        <line x1="16" y1="2" x2="16" y2="44" stroke="#9e7f48" stroke-width="1.6"/>
-        <line x1="22" y1="10" x2="22" y2="48" stroke="#9e7f48" stroke-width="1.6"/>
-        <line x1="28" y1="20" x2="28" y2="46" stroke="#9e7f48" stroke-width="1.6"/>
-      </svg>
+      <div class="logo-wrap">
+        <img src="LOGO_1.png" alt="PARADUTA SOLUSINDO" class="logo-img">
+      </div>
       <span class="logo-text">PARADUTA<br>SOLUSINDO</span>
     </a>
     <nav>
@@ -583,6 +618,9 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
+        <div class="footer-brand">
+          <img src="LOGO_1.png" alt="PARADUTA SOLUSINDO">
+        </div>
         <h4>PARADUTA SOLUSINDO</h4>
         <p>Custom interior, kitchen set, dan wardrobe residensial dengan standar kualitas sejak 2006.</p>
       </div>
